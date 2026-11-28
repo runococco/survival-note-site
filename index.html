@@ -368,24 +368,20 @@ body[data-sec] #main .mtpanel .mt>.sjb{top:12px!important;right:12px!important;b
 body[data-sec="item"] #main .ang .anv .anl{display:none!important}
 body[data-sec="item"] #main .ang .anv{cursor:pointer!important}
 body[data-sec="item"] #main .anc .ang{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
-body[data-sec="item"] #main .anc[data-an="花"] .ang{grid-template-columns:repeat(3,minmax(0,1fr))!important;container-type:inline-size}
-@supports (width:1cqw){
-  /* 苗の4列と同じ幅。列間の6px×3とカードの左右余白・枠線を引く。 */
-  body[data-sec="item"] #main .anc[data-an="花"] .ang .anv>img{
-    box-sizing:border-box;
-    max-width:calc((100cqw - 18px) / 4 - 10px);
-    height:auto;
-    margin-inline:auto;
-  }
+/* 花は3枚ずつ、種と同じ4列分の幅を基準に左から並べる。 */
+body[data-sec="item"] #main .anc[data-an="花"] .ang{
+  grid-template-columns:repeat(3,minmax(0,calc((100% - 18px) / 4)))!important;
+  container-type:inline-size;
 }
+body[data-sec="item"] #main .anc[data-an="花"] .anpanel{width:100cqw}
 body[data-sec="item"] #main .anc .ang .anv{padding:6px 4px 7px!important;gap:5px!important;background:var(--sf)}
 body[data-sec="item"] #main .anc .ang .anv img,body[data-sec="item"] #main .anc .ang .anv .noimg{width:100%!important;max-width:none;aspect-ratio:2/1;object-fit:contain;margin:0}
 body[data-sec="item"] #main .anc .ang .anv b{font-size:.66rem!important;line-height:1.3;font-weight:600;padding:0}
 body[data-sec="item"] #main .ang .anv.open{border-color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
 #main .anpanel img{object-fit:contain!important}
-/* 苗・種の画像とプレースホルダーを同じ枠に収める */
-body[data-sec="item"] #main .anc:is([data-an="苗"],[data-an="種"]) .anv>img,
-body[data-sec="item"] #main .anc:is([data-an="苗"],[data-an="種"]) .anv>.noimg{
+/* 花・苗・種の画像とプレースホルダーを同じ枠に収める */
+body[data-sec="item"] #main .anc:is([data-an="花"],[data-an="苗"],[data-an="種"]) .anv>img,
+body[data-sec="item"] #main .anc:is([data-an="花"],[data-an="苗"],[data-an="種"]) .anv>.noimg{
   box-sizing:border-box;
   display:block;
   flex:none;

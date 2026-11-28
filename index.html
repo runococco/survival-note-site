@@ -185,6 +185,9 @@ body[data-sec="chip"] #main.in>*:not(.tbar),body[data-sec="chip"] #main.in .tbar
 /* ===== 背景（全体） ===== */
 body{--bga:#5b6b8a;background-color:#0d1118;background-image:none}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:#0d1118}
+/* カードの立体感（上の縁の光＋薄いグラデーション＋下の影） */
+.grid>.sec,#main .evc,#main .rr,#main .blbtn,#main .esc,#main .jsec{background-color:var(--sf);background-image:linear-gradient(180deg,rgba(150,170,210,.08),rgba(150,170,210,0) 70%)}
+.grid>.sec,#main .evc,#main .rr,#main .blbtn,#main .esc,#main .jsec,.pico{box-shadow:0 1px 0 rgba(255,255,255,.11) inset,0 3px 0 #05070b,0 10px 22px rgba(0,0,0,.7)}
 body[data-sec="job"]{--bga:#c9a46b}
 body[data-sec="core"]{--bga:#809fc6}
 body[data-sec="chip"]{--bga:#a58fc6}

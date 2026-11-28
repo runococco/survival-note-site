@@ -331,6 +331,7 @@ body[data-sec="item"] #main .anv.open,body[data-sec="bio"] #main .anv.open{borde
 #main .anpanel{grid-column:1/-1;display:flex;gap:10px;align-items:center;background:var(--sf2);border:1px solid color-mix(in srgb,var(--ac) 55%,var(--ln));padding:10px 12px;animation:drop .28s cubic-bezier(.2,.7,.2,1) both}
 #main .anpanel img{width:96px;aspect-ratio:2/1;object-fit:cover;border:1px solid var(--ln);flex:none}
 #main .anpanel>div{min-width:0;flex:1}
+#main .anpanel .andesc{margin:6px 0 0;font-size:.74rem;line-height:1.55;color:var(--tx);overflow-wrap:anywhere}
 #main .anpanel b{display:block;font-size:.95rem;line-height:1.3}
 #main .anpanel small{display:block;font-size:.62rem;color:var(--mu);letter-spacing:.06em;margin:2px 0 5px}
 #main .anpanel .anl{display:flex;flex-wrap:wrap;gap:4px}
@@ -1217,6 +1218,23 @@ DATA.map.items.forEach(function(map){
     PLANT_LOC.get(n).push(map.n);
   });
 });
+var PLANT_DESCRIPTIONS={
+  "野生の白アジサイの種":"個人野営地の専用農地で栽培できます。一定の確率で純粋な白いアジサイ、または感染した白いアジサイに成長します。ツインロード市の探索で採集できる場合があります。",
+  "野生の白いバラの種":"個人野営地の専用農地で栽培できます。成熟すると、一定の確率で純粋な白い薔薇、または感染した白い薔薇が育ちます。星河バレーの探索で採集できる場合があります。",
+  "野生のブルーアジサイの種":"個人野営地の専用農地で栽培できます。一定の確率で純粋な青いアジサイ、または感染した青いアジサイが育ちます。ミスカタウンの探索で採集できる場合があります。",
+  "純粋なブルーアジサイの種":"荘園で野生のブルーアジサイを育てると、ピュアブルーアジサイの群れが生えることがあります。群れを採集すると種を入手できます。ミスカタウンの探索でも採集できる場合があります。",
+  "純粋なピンクアジサイの種":"荘園で野生のピンクアジサイを育てると、純粋なピンクアジサイの群れが生えることがあります。群れを採集すると種を入手できます。黒真珠エリアの探索でも採集できる場合があります。",
+  "野生のピンクアジサイの種":"個人野営地の専用農地で栽培できます。一定の確率で純粋なピンクのアジサイ、または感染したピンクのアジサイに成長します。黒真珠エリアの探索で採集できる場合があります。"
+};
+["洛神エナメル","朱柿染め"].forEach(function(name){
+  var seed=name+"の薔薇の種", flower=name+"のバラの花";
+  PLANT_LOC.set(seed,["荘園（密植栽培）"]);
+  PLANT_DESCRIPTIONS[seed]="純粋な白・赤・黄色のバラを密植栽培すると、一定の確率で"+name+"に進化変異します。";
+  DATA.item.items.find(function(x){return x.n=="花"&&x.c=="花・苗"}).v.push({
+    nm:flower,img:MIMG[flower]||"",loc:"荘園（栽培）",dl:"入手方法",
+    desc:"荘園で栽培した"+name+"のバラの群れを採集すると入手できます。栽培箱に挿して飾れます。"
+  });
+});
 var berrySeed=DATA.item.items.find(function(x){return x.n=="ベリーの種"&&x.c=="食材"});
 ["苗","種"].forEach(function(group){
   var plants={n:group,c:"花・苗",d:"入手方法",v:[]};
@@ -1224,7 +1242,7 @@ var berrySeed=DATA.item.items.find(function(x){return x.n=="ベリーの種"&&x.
     var plantGroup=n.endsWith("種")?"種":"苗";
     if(plantGroup!=group)return;
     var img=n=="ベリーの種"&&berrySeed?berrySeed.img:MIMG[n];
-    plants.v.push({nm:n,img:img||"",loc:loc.join("・"),dl:"入手方法"});
+    plants.v.push({nm:n,img:img||"",loc:loc.join("・"),dl:"入手方法",desc:PLANT_DESCRIPTIONS[n]});
   });
   DATA.bio.items.push(plants);
   DATA.item.items.push(plants);
@@ -1472,7 +1490,7 @@ var SJB={"家具職人":["家具","#b8925f"],"アーマー職人":["アーマー
 function mrow(x,i,k){
 if((k=="bio"||k=="item")&&(x.c=="動物"||x.c=="花・苗")&&x.v){
 var cards=k=="item"?x.v.slice().sort(function(a,b){return materialBackgroundRank(a.img)-materialBackgroundRank(b.img)}):x.v;
-return '<div class="anc" data-an="'+esc(x.n)+'"><div class="anh"><b>'+esc(x.n)+'</b><span>'+x.v.length+'種</span></div><div class="ang">'+cards.map(function(v){return '<div class="anv" role="button" tabindex="0" aria-expanded="false"'+(v.dl?' data-dl="'+v.dl+'"':'')+'>'+(v.img?'<img loading="lazy" src="'+v.img+'" alt="" loading="lazy">':'<div class="noimg">画像なし</div>')+'<b>'+(v.nm?esc(v.nm):'<i>名称未登録</i>')+'</b><span class="anl'+(v.loc=="未登録"?' un':'')+'">'+esc(v.loc).split("・").map(function(l){var u=l.replace(/&amp;/g,"&");return isMap(u)?'<i class="mli">'+mpA(u)+'</i>':'<i'+(k=="item"&&isUnlinkedField(mpB(u))?' class="field-name"':'')+'>'+l+'</i>'}).join("")+'</span></div>'}).join("")+'</div></div>'}
+return '<div class="anc" data-an="'+esc(x.n)+'"><div class="anh"><b>'+esc(x.n)+'</b><span>'+x.v.length+'種</span></div><div class="ang">'+cards.map(function(v){return '<div class="anv" role="button" tabindex="0" aria-expanded="false"'+(v.dl?' data-dl="'+v.dl+'"':'')+(v.desc?' data-desc="'+esc(v.desc)+'"':'')+'>'+(v.img?'<img loading="lazy" src="'+v.img+'" alt="" loading="lazy">':'<div class="noimg">画像なし</div>')+'<b>'+(v.nm?esc(v.nm):'<i>名称未登録</i>')+'</b><span class="anl'+(v.loc=="未登録"?' un':'')+'">'+esc(v.loc).split("・").map(function(l){var u=l.replace(/&amp;/g,"&");return isMap(u)?'<i class="mli">'+mpA(u)+'</i>':'<i'+(k=="item"&&isUnlinkedField(mpB(u))?' class="field-name"':'')+'>'+l+'</i>'}).join("")+'</span></div>'}).join("")+'</div></div>'}
 if(k=="drone"){var ab=x.c=="アルファ";return '<div class="dc dt" role="button" tabindex="0" aria-expanded="false" data-di="'+i+'"><div class="dch">'+(x.img?'<img loading="lazy" class="dci" src="'+x.img+'" alt="" loading="lazy">':'<div class="dci noimg">画像なし</div>')+'<div class="dcm"><b>'+esc(x.ty||x.n)+'</b><span><i class="dcab '+(ab?'a':'b')+'">'+(ab?'α':'β')+'</i>'+esc(x.n)+'</span></div></div><div class="dcx">'+(x.nt?'<em>'+esc(x.nt)+'</em>':'')+'<p>'+esc(x.desc&&x.desc!="未登録"?x.desc:"説明未登録")+'</p></div>'+(x.sk&&x.sk.length?'<div class="dcs"><small>塗装違い</small><div class="dcg">'+x.sk.map(function(v){return '<figure class="sk'+v.r+'" title="'+esc(v.n)+'"><img loading="lazy" src="'+v.img+'" alt="'+esc(v.n)+'" loading="lazy"><figcaption>'+esc(v.n)+'</figcaption></figure>'}).join("")+'</div></div>':'')+'</div>'}
 if(k=="map"){var ch=function(a){return a.length?'<div class="mig">'+a.map(function(z){var u=MPIMG[z]||matImg(z)||(MALIAS[z]?matImg(MALIAS[z]):"")||MIMG[z]||"",G=matLoc(z)||(MALIAS[z]?matLoc(MALIAS[z]):null),inner=u?'<img loading="lazy" src="'+u+'" alt="'+esc(z)+'">':'<i>'+esc(z)+'</i>';return G?'<button type="button" class="mic go'+(u?'':' nt')+'" data-go="'+esc(MALIAS[z]||z)+'" title="'+esc(z)+'" aria-label="'+esc(z)+'">'+inner+'</button>':'<span class="mic'+(u?'':' nt')+'" title="'+esc(z)+'">'+inner+'</span>'}).join("")+'</div>':'<span class="lc un">未登録</span>'},row=function(t,a,c){return a&&a.length?'<div class="mps '+c+'"><span class="mpk">'+t+'</span>'+ch(a)+'</div>':''};
 return '<div class="mpc'+(MPALL?' open':'')+(MPH[x.n]?' hasph':'')+'" role="button" tabindex="0" aria-expanded="'+MPALL+'"><div class="mph">'+(MPH[x.n]?'<img loading="lazy" class="mpi" src="'+MPH[x.n]+'" alt="" loading="lazy">':'')+'<b>'+esc(x.n)+'</b><span class="mpl">'+esc(x.c)+'</span><span class="rplus xplus" aria-hidden="true"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></span></div><div class="mpb">'+row("プレシャス",x.p,"mpp")+row("レア",x.r,"mpr")+row("通常",x.g,"mpn")+sqT(x.n)+'</div></div>'}
@@ -1977,7 +1995,7 @@ document.addEventListener("click",function(e){var m=e.target.closest(".mt.msm");
 document.addEventListener("click",function(e){var w=e.target.closest(".rr .rrw");if(w&&!e.target.closest("button")){var pb=w.querySelector(".rplus");if(pb)pb.click()}});
 document.addEventListener("click",function(e){var c=e.target.closest(".mt.mchip,.dc,.mpc");if(c&&!e.target.closest("a,button,select,input")){if(c.classList.contains("dt")){drOpen(c);return}var o=!c.classList.contains("open");c.classList.toggle("open",o);c.setAttribute("aria-expanded",o)}});
 
-function anOpen(c){var g=c.parentNode,was=c.classList.contains("open");g.querySelectorAll(".anv.open").forEach(function(x){x.classList.remove("open");x.setAttribute("aria-expanded","false")});var old=g.querySelector(".anpanel");if(old)old.remove();if(was)return;c.classList.add("open");c.setAttribute("aria-expanded","true");if(!c.querySelector(".rimx"))c.insertAdjacentHTML("beforeend",'<span class="rimx" aria-hidden="true"><b></b></span>');var tiles=[].slice.call(g.querySelectorAll(".anv")),idx=tiles.indexOf(c),cols=getComputedStyle(g).gridTemplateColumns.split(" ").length||4,end=Math.min(tiles.length-1,Math.floor(idx/cols)*cols+cols-1);var lab=g.closest(".anc").dataset.an;var D=DATA.item.items.filter(function(x){return x.n==lab})[0];var pn=document.createElement("div");pn.className="anpanel";pn.innerHTML=(c.querySelector("img")?"<img loading=\"lazy\" src=\""+c.querySelector("img").src+"\" alt=\"\">":"")+"<div><b>"+c.querySelector("b").innerHTML+"</b><small>"+esc(c.dataset.dl||(D?D.d:""))+"</small><span class=\""+c.querySelector(".anl").className+"\">"+c.querySelector(".anl").innerHTML+"</span></div>";tiles[end].insertAdjacentElement("afterend",pn)}
+function anOpen(c){var g=c.parentNode,was=c.classList.contains("open");g.querySelectorAll(".anv.open").forEach(function(x){x.classList.remove("open");x.setAttribute("aria-expanded","false")});var old=g.querySelector(".anpanel");if(old)old.remove();if(was)return;c.classList.add("open");c.setAttribute("aria-expanded","true");if(!c.querySelector(".rimx"))c.insertAdjacentHTML("beforeend",'<span class="rimx" aria-hidden="true"><b></b></span>');var tiles=[].slice.call(g.querySelectorAll(".anv")),idx=tiles.indexOf(c),cols=getComputedStyle(g).gridTemplateColumns.split(" ").length||4,end=Math.min(tiles.length-1,Math.floor(idx/cols)*cols+cols-1);var lab=g.closest(".anc").dataset.an;var D=DATA.item.items.filter(function(x){return x.n==lab})[0];var pn=document.createElement("div");pn.className="anpanel";pn.innerHTML=(c.querySelector("img")?"<img loading=\"lazy\" src=\""+c.querySelector("img").src+"\" alt=\"\">":"")+"<div><b>"+c.querySelector("b").innerHTML+"</b><small>"+esc(c.dataset.dl||(D?D.d:""))+"</small><span class=\""+c.querySelector(".anl").className+"\">"+c.querySelector(".anl").innerHTML+"</span>"+(c.dataset.desc?"<p class=\"andesc\">"+esc(c.dataset.desc)+"</p>":"")+"</div>";tiles[end].insertAdjacentElement("afterend",pn)}
 function mtile(x,i,k){var G=k=="semi"?(SJB[x.c]?x.c:""):gjOf((x.nt||"")+" "+(x.d||""));return '<div class="mtt'+(x.d=="未登録"&&!x.nt?' un':'')+'" role="button" tabindex="0" aria-expanded="false" data-ms="'+(k||"item")+'" data-mti="'+i+'"'+(G?' style="--jc:'+(k=="semi"?SJB[G][1]:GJC[G])+'"':'')+'>'+(G?'<span class="mttg" title="'+G+'限定">'+cic(G)+'</span>':'')+(x.v&&x.c=="花・苗"?bimg(x.v[0].img).replace('<img ','<img class="wb" '):bimg(x.img||(x.v&&x.v[0].img)))+'<b>'+esc(x.dn||x.n)+'</b></div>'}
 function mtOpen(c,ns){var g=c.parentNode,was=c.classList.contains("open");g.querySelectorAll(".mtt.open").forEach(function(x){x.classList.remove("open");x.setAttribute("aria-expanded","false")});var old=g.querySelector(".mtpanel");if(old)old.remove();if(was)return;c.classList.add("open");c.setAttribute("aria-expanded","true");if(!c.querySelector(".rimx"))c.insertAdjacentHTML("beforeend",'<span class="rimx" aria-hidden="true"><b></b></span>');var tiles=[].slice.call(g.querySelectorAll(".mtt")),idx=tiles.indexOf(c),cols=getComputedStyle(g).gridTemplateColumns.split(" ").length||4,end=Math.min(tiles.length-1,Math.floor(idx/cols)*cols+cols-1);var pn=document.createElement("div");pn.className="mtpanel";var ms=c.dataset.ms||"item";SQON=1;var mrh=mrow((ms=="spec"?FSPC:DATA[ms]).items[+c.dataset.mti],+c.dataset.mti,ms);SQON=0;pn.innerHTML=mrh+(ms=="item"?'<small class="mtpk">入手方法</small>':'');var r=pn.firstChild;if(ms=="item")r.querySelector(".mi").insertBefore(pn.lastChild,r.querySelector(".mi").children[1]||null);var sx=r.querySelector(".splus");if(sx)sx.remove();var tx=r.querySelector(".mtx");if(tx)tx.hidden=false;if(ms=="item"){var rb=recBtn(DATA.item.items[+c.dataset.mti].n);if(rb)r.querySelector(".mi").insertAdjacentHTML("beforeend",rb)}tiles[end].insertAdjacentElement("afterend",pn);g.querySelectorAll(".jhl").forEach(function(x){if(x!=c)x.classList.remove("jhl")});if(!ns)pn.scrollIntoView({block:"nearest",behavior:"smooth"})}
 document.addEventListener("click",function(e){var t=e.target.closest(".mtt");if(t){mtOpen(t);return}var a=e.target.closest(".anv");if(a&&!e.target.closest("button,a")){anOpen(a)}});

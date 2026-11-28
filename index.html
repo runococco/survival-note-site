@@ -754,6 +754,40 @@ body[data-sec="chip"] #main .mt.mchip.open>img,body #main .dcpanel img,body #mai
 .mi .lcs:has(>.trtg){margin-top:7px}
 .mi .lcs:has(>.trtg)>.mtd{flex:0 0 100%;width:100%;display:block;margin-top:4px}
 .esg .esh{color:#e6eeff}.es-soon .esh{color:#ffd0e5}.es-on .esh{color:#c9f2da}.es-next .esh{color:#b9deff}
+/* polish: 見出し・ボタン・ラベルは文節で改行、本文は最終行の1文字だけの行を減らす */
+h1,h2,h3,h4,.tt,button,th,b,strong,label,dt{word-break:auto-phrase;overflow-wrap:anywhere}
+p,li,dd,td{text-wrap:pretty}
+.ref>span{white-space:nowrap;flex:none}.ref select{min-width:0;width:100%}
+@media (max-width:420px){#main .jb{gap:4px!important;padding:5px 2px!important}#main .jb img{width:34px!important}#main .jb b{font-size:.68rem!important}}
+@media (max-width:374px){#main .jb img{width:30px!important}}
+@media (min-width:375px){#main .blkr{font-size:.64rem;gap:5px}#main .blkr i{font-size:.58rem}#main .blmore{font-size:.64rem}#main .blld{font-size:.72rem;line-height:1.65}}#main .blbtn{justify-content:flex-start;gap:5px}#main .blmore{margin-top:auto}
+/* PC・タブレット幅：列を増やして画面を広く使う（スマホ幅は変更なし） */
+@media (min-width:768px){
+#app{max-width:800px;padding-left:24px;padding-right:24px}
+#main:has(>.grid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px;row-gap:6px}
+#main:has(>.grid)>*{grid-column:1/-1}
+#main>.grid{display:contents}
+#main:has(>.grid)>.hcap{margin-bottom:4px}
+#main:has(>.grid)>.pico{grid-column:span 1;margin:0}
+#main .mtg,#main .dgg,#main .mlg{grid-template-columns:repeat(6,minmax(0,1fr))}
+body[data-sec] #main .cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+#app{max-width:1088px}
+#main:has(>.grid){grid-template-columns:repeat(4,minmax(0,1fr))}
+#main:has(>.grid)>.pico{grid-column:span 2}
+#main .mtg,#main .dgg,#main .mlg{grid-template-columns:repeat(8,minmax(0,1fr))}
+body[data-sec] #main .cgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#main .rt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+#main .rt>.rzh{grid-column:1/-1}
+#main .qal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#main .evl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+#main .esg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+#main .esg>:not(.esc){grid-column:1/-1}
+#sres:has(>.jsec){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#sres:has(>.jsec)>:not(.jsec){grid-column:1/-1}
+#main:has(.qadp),#main:has(.evhd),#main:has(.jh2),#main:has(.gthow),#main:has(#calb),#main:has(.fsgo){max-width:800px;margin:0 auto}
+}
 </style>
 <meta name="theme-color" content="#0d1118">
 <meta name="mobile-web-app-capable" content="yes">

@@ -351,7 +351,16 @@ body[data-sec] #main .mtpanel .mt>.sjb{top:12px!important;right:12px!important;b
 body[data-sec="item"] #main .ang .anv .anl{display:none!important}
 body[data-sec="item"] #main .ang .anv{cursor:pointer!important}
 body[data-sec="item"] #main .anc .ang{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
-body[data-sec="item"] #main .anc[data-an="花"] .ang{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body[data-sec="item"] #main .anc[data-an="花"] .ang{grid-template-columns:repeat(3,minmax(0,1fr))!important;container-type:inline-size}
+@supports (width:1cqw){
+  /* 苗の4列と同じ幅。列間の6px×3とカードの左右余白・枠線を引く。 */
+  body[data-sec="item"] #main .anc[data-an="花"] .ang .anv>img{
+    box-sizing:border-box;
+    max-width:calc((100cqw - 18px) / 4 - 10px);
+    height:auto;
+    margin-inline:auto;
+  }
+}
 body[data-sec="item"] #main .anc .ang .anv{padding:6px 4px 7px!important;gap:5px!important;background:var(--sf)}
 body[data-sec="item"] #main .anc .ang .anv img,body[data-sec="item"] #main .anc .ang .anv .noimg{width:100%!important;max-width:none;aspect-ratio:2/1;object-fit:contain;margin:0}
 body[data-sec="item"] #main .anc .ang .anv b{font-size:.66rem!important;line-height:1.3;font-weight:600;padding:0}

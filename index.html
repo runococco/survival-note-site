@@ -833,6 +833,10 @@ html.rgdo{overflow:hidden}
 /* 「効果で絞り込む」を見出しとして読めるように（明るく・太く・アクセント色のアイコン） */
 #main .ref>span{display:inline-flex;align-items:center;gap:5px;font-size:.86rem;font-weight:700;color:var(--tx);letter-spacing:.02em}
 #main .ref>span svg{width:16px;height:16px;flex:none;color:var(--ac)}
+/* レシピの番号ジャンプバーを高くして押しやすく（バーが高くなった分、ジャンプ先の止まる位置も下げる） */
+.rj{padding-top:14px;padding-bottom:14px}
+.rj .chip,.rj .rjtop{padding-top:7px;padding-bottom:7px}
+.rr,.rzh{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)}
 </style>
 <meta name="theme-color" content="#0d1118">
 <meta name="mobile-web-app-capable" content="yes">

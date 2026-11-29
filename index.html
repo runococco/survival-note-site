@@ -780,24 +780,6 @@ p,li,dd,td{text-wrap:pretty}
 @media (max-width:420px){#main .jb{gap:4px!important;padding:5px 2px!important}#main .jb img{width:34px!important}#main .jb b{font-size:.68rem!important}}
 @media (max-width:374px){#main .jb img{width:30px!important}}
 @media (min-width:375px){#main .blkr{font-size:.64rem;gap:5px}#main .blkr i{font-size:.58rem}#main .blmore{font-size:.64rem}#main .blld{font-size:.72rem;line-height:1.65}}#main .blbtn{justify-content:flex-start;gap:5px}#main .blmore{margin-top:auto}
-/* PC・タブレット幅：列を増やして画面を広く使う（スマホ幅は変更なし） */
-@media (min-width:768px){
-#app{max-width:800px;padding-left:24px;padding-right:24px}
-#main .mtg,#main .dgg,#main .mlg{grid-template-columns:repeat(6,minmax(0,1fr))}
-body[data-sec] #main .cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-@media (min-width:1024px){
-#app{max-width:1088px}
-#main .mtg,#main .dgg,#main .mlg{grid-template-columns:repeat(8,minmax(0,1fr))}
-body[data-sec] #main .cgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
-#main .qal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#main .evl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
-#main .esg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
-#main .esg>:not(.esc){grid-column:1/-1}
-#sres:has(>.jsec){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-#sres:has(>.jsec)>:not(.jsec){grid-column:1/-1}
-#main:has(.qadp),#main:has(.evhd),#main:has(.jh2),#main:has(.gthow),#main:has(#calb),#main:has(.fsgo){max-width:800px;margin:0 auto}
-}
 body[data-sec="qa"] .nbcov,body[data-sec="qa"] .nbf,body[data-sec="qa"] .nbb{border-radius:18px}body[data-sec="qa"] .nbs{font-size:.9rem;letter-spacing:.2em;color:#d8c8a6}
 .nbl{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.85));opacity:0;pointer-events:none}.nbsh{position:absolute;left:0;right:0;top:0;z-index:19;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(40,25,10,.45),rgba(40,25,10,.12) 45%,rgba(40,25,10,0) 80%)}body[data-sec="qa"] #main.nbin>*:not(.nbcov){animation:none}body[data-sec="qa"] .nbsh{border-radius:18px}
 /* Shared sizing for framed text, based on the recipe note badge. */
@@ -829,9 +811,6 @@ body[data-sec] #main :is(.rnt,.rna,.rwq,.tag,.lc,.mpl,.dcab,.dcx em,.rkb,.jrace,
 .rvt button+button{border-left:1px solid var(--ln)}.rvt svg{width:15px;height:15px}
 .rvt button[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 18%,var(--sf));color:var(--tx);font-weight:700}
 #main .rt.rgv{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px 8px;padding:3px;align-items:start}
-@media (min-width:768px){
-#main .rt.rgv{grid-template-columns:repeat(auto-fill,64px)}
-}
 #main .rt.rgv>.rzh{grid-column:1/-1}
 #main .rt.rgv .rr{border:0;background:none;content-visibility:visible;contain-intrinsic-size:none;min-width:0}
 #main .rt.rgv .rr[hidden]{display:none}

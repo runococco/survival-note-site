@@ -360,6 +360,7 @@ body[data-sec="item"] #main .anc .ang .anv img,#main .anpanel img{background:non
 body[data-sec] #main .mtpanel .mt>.sjb{top:12px!important;right:12px!important;bottom:auto!important;transform:none!important}
 #main .mtpanel .mt>.sjb svg{width:22px;height:22px}
 #main .mtpanel .mtx{flex:0 0 100%}
+#main .mtpanel .matdesc{margin:4px 0 8px;font-size:.8rem;line-height:1.55;color:var(--tx)}
 #main .mtpanel .mtpk{display:block;font-size:.6rem;letter-spacing:.12em;color:var(--mu);margin:0 0 4px}
 body[data-sec="item"] #main .ang .anv .anl{display:none!important}
 body[data-sec="item"] #main .ang .anv{cursor:pointer!important}
@@ -2106,8 +2107,48 @@ document.addEventListener("click",function(e){var w=e.target.closest(".rr .rrw")
 document.addEventListener("click",function(e){var c=e.target.closest(".mt.mchip,.dc,.mpc");if(c&&!e.target.closest("a,button,select,input")){if(c.classList.contains("dt")){drOpen(c);return}var o=!c.classList.contains("open");c.classList.toggle("open",o);c.setAttribute("aria-expanded",o)}});
 
 function anOpen(c){var g=c.parentNode,was=c.classList.contains("open");g.querySelectorAll(".anv.open").forEach(function(x){x.classList.remove("open");x.setAttribute("aria-expanded","false")});var old=g.querySelector(".anpanel");if(old)old.remove();if(was)return;c.classList.add("open");c.setAttribute("aria-expanded","true");if(!c.querySelector(".rimx"))c.insertAdjacentHTML("beforeend",'<span class="rimx" aria-hidden="true"><b></b></span>');var tiles=[].slice.call(g.querySelectorAll(".anv")),idx=tiles.indexOf(c),cols=getComputedStyle(g).gridTemplateColumns.split(" ").length||4,end=Math.min(tiles.length-1,Math.floor(idx/cols)*cols+cols-1);var lab=g.closest(".anc").dataset.an;var D=DATA.item.items.filter(function(x){return x.n==lab})[0];var pn=document.createElement("div");pn.className="anpanel";pn.innerHTML=(c.querySelector("img")?"<img loading=\"lazy\" src=\""+c.querySelector("img").src+"\" alt=\"\">":"")+"<div><b>"+c.querySelector("b").innerHTML+"</b><small>"+esc(c.dataset.dl||(D?D.d:""))+"</small><span class=\""+c.querySelector(".anl").className+"\">"+c.querySelector(".anl").innerHTML+"</span>"+(c.dataset.desc?"<p class=\"andesc\">"+esc(c.dataset.desc)+"</p>":"")+"</div>";tiles[end].insertAdjacentElement("afterend",pn)}
+var WOOD_DESCRIPTIONS={
+  "木": "アイテム製造の基本素材。火の燃料にも使えます。",
+  "青桐の木": "木目が細かく、材質が柔らかいので加工しやすい木材です。",
+  "小枝": "木の板などを作るための基礎素材。荘園で小さな苗木を育てても手に入ります。",
+  "桃の木": "木目が細かく、色合いが鮮やかで独特の香りがある木材です。",
+  "小さな芽": "ねじを作るための素材。荘園でオークの苗木を育てると手に入ることがあります。",
+  "木の芯": "鉄鋳物の製作に使う木材です。",
+  "シナアブラギリ": "軽くてきめ細かく、切り口に光沢のある木材です。",
+  "樹木の油": "硬いアルミ合金や軍用ドローンなどの製作に使う油です。",
+  "赤サンゴ": "深海に生息する、鮮やかな赤いサンゴ。開拓者専門職の限定物資です。",
+  "青桐の花": "淡い黄色の花。マンガン鋼パイプの製作に使います。",
+  "樟木": "重く硬く、香りのある木材。硬質陶磁の製作に使います。",
+  "堅木の藤蔓": "丈夫な藤のつる。雨の日に木を伐採すると手に入ることがあります。",
+  "樹脂": "プラスチックなどの製作に使う素材です。",
+  "楠木": "フランネルなどの製作に使う木材です。",
+  "古びたオーク": "スプリングや建築用塗料の製作に使う硬い木材です。",
+  "バブルサンゴ": "深海に生息する、泡のような形のサンゴ。開拓者専門職の限定物資です。",
+  "杉の葉": "チタン合金の製作に使う、開拓者専門職の限定物資です。",
+  "胡桃の木": "木目が整っていて耐久性のある木材です。",
+  "桐油": "シナアブラギリの実から採れる、防水性の高い油です。",
+  "ツゲ": "鋼パイプの製作に使う木材です。",
+  "松かさ": "松の苗木を育てると手に入ることがある素材。シリカゲルなどの製作に使います。",
+  "セコイア": "サンドイッチボードの製作に使う木材です。",
+  "カシワの葉": "ナイロンの製作に使う葉です。",
+  "クルミの葉": "縁にギザギザがある、光沢のある濃い緑色の葉。開拓者専門職の限定物資です。",
+  "ひび入り靭皮": "携帯医療箱やドローンモジュールの製作に使う丈夫な樹皮です。",
+  "古びたカシワ": "硬いアルミ合金の製作に使う、丈夫な木材です。",
+  "桃花": "ほのかに香る桃の花。開拓者専門職の限定物資です。",
+  "楡の皮": "紡織用混合繊維の製作に使う樹皮です。",
+  "楡の葉っぱ": "中炭素鋼などの製作に使う葉です。",
+  "オノオレの残り根": "工事用プラスチックの製作に使う硬い根。開拓者の限定物資です。",
+  "樟木の葉っぱ": "専用鋳鉄やナノメートル繊維の製作に使う、開拓者専門職の限定物資です。",
+  "白樺": "柔らかく弾力のある木材。炭素精密鋼の製作に使います。",
+  "広葉": "ポリエステル布の製作に使う、開拓者専門職の限定物資です。"
+};
 function mtile(x,i,k){var G=k=="semi"?(SJB[x.c]?x.c:""):gjOf((x.nt||"")+" "+(x.d||""));return '<div class="mtt'+(x.d=="未登録"&&!x.nt?' un':'')+'" role="button" tabindex="0" aria-expanded="false" data-ms="'+(k||"item")+'" data-mti="'+i+'"'+(G?' style="--jc:'+(k=="semi"?SJB[G][1]:GJC[G])+'"':'')+'>'+(G?'<span class="mttg" title="'+G+'限定">'+cic(G)+'</span>':'')+(x.v&&x.c=="花・苗"?bimg(x.v[0].img).replace('<img ','<img class="wb" '):bimg(x.img||(x.v&&x.v[0].img)))+'<b>'+esc(x.dn||x.n)+'</b></div>'}
-function mtOpen(c,ns){var g=c.parentNode,was=c.classList.contains("open");g.querySelectorAll(".mtt.open").forEach(function(x){x.classList.remove("open");x.setAttribute("aria-expanded","false")});var old=g.querySelector(".mtpanel");if(old)old.remove();if(was)return;c.classList.add("open");c.setAttribute("aria-expanded","true");if(!c.querySelector(".rimx"))c.insertAdjacentHTML("beforeend",'<span class="rimx" aria-hidden="true"><b></b></span>');var tiles=[].slice.call(g.querySelectorAll(".mtt")),idx=tiles.indexOf(c),cols=getComputedStyle(g).gridTemplateColumns.split(" ").length||4,end=Math.min(tiles.length-1,Math.floor(idx/cols)*cols+cols-1);var pn=document.createElement("div");pn.className="mtpanel";var ms=c.dataset.ms||"item";SQON=1;var mrh=mrow((ms=="spec"?FSPC:DATA[ms]).items[+c.dataset.mti],+c.dataset.mti,ms);SQON=0;pn.innerHTML=mrh+(ms=="item"?'<small class="mtpk">入手方法</small>':'');var r=pn.firstChild;if(ms=="item")r.querySelector(".mi").insertBefore(pn.lastChild,r.querySelector(".mi").children[1]||null);var sx=r.querySelector(".splus");if(sx)sx.remove();var tx=r.querySelector(".mtx");if(tx)tx.hidden=false;if(ms=="item"){var rb=recBtn(DATA.item.items[+c.dataset.mti].n);if(rb)r.querySelector(".mi").insertAdjacentHTML("beforeend",rb)}tiles[end].insertAdjacentElement("afterend",pn);g.querySelectorAll(".jhl").forEach(function(x){if(x!=c)x.classList.remove("jhl")});if(!ns)pn.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function mtOpen(c,ns){var g=c.parentNode,was=c.classList.contains("open");g.querySelectorAll(".mtt.open").forEach(function(x){x.classList.remove("open");x.setAttribute("aria-expanded","false")});var old=g.querySelector(".mtpanel");if(old)old.remove();if(was)return;c.classList.add("open");c.setAttribute("aria-expanded","true");if(!c.querySelector(".rimx"))c.insertAdjacentHTML("beforeend",'<span class="rimx" aria-hidden="true"><b></b></span>');var tiles=[].slice.call(g.querySelectorAll(".mtt")),idx=tiles.indexOf(c),cols=getComputedStyle(g).gridTemplateColumns.split(" ").length||4,end=Math.min(tiles.length-1,Math.floor(idx/cols)*cols+cols-1);var pn=document.createElement("div");pn.className="mtpanel";var ms=c.dataset.ms||"item";SQON=1;var mrh=mrow((ms=="spec"?FSPC:DATA[ms]).items[+c.dataset.mti],+c.dataset.mti,ms);SQON=0;pn.innerHTML=mrh+(ms=="item"?'<small class="mtpk">入手方法</small>':'');var r=pn.firstChild;if(ms=="item"){
+  var mi=r.querySelector(".mi"),item=DATA.item.items[+c.dataset.mti],label=pn.lastChild;
+  mi.insertBefore(label,mi.children[1]||null);
+  var description=item.c=="木材物資"&&WOOD_DESCRIPTIONS[item.n];
+  if(description)mi.insertAdjacentHTML("beforeend",'<p class="matdesc">'+esc(description)+'</p>');
+}var sx=r.querySelector(".splus");if(sx)sx.remove();var tx=r.querySelector(".mtx");if(tx)tx.hidden=false;if(ms=="item"){var rb=recBtn(DATA.item.items[+c.dataset.mti].n);if(rb)r.querySelector(".mi").insertAdjacentHTML("beforeend",rb)}tiles[end].insertAdjacentElement("afterend",pn);g.querySelectorAll(".jhl").forEach(function(x){if(x!=c)x.classList.remove("jhl")});if(!ns)pn.scrollIntoView({block:"nearest",behavior:"smooth"})}
 document.addEventListener("click",function(e){var t=e.target.closest(".mtt");if(t){mtOpen(t);return}var a=e.target.closest(".anv");if(a&&!e.target.closest("button,a")){anOpen(a)}});
 document.addEventListener("keydown",function(e){if((e.key=="Enter"||e.key==" ")&&e.target.classList&&(e.target.classList.contains("mtt")||e.target.classList.contains("anv"))){e.preventDefault();e.target.click()}});
 function drOpen(c){var g=c.parentNode,was=c.classList.contains("open");g.querySelectorAll(".dc.dt.open").forEach(function(x){x.classList.remove("open");x.setAttribute("aria-expanded","false")});var old=g.querySelector(".dcpanel");if(old)old.remove();if(was)return;c.classList.add("open");c.setAttribute("aria-expanded","true");var tiles=[].slice.call(g.querySelectorAll(".dc.dt")),idx=tiles.indexOf(c),cols=getComputedStyle(g).gridTemplateColumns.split(" ").length||3,end=Math.min(tiles.length-1,Math.floor(idx/cols)*cols+cols-1);var pn=document.createElement("div");pn.className="dcpanel";pn.innerHTML='<div class="dch">'+c.querySelector(".dch").innerHTML+'</div>'+c.querySelector(".dcx").outerHTML+(c.querySelector(".dcs")?c.querySelector(".dcs").outerHTML:"");tiles[end].insertAdjacentElement("afterend",pn);pn.scrollIntoView({block:"nearest",behavior:"smooth"})}

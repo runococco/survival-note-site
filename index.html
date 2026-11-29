@@ -783,22 +783,13 @@ p,li,dd,td{text-wrap:pretty}
 /* PC・タブレット幅：列を増やして画面を広く使う（スマホ幅は変更なし） */
 @media (min-width:768px){
 #app{max-width:800px;padding-left:24px;padding-right:24px}
-#main:has(>.grid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px;row-gap:6px}
-#main:has(>.grid)>*{grid-column:1/-1}
-#main>.grid{display:contents}
-#main:has(>.grid)>.hcap{margin-bottom:4px}
-#main:has(>.grid)>.pico{grid-column:span 1;margin:0}
 #main .mtg,#main .dgg,#main .mlg{grid-template-columns:repeat(6,minmax(0,1fr))}
 body[data-sec] #main .cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (min-width:1024px){
 #app{max-width:1088px}
-#main:has(>.grid){grid-template-columns:repeat(4,minmax(0,1fr))}
-#main:has(>.grid)>.pico{grid-column:span 2}
 #main .mtg,#main .dgg,#main .mlg{grid-template-columns:repeat(8,minmax(0,1fr))}
 body[data-sec] #main .cgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
-#main .rt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
-#main .rt>.rzh{grid-column:1/-1}
 #main .qal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #main .evl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
 #main .esg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
@@ -838,6 +829,9 @@ body[data-sec] #main :is(.rnt,.rna,.rwq,.tag,.lc,.mpl,.dcab,.dcx em,.rkb,.jrace,
 .rvt button+button{border-left:1px solid var(--ln)}.rvt svg{width:15px;height:15px}
 .rvt button[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 18%,var(--sf));color:var(--tx);font-weight:700}
 #main .rt.rgv{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px 8px;padding:3px;align-items:start}
+@media (min-width:768px){
+#main .rt.rgv{grid-template-columns:repeat(auto-fill,64px)}
+}
 #main .rt.rgv>.rzh{grid-column:1/-1}
 #main .rt.rgv .rr{border:0;background:none;content-visibility:visible;contain-intrinsic-size:none;min-width:0}
 #main .rt.rgv .rr[hidden]{display:none}
@@ -2221,7 +2215,7 @@ document.addEventListener("click",function(e){var c=e.target.closest&&e.target.c
 /* レシピ一覧の行HTMLは中身が変わらないので1回だけ作って使い回す */
 var RECH=null;
 function recRows(){var D=DATA.rec;return RECH||(RECH=D.items.map(function(r,ri){var tg=rtags(r.eff);return (r.nz&&!(D.items[ri-1]||{}).nz?'<div class="rzh" id="rzh">図鑑外のレシピ<small>ゲーム内の図鑑には載らない料理です</small></div>':'')+'<div class="rr'+(r.nz?' rz':'')+'" data-ri="'+ri+'" data-no="'+(r.nz?'9999':esc(r.no))+'" data-tg="'+tg.join(" ")+'" data-m="'+esc(r.mats.map(function(m){var al=mAl(m.n);return m.n+(al?"|"+al:"")}).join("|"))+'" data-q="'+esc(nz((r.nz?'図鑑登録なし 図鑑外':r.no)+' '+r.n+' '+r.mats.map(function(m){return m.n}).join(' ')+' '+r.eff+(r.nt?' '+r.nt:'')+(r.dk?' 情報求む':'')))+'"><div class="rrw">'+(r.img?'<img loading="lazy" class="rim" decoding="async" src="'+r.img+'" alt="'+esc(r.n)+'">':'<div class="rim noimg">画像なし</div>')+'<div class="rtx"><small class="rno'+(r.nz?' rnz':'')+'">'+(r.nz?'図鑑外':'No.'+esc(r.no))+'</small><b>'+esc(r.n)+'</b><span class="ref1">'+(r.eff?esc(r.eff):'<i>効果未確認</i>')+'</span>'+((!r.mats.length&&!r.nt)||r.n=="名称不明"?'<span class="rwant rwq">情報提供求む</span>':'')+'</div><button class="rplus" type="button" data-rx aria-expanded="false" aria-label="材料を開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="rx" hidden></div></div>'}).join(""))}
-/* レシピの表示切り替え（リスト／図鑑）。図鑑はアイコンだけを横7列で並べ、タップで詳しいレシピを開く */
+/* レシピの表示切り替え（リスト／図鑑）。図鑑のアイコンをタップすると詳しいレシピを開く */
 var RVIEW="list";try{if(localStorage.getItem("recview")=="grid")RVIEW="grid"}catch(_){}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rv]");if(!b)return;RVIEW=b.dataset.rv=="grid"?"grid":"list";try{localStorage.setItem("recview",RVIEW)}catch(_){}var g=$("#main .rt");if(g)g.classList.toggle("rgv",RVIEW=="grid");[].forEach.call(document.querySelectorAll("[data-rv]"),function(x){x.setAttribute("aria-pressed",x.dataset.rv==RVIEW)})});
 var RGDF=null;

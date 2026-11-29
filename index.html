@@ -2147,7 +2147,7 @@ function mtOpen(c,ns){var g=c.parentNode,was=c.classList.contains("open");g.quer
   var mi=r.querySelector(".mi"),item=DATA.item.items[+c.dataset.mti],label=pn.lastChild;
   mi.insertBefore(label,mi.children[1]||null);
   var description=item.c=="木材物資"&&WOOD_DESCRIPTIONS[item.n];
-  if(description)label.insertAdjacentHTML("beforebegin",'<p class="matdesc">'+esc(description)+'</p>');
+  if(description)mi.insertAdjacentHTML("beforeend",'<p class="matdesc">'+esc(description)+'</p>');
 }var sx=r.querySelector(".splus");if(sx)sx.remove();var tx=r.querySelector(".mtx");if(tx)tx.hidden=false;if(ms=="item"){var rb=recBtn(DATA.item.items[+c.dataset.mti].n);if(rb)r.querySelector(".mi").insertAdjacentHTML("beforeend",rb)}tiles[end].insertAdjacentElement("afterend",pn);g.querySelectorAll(".jhl").forEach(function(x){if(x!=c)x.classList.remove("jhl")});if(!ns)pn.scrollIntoView({block:"nearest",behavior:"smooth"})}
 document.addEventListener("click",function(e){var t=e.target.closest(".mtt");if(t){mtOpen(t);return}var a=e.target.closest(".anv");if(a&&!e.target.closest("button,a")){anOpen(a)}});
 document.addEventListener("keydown",function(e){if((e.key=="Enter"||e.key==" ")&&e.target.classList&&(e.target.classList.contains("mtt")||e.target.classList.contains("anv"))){e.preventDefault();e.target.click()}});

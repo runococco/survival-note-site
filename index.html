@@ -1739,6 +1739,7 @@ return '<p class="mu rqn">'+L.length+'件</p>'+(L.length?L.map(function(p){retur
 var cs=D.cats;if(cs.indexOf(cat)<0)cat=cs[0];
 var CSHORT={"木材物資":"木材","鉱物資":"鉱物","麻物資":"麻","モンスター物資":"モンスター","スペシャル素材":"スペシャル","魚・海産物":"魚介"};
 h=cs.length<2?'':'<div class="chips g3'+(sec=="item"?' g9':'')+'">'+cs.map(function(c){return '<button class="chip" data-c="'+c+'"'+chs(c)+' aria-pressed="'+(c==cat)+'" title="'+c+'">'+cic(c)+((sec=="item"&&CSHORT[c])||c)+'</button>'}).join("")+'</div>';
+if(sec=="item"&&cat=="モンスター物資")h+='<p class="mu rqn">レイヴン市と近郊では、採集レベルに応じてLv3〜8の物資が手に入ります。</p>';
 if(sec=="item"&&cat=="食材"&&!sq)h+='<div class="fsub">'+FSUBS.map(function(f){return '<button type="button" data-fs="'+f+'" aria-pressed="'+(f==FSUB)+'">'+f+'</button>'}).join("")+'</div>';
 if(sec=="map"&&cat==D.cats[0]){var lv=[];D.items.forEach(function(x){if(lv.indexOf(x.c)<0)lv.push(x.c)});return h+lv.map(function(c){return '<div class="mlv"><div class="mlh"><span>'+esc(c)+'</span><i></i></div><div class="mlg">'+D.items.filter(function(x){return x.c==c}).map(function(x){return '<button type="button" class="mlt" data-mgo="'+esc(x.n)+'">'+(MPH[x.n]?'<img loading="lazy" src="'+MPH[x.n]+'" alt="" loading="lazy">':'<span class="mlni"></span>')+'<b>'+esc(x.n)+'</b></button>'}).join("")+'</div></div>'}).join("")}
 if(sec=="map")h+='<div class="mpt"><button type="button" id="mpall" aria-pressed="'+MPALL+'">'+(MPALL?'すべて閉じる':'すべて開く')+'</button></div>';

@@ -1013,7 +1013,7 @@ function fsubOf(x){if(/イベント|要塞/.test(x.nt||""))return "その他";if
 document.addEventListener("click",function(e){var b=e.target.closest(".fsub button");if(b){FSUB=b.dataset.fs;window.__typ=1;render()}});
 var HIDX=["シイタケ(松茸)","小麦粉"];
 var HIDN=["松の苗木","小さな苗木","オークの苗木","イチョウの苗木","イチビの種​","ヒマの種","ベリーの種","鋳鉄ドリル","合金ドリル","ダイヤドリル","炭素鋼ドリル"],SHOWN=null;
-function ntHtml(nt){if(!nt)return "";var g=gjOf(nt);if(!g)return '<em'+(/野営地|要塞|市役所/.test(nt)?' class="ntg"':'')+'>'+ntLink(nt)+'</em>';var m=nt.match(/^((?:伐採|採掘|麻)職人限定)・(.+)$/);if(!m)return '<em class="gje" style="--jc:'+GJC[g]+'">'+ntLink(nt)+'</em>';return '<em class="gje" style="--jc:'+GJC[g]+'">'+esc(m[1])+'</em><em class="nt2">'+ntLink(m[2])+'</em>'}
+function ntHtml(nt){if(!nt)return "";if(/^イベント/.test(nt))return '<em class="lc k-ev">'+ntLink(nt)+'</em>';var g=gjOf(nt);if(!g)return '<em'+(/野営地|要塞|市役所/.test(nt)?' class="ntg"':'')+'>'+ntLink(nt)+'</em>';var m=nt.match(/^((?:伐採|採掘|麻)職人限定)・(.+)$/);if(!m)return '<em class="gje" style="--jc:'+GJC[g]+'">'+ntLink(nt)+'</em>';return '<em class="gje" style="--jc:'+GJC[g]+'">'+esc(m[1])+'</em><em class="nt2">'+ntLink(m[2])+'</em>'}
 function ntLink(t){return esc(t).replace(/\[\[(.+?)\]\]/g,function(m,n){return '<button type="button" class="ntgo" data-go="'+n+'">'+n+'</button>'})}
 function gjOf(t){var m=(t||"").match(/(伐採|採掘|麻)職人限定/);return m?m[1]+"職人":""}
 function cic(c){if(GJI[c])return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"+GJI[c]+"</svg>";return CI[c]?"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"+CI[c]+"</svg>":""}

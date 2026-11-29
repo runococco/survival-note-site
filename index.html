@@ -1722,11 +1722,8 @@ function mpInfo(n){var z=MPINFO[n];if(!z)return "";return '<div class="mpg">'+(z
 function mrow(x,i,k){
 if((k=="bio"||k=="item")&&(x.c=="動物"||x.c=="花・苗")&&x.v){
 var cards=k=="item"?x.v.slice().sort(function(a,b){
-  if(x.n=="花"){
-    var shapeOrder=flowerShapeRank(a.nm)-flowerShapeRank(b.nm);
-    if(shapeOrder)return shapeOrder;
-  }
-  return materialBackgroundRank(a.img)-materialBackgroundRank(b.img);
+  return materialBackgroundRank(a.img)-materialBackgroundRank(b.img)||
+    (x.n=="花"?flowerShapeRank(a.nm)-flowerShapeRank(b.nm):0);
 }):x.v;
 return '<div class="anc" data-an="'+esc(x.n)+'"><div class="anh"><b>'+esc(x.n)+'</b><span>'+x.v.length+'種</span></div><div class="ang">'+cards.map(function(v){return '<div class="anv" role="button" tabindex="0" aria-expanded="false"'+(v.dl?' data-dl="'+v.dl+'"':'')+(v.desc?' data-desc="'+esc(v.desc)+'"':'')+'>'+(v.img?'<img loading="lazy" src="'+v.img+'" alt="" loading="lazy">':'<div class="noimg">画像なし</div>')+'<b>'+(v.nm?esc(v.nm):'<i>名称未登録</i>')+'</b><span class="anl'+(v.loc=="未登録"?' un':'')+'">'+esc(v.loc).split("・").map(function(l){var u=l.replace(/&amp;/g,"&");return isMap(u)?'<i class="mli">'+mpA(u)+'</i>':'<i class="'+(k=="item"&&isUnlinkedField(mpB(u))?'field-name':'k-'+lcK(u))+'">'+l+'</i>'}).join("")+'</span></div>'}).join("")+'</div></div>'}
 if(k=="drone"){var ab=x.c=="アルファ";return '<div class="dc dt" role="button" tabindex="0" aria-expanded="false" data-di="'+i+'"><div class="dch">'+(x.img?'<img loading="lazy" class="dci" src="'+x.img+'" alt="" loading="lazy">':'<div class="dci noimg">画像なし</div>')+'<div class="dcm"><b>'+esc(x.ty||x.n)+'</b><span><i class="dcab '+(ab?'a':'b')+'">'+(ab?'α':'β')+'</i>'+esc(x.n)+'</span></div></div><div class="dcx">'+(x.nt?'<em>'+esc(x.nt)+'</em>':'')+'<p>'+esc(x.desc&&x.desc!="未登録"?x.desc:"説明未登録")+'</p></div>'+(x.sk&&x.sk.length?'<div class="dcs"><small>塗装違い</small><div class="dcg">'+x.sk.map(function(v){return '<figure class="sk'+v.r+'" title="'+esc(v.n)+'"><img loading="lazy" src="'+v.img+'" alt="'+esc(v.n)+'" loading="lazy"><figcaption>'+esc(v.n)+'</figcaption></figure>'}).join("")+'</div></div>':'')+'</div>'}
@@ -1862,9 +1859,10 @@ function materialBackgroundRank(img){
 function flowerShapeRank(name){
   var types=[/バラ|薔薇/,/アジサイ|紫陽花/,/ヒヤシンス/,/アサガオ|朝顔/];
   var index=types.findIndex(function(type){return type.test(name)});
-  // Keep the alternate silhouettes together across background colors.
-  var shape=/^(黄昏蛍|極夜星)/.test(name)?2:name=="薔薇の花"?1:0;
-  return (index<0?types.length:index)*3+shape;
+  // Within each background color, group similar silhouettes and warm tones.
+  var shape=/^(黄昏蛍|極夜星)/.test(name)?3:name=="薔薇の花"?2:
+    /^(朱柿染め|アンバーオレンジ|えんじ赤)/.test(name)?1:0;
+  return (index<0?types.length:index)*4+shape;
 }
 function materialCardRank(x){
   var img=x.img||(x.v&&x.v[0].img);

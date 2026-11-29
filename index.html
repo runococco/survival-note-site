@@ -1739,6 +1739,7 @@ return '<p class="mu rqn">'+L.length+'件</p>'+(L.length?L.map(function(p){retur
 var cs=D.cats;if(cs.indexOf(cat)<0)cat=cs[0];
 var CSHORT={"木材物資":"木材","鉱物資":"鉱物","麻物資":"麻","モンスター物資":"モンスター","スペシャル素材":"スペシャル","魚・海産物":"魚介"};
 h=cs.length<2?'':'<div class="chips g3'+(sec=="item"?' g9':'')+'">'+cs.map(function(c){return '<button class="chip" data-c="'+c+'"'+chs(c)+' aria-pressed="'+(c==cat)+'" title="'+c+'">'+cic(c)+((sec=="item"&&CSHORT[c])||c)+'</button>'}).join("")+'</div>';
+if(sec=="item"&&cat=="モンスター物資")h+='<p class="mu rqn">レイヴン市と近郊では、採集レベルに応じてLv3〜8の物資が手に入ります。</p>';
 if(sec=="item"&&cat=="食材"&&!sq)h+='<div class="fsub">'+FSUBS.map(function(f){return '<button type="button" data-fs="'+f+'" aria-pressed="'+(f==FSUB)+'">'+f+'</button>'}).join("")+'</div>';
 if(sec=="map"&&cat==D.cats[0]){var lv=[];D.items.forEach(function(x){if(lv.indexOf(x.c)<0)lv.push(x.c)});return h+lv.map(function(c){return '<div class="mlv"><div class="mlh"><span>'+esc(c)+'</span><i></i></div><div class="mlg">'+D.items.filter(function(x){return x.c==c}).map(function(x){return '<button type="button" class="mlt" data-mgo="'+esc(x.n)+'">'+(MPH[x.n]?'<img loading="lazy" src="'+MPH[x.n]+'" alt="" loading="lazy">':'<span class="mlni"></span>')+'<b>'+esc(x.n)+'</b></button>'}).join("")+'</div></div>'}).join("")}
 if(sec=="map")h+='<div class="mpt"><button type="button" id="mpall" aria-pressed="'+MPALL+'">'+(MPALL?'すべて閉じる':'すべて開く')+'</button></div>';
@@ -2142,11 +2143,46 @@ var WOOD_DESCRIPTIONS={
   "白樺": "柔らかく弾力のある木材。炭素精密鋼の製作に使います。",
   "広葉": "ポリエステル布の製作に使う、開拓者専門職の限定物資です。"
 };
+var MONSTER_DESCRIPTIONS={
+  "トゲ": "モンスターの体に生えるトゲ。アルミニウム合金などの製作に使います。",
+  "家禽の羽": "羽毛布や硬い糸の製作に使う羽です。",
+  "獣の血": "工事用プラスチックやロングナイフの製作に使う、野獣の血液です。",
+  "墨袋": "モンスターの体内にある墨袋。高分子繊維やソーラーパネルの製作に使います。",
+  "胸骨": "モンスターの胸の骨。コーティング織物やオールスチールフレームの製作に使います。",
+  "触角": "モンスターの頭部に生える触角。フェロシリコンの製作に使います。",
+  "硬い甲鉗": "モンスターの硬いはさみ。バイオテキスタイルなどの製作に使います。",
+  "獣の足": "野獣の足。武器のパーツの製作に使います。",
+  "骨": "野獣の骨。六角ネジなどの製作に使います。",
+  "毒腺": "モンスターが毒を出す器官。マンガン鋼パイプやライクラ繊維の製作に使います。",
+  "鱗": "モンスターから手に入る、うろこ状の素材です。",
+  "キバ": "モンスターが落とす牙。合金やPE繊維の製作に使います。",
+  "綿毛": "モンスターの綿毛。コーティング織物やオールスチールフレームの製作に使います。",
+  "触手": "弾力のあるモンスターの触手。炭素精密鋼などの製作に使います。",
+  "灰色うさぎの毛": "ふわふわした灰色の毛。ナノマテリアルの入手にも使えます。",
+  "獣の毛": "柔らかい野獣の毛。フランネルや革の製作に使います。",
+  "獣の袋角": "生えたばかりの柔らかい角。武器やアーマーの製作に使います。",
+  "油脂": "潤滑性のある野獣の油脂。UMP9サブマシンガンの製作に使います。",
+  "獣の脊": "鋭い突起が並ぶ野獣の背骨。サンドイッチボードの製作に使います。",
+  "吸盤": "モンスターの体に付く吸盤。ニッケルチタン合金や海藻スポンジの製作に使います。",
+  "硬い甲尾": "モンスターの硬い尾。毛織布の製作に使います。",
+  "獣の皮": "柔らかい野獣の皮。アーマーや衣装の製作に使います。",
+  "爪": "動物の鋭い爪。武器の製作に使います。",
+  "柔らかい殻": "モンスターの柔らかい殻。非晶質合金やコーラルフリースの製作に使います。",
+  "獣の牙": "鋭い野獣の牙。ククリナイフやドローンの中級モジュールの製作に使います。",
+  "獣の腱": "弾力のある野獣の腱。コンパウンドボウやアーマーの製作に使います。",
+  "獣の尻尾": "高温合金の製作に使う野獣の尻尾です。",
+  "背びれ": "モンスターの背びれ。ナノメートル繊維の製作に使います。",
+  "硬い甲皮": "モンスターの丈夫な甲皮。高級感染治療薬の調合に使います。",
+  "白うさぎの毛": "ふわふわした白い毛。合金の製作に使え、ナノマテリアルを燃やすのにも適しています。",
+  "獣の角": "鋭い野獣の角。メリケンサックなどの製作に使います。",
+  "鋭い骨": "硬く鋭いモンスターの背骨。レジスタンス合金やコーティングファブリックの製作に使います。"
+};
 function mtile(x,i,k){var G=k=="semi"?(SJB[x.c]?x.c:""):gjOf((x.nt||"")+" "+(x.d||""));return '<div class="mtt'+(x.d=="未登録"&&!x.nt?' un':'')+'" role="button" tabindex="0" aria-expanded="false" data-ms="'+(k||"item")+'" data-mti="'+i+'"'+(G?' style="--jc:'+(k=="semi"?SJB[G][1]:GJC[G])+'"':'')+'>'+(G?'<span class="mttg" title="'+G+'限定">'+cic(G)+'</span>':'')+(x.v&&x.c=="花・苗"?bimg(x.v[0].img).replace('<img ','<img class="wb" '):bimg(x.img||(x.v&&x.v[0].img)))+'<b>'+esc(x.dn||x.n)+'</b></div>'}
 function mtOpen(c,ns){var g=c.parentNode,was=c.classList.contains("open");g.querySelectorAll(".mtt.open").forEach(function(x){x.classList.remove("open");x.setAttribute("aria-expanded","false")});var old=g.querySelector(".mtpanel");if(old)old.remove();if(was)return;c.classList.add("open");c.setAttribute("aria-expanded","true");if(!c.querySelector(".rimx"))c.insertAdjacentHTML("beforeend",'<span class="rimx" aria-hidden="true"><b></b></span>');var tiles=[].slice.call(g.querySelectorAll(".mtt")),idx=tiles.indexOf(c),cols=getComputedStyle(g).gridTemplateColumns.split(" ").length||4,end=Math.min(tiles.length-1,Math.floor(idx/cols)*cols+cols-1);var pn=document.createElement("div");pn.className="mtpanel";var ms=c.dataset.ms||"item";SQON=1;var mrh=mrow((ms=="spec"?FSPC:DATA[ms]).items[+c.dataset.mti],+c.dataset.mti,ms);SQON=0;pn.innerHTML=mrh+(ms=="item"?'<small class="mtpk">入手方法</small>':'');var r=pn.firstChild;if(ms=="item"){
   var mi=r.querySelector(".mi"),item=DATA.item.items[+c.dataset.mti],label=pn.lastChild;
   mi.insertBefore(label,mi.children[1]||null);
-  var description=item.c=="木材物資"&&WOOD_DESCRIPTIONS[item.n];
+  var descriptions={"木材物資":WOOD_DESCRIPTIONS,"モンスター物資":MONSTER_DESCRIPTIONS};
+  var description=descriptions[item.c]?.[item.n];
   if(description)mi.insertAdjacentHTML("beforeend",'<p class="matdesc">'+esc(description)+'</p>');
 }var sx=r.querySelector(".splus");if(sx)sx.remove();var tx=r.querySelector(".mtx");if(tx)tx.hidden=false;if(ms=="item"){var rb=recBtn(DATA.item.items[+c.dataset.mti].n);if(rb)r.querySelector(".mi").insertAdjacentHTML("beforeend",rb)}tiles[end].insertAdjacentElement("afterend",pn);g.querySelectorAll(".jhl").forEach(function(x){if(x!=c)x.classList.remove("jhl")});if(!ns)pn.scrollIntoView({block:"nearest",behavior:"smooth"})}
 document.addEventListener("click",function(e){var t=e.target.closest(".mtt");if(t){mtOpen(t);return}var a=e.target.closest(".anv");if(a&&!e.target.closest("button,a")){anOpen(a)}});

@@ -2118,6 +2118,17 @@ document.addEventListener("click",function(e){var c=e.target.closest(".mt.mchip,
 
 function anOpen(c){var g=c.parentNode,was=c.classList.contains("open");g.querySelectorAll(".anv.open").forEach(function(x){x.classList.remove("open");x.setAttribute("aria-expanded","false")});var old=g.querySelector(".anpanel");if(old)old.remove();if(was)return;c.classList.add("open");c.setAttribute("aria-expanded","true");if(!c.querySelector(".rimx"))c.insertAdjacentHTML("beforeend",'<span class="rimx" aria-hidden="true"><b></b></span>');var tiles=[].slice.call(g.querySelectorAll(".anv")),idx=tiles.indexOf(c),cols=getComputedStyle(g).gridTemplateColumns.split(" ").length||4,end=Math.min(tiles.length-1,Math.floor(idx/cols)*cols+cols-1);var lab=g.closest(".anc").dataset.an;var D=DATA.item.items.filter(function(x){return x.n==lab})[0];var pn=document.createElement("div");pn.className="anpanel";pn.innerHTML=(c.querySelector("img")?"<img loading=\"lazy\" src=\""+c.querySelector("img").src+"\" alt=\"\">":"")+"<div><b>"+c.querySelector("b").innerHTML+"</b><small>"+esc(c.dataset.dl||(D?D.d:""))+"</small><span class=\""+c.querySelector(".anl").className+"\">"+c.querySelector(".anl").innerHTML+"</span></div>"+(c.dataset.desc?"<p class=\"andesc\">"+esc(c.dataset.desc)+"</p>":"");tiles[end].insertAdjacentElement("afterend",pn)}
 var SEMI_DESCRIPTIONS={
+  "ソーラーパネル": "工匠専用の半製品。荘園によく使われる素材で、一部の装備の製作にも使われる。",
+  "シリカゲル": "工匠専用の半製品。「ドローンのスーパーナビゲーター」を製作するための必須素材。",
+  "武器パーツ": "AWM狙撃銃、スタンバット、ライフルグレネード、A2擲弾銃を製作するのに必要な素材。",
+  "視床抑制安定剤": "刻印の埋め込みの途中に意識が侵食されないように使われる。装備製作台の「半製品」で製作できる。",
+  "金属線素材": "工匠専用の半製品。荘園によく使われる素材で、一部の装備の製作にも使われる。",
+  "中炭素鋼": "工匠専用の半製品。武器製作によく使われる素材。",
+  "オールスチールフレーム": "工匠専用の半製品。荘園によく使われる素材で、一部の装備の製作にも使われる。",
+  "漢麻布": "アーマー製作に必要な半製品。",
+  "硬質陶磁": "工匠専用の半製品。荘園によく使われる素材。",
+  "航空ベニア板": "工匠専用の半製品。武器製作によく使われる素材。",
+  "黒色火薬": "火薬はどんな時代でも最も危険なアイテムの一つ。弾薬箱を作るのは、火薬の多くの用途の一つにあたる。",
   "コンクリ": "工匠専用の半製品。荘園によく使われる素材。",
   "コーティング織物": "工匠専用の半製品。アーマー製作によく使われる素材。",
   "静電ファブリック": "工匠専用の半製品。アーマー製作によく使われる素材。",

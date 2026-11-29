@@ -1821,12 +1821,15 @@ Object.assign(PLANT_IMG2_RANK,{"img/pl3-994d85d0e7.webp":1,"img/pl3-1530808f2a-c
 Object.assign(PLANT_IMG2_RANK,{"img/pl3-122cc7d975.webp":3,"img/pl3-3b563708d2.webp":3,"img/pl3-0ec1c036c9.webp":3,"img/pl3-dd15632b49.webp":3,"img/pl3-80fa85b41d.webp":0,"img/pl3-6869d0a152.webp":3,"img/pl3-2bd3e7eeaf-clean.webp":4});
 Object.assign(PLANT_IMG2_RANK,{"img/pl4-7b10f6a205.webp": 2, "img/pl4-f7de073f9b.webp": 1, "img/pl4-a3d71ef5a9.webp": 2, "img/pl4-141acfc023.webp": 1, "img/pl4-7e10cd265d.webp": 1, "img/pl4-73a29f1394.webp": 1, "img/pl4-4a171c5945.webp": 1, "img/pl4-a34abaa687.webp": 1, "img/pl4-c9b3169c40.webp": 2});
 Object.keys(PLANT_IMG2_RANK).forEach(function(p){MATERIAL_BACKGROUND_RANK[p]=PLANT_IMG2_RANK[p]});
-Object.assign(MATERIAL_BACKGROUND_RANK,{"img/drill-dia-v2.webp":2,"img/drill-alloy-v2.webp":2,"img/drill-carbon-v2.webp":2,"img/drill-cast-v2.webp":2,"img/ichibi-seed-v2.webp":2,"img/hima-seed-v2.webp":2,"img/berry-seed-v2.webp":2,"img/volcanic-ash-v2.webp":2,"img/sp2-icho.webp":2,"img/sp2-oak.webp":2,"img/sp2-chiisana.webp":2,"img/sp2-jinzo.webp":2,"img/sp2-kikai1.webp":2,"img/sp2-nut.webp":2,"img/sp2-resist.webp":2,"img/sp2-cond.webp":2,"img/sp2-bearing.webp":2,"img/sp2-ic.webp":2,"img/sp2-optmod.webp":2,"img/sp2-seiho.webp":2,"img/sp2-micro.webp":2,"img/sp2-raremicro.webp":2,"img/sp2-saikochiku.webp":2,"img/sp2-kioku2.webp":2,"img/sp2-kioku1.webp":2,"img/sp2-stepper.webp":2,"img/sp2-etching.webp":2,"img/sp2-kobunshi.webp":2,"img/sp2-polyester.webp":2,"img/sp2-handguard.webp":2,"img/sp2-bodan.webp":2});
+Object.assign(MATERIAL_BACKGROUND_RANK,{"img/hen-europe-kani-niku.webp":3,"img/hen-tobiuo-niku.webp":3,"img/drill-dia-v2.webp":2,"img/drill-alloy-v2.webp":2,"img/drill-carbon-v2.webp":2,"img/drill-cast-v2.webp":2,"img/ichibi-seed-v2.webp":2,"img/hima-seed-v2.webp":2,"img/berry-seed-v2.webp":2,"img/volcanic-ash-v2.webp":2,"img/sp2-icho.webp":2,"img/sp2-oak.webp":2,"img/sp2-chiisana.webp":2,"img/sp2-jinzo.webp":2,"img/sp2-kikai1.webp":2,"img/sp2-nut.webp":2,"img/sp2-resist.webp":2,"img/sp2-cond.webp":2,"img/sp2-bearing.webp":2,"img/sp2-ic.webp":2,"img/sp2-optmod.webp":2,"img/sp2-seiho.webp":2,"img/sp2-micro.webp":2,"img/sp2-raremicro.webp":2,"img/sp2-saikochiku.webp":2,"img/sp2-kioku2.webp":2,"img/sp2-kioku1.webp":2,"img/sp2-stepper.webp":2,"img/sp2-etching.webp":2,"img/sp2-kobunshi.webp":2,"img/sp2-polyester.webp":2,"img/sp2-handguard.webp":2,"img/sp2-bodan.webp":2});
 function materialBackgroundRank(img){
   return MATERIAL_BACKGROUND_RANK[img]??5;
 }
 function materialCardRank(x){
-  return materialBackgroundRank(x.img||(x.v&&x.v[0].img));
+  var img=x.img||(x.v&&x.v[0].img);
+  // Place fish without images after gray (0) and before green (1).
+  if(!img&&x.c=="魚・海産物")return 0.5;
+  return materialBackgroundRank(img);
 }
 function secBody(){
 var D=DATA[sec],h="";

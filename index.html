@@ -49,10 +49,10 @@ body[data-sec="item"] #main .anpanel .anl i{
   display:inline-block;
   box-sizing:border-box;
   max-width:100%;
-  font-size:.68rem!important;
-  line-height:1.6!important;
+  font-size:var(--frame-text-size)!important;
+  line-height:var(--frame-text-leading)!important;
   letter-spacing:normal;
-  padding:2px 7px!important;
+  padding:var(--frame-label-padding)!important;
   white-space:normal;
   overflow-wrap:anywhere;
   vertical-align:top;
@@ -422,7 +422,7 @@ body[data-sec="item"] #main .anv b,body[data-sec="bio"] #main .anv b{font-size:.
 body[data-sec] #main .anpanel .anl{justify-content:flex-start!important;display:flex!important;padding:0!important}
 
 body[data-sec="item"] #main .anv .anl,body[data-sec="bio"] #main .anv .anl{display:flex!important;flex-wrap:wrap;justify-content:center;gap:2px!important;padding:0!important}
-body[data-sec="item"] #main .anv .anl i,body[data-sec="bio"] #main .anv .anl i{font-size:.5rem!important;line-height:1.5;padding:0 3px!important;white-space:nowrap}
+body[data-sec="item"] #main .anv .anl i,body[data-sec="bio"] #main .anv .anl i{font-size:var(--frame-text-size)!important;line-height:var(--frame-text-leading);padding:var(--frame-label-padding)!important;white-space:nowrap}
 body[data-sec="item"] #main .anv,body[data-sec="bio"] #main .anv{cursor:default}
 body[data-sec="item"] #main .anv[data-dl="入手方法"] .anl i,body[data-sec="bio"] #main .anv[data-dl="入手方法"] .anl i{color:#d9b45f;border-color:color-mix(in srgb,#d9b45f 45%,transparent)}
 
@@ -805,6 +805,28 @@ body[data-sec] #main .cgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 body[data-sec="qa"] .nbcov,body[data-sec="qa"] .nbf,body[data-sec="qa"] .nbb{border-radius:18px}body[data-sec="qa"] .nbs{font-size:.9rem;letter-spacing:.2em;color:#d8c8a6}
 .nbl{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.85));opacity:0;pointer-events:none}.nbsh{position:absolute;left:0;right:0;top:0;z-index:19;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(40,25,10,.45),rgba(40,25,10,.12) 45%,rgba(40,25,10,0) 80%)}body[data-sec="qa"] #main.nbin>*:not(.nbcov){animation:none}body[data-sec="qa"] .nbsh{border-radius:18px}
+/* Shared sizing for framed text, based on the recipe note badge. */
+:root{
+  --frame-text-size:.68rem;
+  --frame-text-leading:1.6;
+  --frame-label-padding:0 6px;
+}
+body[data-sec] #main :is(.rnt,.rna,.rwq,.tag,.lc,.mpl,.dcab,.dcx em,.rkb,.jrace,.eqev,
+  .evwa i,.eth small,.etr em,.mi>em,.ntrw>em,.fsnt>em,.anpanel .anl i,
+  .anv .anl i,.anl em,.mtc,.spbp span,.rmbc,
+  .chip,.fsub button,.anj button,.rkc,.calk,.fsa,.cvt,.cfb,.qgl,#mpall){
+  font-size:var(--frame-text-size)!important;
+  line-height:var(--frame-text-leading)!important;
+  letter-spacing:normal;
+}
+body[data-sec] #main :is(.rnt,.rna,.rwq,.tag,.lc,.mpl,.dcab,.dcx em,.rkb,.jrace,.eqev,
+  .evwa i,.eth small,.etr em,.mi>em,.ntrw>em,.fsnt>em,.anpanel .anl i,
+  .anv .anl i,.anl em,.mtc,.spbp span){
+  box-sizing:border-box;
+  max-width:100%;
+  padding:var(--frame-label-padding)!important;
+  overflow-wrap:anywhere;
+}
 </style>
 <meta name="theme-color" content="#0d1118">
 <meta name="mobile-web-app-capable" content="yes">

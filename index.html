@@ -1694,7 +1694,10 @@ var MPINFO={"青空麦畑": ["1~5", "人々は火災後の廃墟で再び建造�
 function mpInfo(n){var z=MPINFO[n];if(!z)return "";return '<div class="mpg">'+(z[3]?'<div class="mpgn">'+esc(z[3])+'</div>':'')+((z[0]||z[2])?'<div class="mpgr">'+(z[0]?'<span>おすすめ戦闘Lv</span><b>'+esc(z[0])+'</b>':'')+(z[2]?'<span>レベル区間</span><b>'+esc(z[2])+'</b>':'')+'</div>':'')+'<p>'+esc(z[1])+'</p></div>'}
 function mrow(x,i,k){
 if((k=="bio"||k=="item")&&(x.c=="動物"||x.c=="花・苗")&&x.v){
-var cards=k=="item"?x.v.slice().sort(function(a,b){return materialBackgroundRank(a.img)-materialBackgroundRank(b.img)}):x.v;
+var cards=k=="item"?x.v.slice().sort(function(a,b){
+  return materialBackgroundRank(a.img)-materialBackgroundRank(b.img)||
+    (x.n=="花"?flowerTypeRank(a.nm)-flowerTypeRank(b.nm):0);
+}):x.v;
 return '<div class="anc" data-an="'+esc(x.n)+'"><div class="anh"><b>'+esc(x.n)+'</b><span>'+x.v.length+'種</span></div><div class="ang">'+cards.map(function(v){return '<div class="anv" role="button" tabindex="0" aria-expanded="false"'+(v.dl?' data-dl="'+v.dl+'"':'')+(v.desc?' data-desc="'+esc(v.desc)+'"':'')+'>'+(v.img?'<img loading="lazy" src="'+v.img+'" alt="" loading="lazy">':'<div class="noimg">画像なし</div>')+'<b>'+(v.nm?esc(v.nm):'<i>名称未登録</i>')+'</b><span class="anl'+(v.loc=="未登録"?' un':'')+'">'+esc(v.loc).split("・").map(function(l){var u=l.replace(/&amp;/g,"&");return isMap(u)?'<i class="mli">'+mpA(u)+'</i>':'<i class="'+(k=="item"&&isUnlinkedField(mpB(u))?'field-name':'k-'+lcK(u))+'">'+l+'</i>'}).join("")+'</span></div>'}).join("")+'</div></div>'}
 if(k=="drone"){var ab=x.c=="アルファ";return '<div class="dc dt" role="button" tabindex="0" aria-expanded="false" data-di="'+i+'"><div class="dch">'+(x.img?'<img loading="lazy" class="dci" src="'+x.img+'" alt="" loading="lazy">':'<div class="dci noimg">画像なし</div>')+'<div class="dcm"><b>'+esc(x.ty||x.n)+'</b><span><i class="dcab '+(ab?'a':'b')+'">'+(ab?'α':'β')+'</i>'+esc(x.n)+'</span></div></div><div class="dcx">'+(x.nt?'<em>'+esc(x.nt)+'</em>':'')+'<p>'+esc(x.desc&&x.desc!="未登録"?x.desc:"説明未登録")+'</p></div>'+(x.sk&&x.sk.length?'<div class="dcs"><small>塗装違い</small><div class="dcg">'+x.sk.map(function(v){return '<figure class="sk'+v.r+'" title="'+esc(v.n)+'"><img loading="lazy" src="'+v.img+'" alt="'+esc(v.n)+'" loading="lazy"><figcaption>'+esc(v.n)+'</figcaption></figure>'}).join("")+'</div></div>':'')+'</div>'}
 if(k=="map"){var ch=function(a){return a.length?'<div class="mig">'+a.map(function(z){var u=MPIMG[z]||matImg(z)||(MALIAS[z]?matImg(MALIAS[z]):"")||MIMG[z]||"",G=matLoc(z)||(MALIAS[z]?matLoc(MALIAS[z]):null),inner=u?'<img loading="lazy" src="'+u+'" alt="'+esc(z)+'">':'<i>'+esc(z)+'</i>';return G?'<button type="button" class="mic go'+(u?'':' nt')+'" data-go="'+esc(MALIAS[z]||z)+'" title="'+esc(z)+'" aria-label="'+esc(z)+'">'+inner+'</button>':'<span class="mic'+(u?'':' nt')+'" title="'+esc(z)+'">'+inner+'</span>'}).join("")+'</div>':'<span class="lc un">未登録</span>'},row=function(t,a,c){return a&&a.length?'<div class="mps '+c+'"><span class="mpk">'+t+'</span>'+ch(a)+'</div>':''};
@@ -1826,11 +1829,18 @@ Object.assign(MATERIAL_BACKGROUND_RANK,{"img/hen-europe-kani-niku.webp":3,"img/h
 function materialBackgroundRank(img){
   return MATERIAL_BACKGROUND_RANK[img]??5;
 }
+function flowerTypeRank(name){
+  var types=[/バラ|薔薇/,/アジサイ|紫陽花/,/ヒヤシンス/,/アサガオ|朝顔/];
+  var index=types.findIndex(function(type){return type.test(name)});
+  return index<0?types.length:index;
+}
 function materialCardRank(x){
   var img=x.img||(x.v&&x.v[0].img);
   // Place fish without images after gray (0) and before green (1).
   if(!img&&x.c=="魚・海産物")return 0.5;
-  return materialBackgroundRank(img);
+  var rank=materialBackgroundRank(img);
+  if(rank==3&&x.c=="魚・海産物"&&x.n.endsWith("の肉"))return 3.5;
+  return rank;
 }
 function secBody(){
 var D=DATA[sec],h="";

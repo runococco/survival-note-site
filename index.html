@@ -854,6 +854,9 @@ html.rgdo{overflow:hidden}
 .rgdp .rplus{visibility:hidden;pointer-events:none}
 .rgdp .rrw{cursor:default}
 .rgdx{position:absolute;top:8px;right:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--sf);border:1px solid var(--ln);border-radius:8px;color:var(--tx);cursor:pointer}.rgdx svg{width:18px;height:18px}
+/* 備考などのタグ：Safariで文字が数文字ずつ縦に折り返されないよう、幅を中身に合わせて通常の折り返しにする */
+#main :is(.rnt,.rna,.rwq,.mi>em,.ntrw>em,.fsnt>em){text-wrap:wrap}
+#main .rnt{width:max-content;max-width:100%}
 </style>
 <meta name="theme-color" content="#0d1118">
 <meta name="mobile-web-app-capable" content="yes">

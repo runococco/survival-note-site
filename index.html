@@ -1538,6 +1538,17 @@ var ANIMAL_NEW=[["鶏","黒褐色矮鶏","卵","品種は矮鶏です。卵を�
   ["ウシ","栗色短角子牛","飼育","品種は短角牛。成長するとミルクを産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-calf-chestnut.webp"],
   ["ウシ","赤褐色短角子牛","飼育","品種は短角牛。成長するとミルクを産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-calf-red-brown.webp"],
   ["ウシ","黒白短角牛（子ども）","飼育","品種は短角牛。成長するとミルクを産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-calf-black-white.webp"]
+,
+  ["ウシ","スケルトン短角牛（子ども）","飼育","品種は短角牛。成長するとミルクを産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-calf-skeleton.webp"],
+  ["ヒツジ","黄土色もふもふ子羊","飼育","品種はもふもふ羊。成長するとウールを産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-lamb-ochre.webp"],
+  ["ヒツジ","ライトグレーもふもふ子羊","飼育","品種はもふもふ羊。成長するとウールを産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-lamb-light-gray.webp"],
+  ["ヒツジ","ダークグレーもふもふ子羊","飼育","品種はもふもふ羊。成長するとウールを産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-lamb-dark-gray.webp"],
+  ["ヒツジ","コーヒーフワフワ羊（子ども）","飼育","品種はもふもふ羊。成長するとウールを産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-lamb-coffee.webp"],
+  ["ブタ","栗色長鼻子豚","飼育","品種は長鼻豚。成長すると剛毛を産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-piglet-chestnut.webp"],
+  ["ブタ","茶色長鼻子豚","飼育","品種は長鼻豚。成長すると剛毛を産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-piglet-brown.webp"],
+  ["ブタ","黒焦げ長鼻子豚","飼育","品種は長鼻豚。成長すると剛毛を産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-piglet-charred.webp"],
+  ["ブタ","赤褐色長鼻豚（子ども）","飼育","品種は長鼻豚。成長すると剛毛を産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-piglet-red-brown.webp"],
+  ["ブタ","深紫色長鼻子豚","飼育","品種は長鼻豚。成長すると剛毛を産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-piglet-deep-purple.webp"]
 ];
 ANIMAL_NEW.forEach(function(a){var g=DATA.item.items.find(function(x){return x.n==a[0]&&x.c=="動物"});if(!g||g.v.some(function(v){return v.nm==a[1]}))return;g.v.push({nm:a[1],img:a[4],loc:a[2],dl:"入手方法",desc:a[3]})});
 var XIMG={"魚の標本用の板":"img/spec-board-v1.webp","防弾陶磁":"img/sp2-bodan.webp","戦術ハンドガード":"img/sp2-handguard.webp"}; var MATI=null;function matImg(n){if(!MATI){MATI={};DATA.item.items.concat(DATA.semi.items).forEach(function(x){var u=x.img||(x.v&&x.v[0]&&x.v[0].img);if(u&&!MATI[x.n])MATI[x.n]=u;if(x==otherPlants)x.v.forEach(function(v){if(v.img){MATI[v.nm]=v.img;if(v.n)MATI[v.n]=v.img}})})}if(MATI[n])return MATI[n];if(XIMG[n])return XIMG[n];for(var k in MATI){if(k.slice(-1)=="…"&&n.indexOf(k.slice(0,-1))==0)return MATI[k]}return ""}

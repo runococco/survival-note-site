@@ -1645,7 +1645,7 @@ rows.push(["売上","交易売価 "+calYen(D.sp)+" × "+D.n.toLocaleString(ja)+"
 rows.push(["手数料",(CAL.fee==0.1?"連盟会員":"通常")+" "+Math.round(CAL.fee*100)+"%","−"+calYen(D.fee),TX,SF,LN]);
 rows.push(["購入総合計","足りない分を交易で買う","−"+calYen(D.buy),TX,SF,LN]);
 rows.push(["利益","売上 − 手数料 − 購入総合計",sg(D.pf),D.pf<0?"#f08a86":"#9fd3b6",D.pf<0?"#2a1a1f":"#16262a",D.pf<0?"#d9625f":"#7fb39a",1]);
-D.breakEven.forEach(function(row){rows.push(["赤字にならない交易売価",row.label+(row.price===null?"／未入力："+row.miss:"／販売総額 "+calYen(row.price*D.n)+" 以上"),row.price===null?"単価を入れると出ます":"1個 "+calYen(row.price)+" 以上","#a9c8e6",SF,"#7fa7c9",row.lc]);});
+D.breakEven.forEach(function(row){if(row.price===null&&row.label=="材料をすべて購入")return;rows.push(["赤字にならない交易売価",row.label+(row.price===null?"／未入力："+row.miss:"／販売総額 "+calYen(row.price*D.n)+" 以上"),row.price===null?"単価を入れると出ます":"1個 "+calYen(row.price)+" 以上","#a9c8e6",SF,"#7fa7c9",row.lc]);});
 if(!eq)rows.push(["原価","材料を全部交易で買った場合",calYen(D.cost),TX,SF,LN]);
 var hH=100,mH=58,rH=56,H=P+hH+34+D.R.length*mH+14+rows.length*(rH+8)+40;
 var c=document.createElement("canvas");c.width=W*S;c.height=H*S;var g=c.getContext("2d");g.scale(S,S);g.fillStyle="#0a0e17";g.fillRect(0,0,W,H);

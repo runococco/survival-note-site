@@ -1573,8 +1573,8 @@ h+=x.mt.map(function(m,j){
 return h+'<div class="calsum" id="calsum"></div><button type="button" class="calsv" data-csv><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>結果を画像で保存</button>'}
 function calUpd(){
 if(CAL.tab=="pay"){payUpd();return}if(CAL.tab=="memo"){mmUpd();return}var x=calCur();if(!x||!x.mt||!$("#calsum"))return;
-var q=Math.max(1,Math.floor(calNum(CAL.qty))||1),y=x.y||1,cr=Math.ceil(q/y),n=cr*y,cost=0,buy=0,miss=0,ja="ja-JP";
-x.mt.forEach(function(m,j){var all=!!CALS.a[m[0]],need=m[1]*cr,own=all?need:Math.floor(calNum(CALS.o[m[0]])),pr=Math.floor(calNum(CALS.p[m[0]])),lack=Math.max(0,need-own),r=$("#calr"+j);$("#caln"+j).textContent=need.toLocaleString("ja-JP");cost+=need*pr;buy+=lack*pr;if(!pr&&lack)miss++;
+var q=Math.max(1,Math.floor(calNum(CAL.qty))||1),y=x.y||1,cr=Math.ceil(q/y),n=cr*y,cost=0,buy=0,miss=0,missAll=0,ja="ja-JP";
+x.mt.forEach(function(m,j){var all=!!CALS.a[m[0]],need=m[1]*cr,own=all?need:Math.floor(calNum(CALS.o[m[0]])),pr=Math.floor(calNum(CALS.p[m[0]])),lack=Math.max(0,need-own),r=$("#calr"+j);$("#caln"+j).textContent=need.toLocaleString("ja-JP");cost+=need*pr;buy+=lack*pr;if(!pr){missAll++;if(lack)miss++;}
 $("#calm"+j).classList.toggle("ok",!lack);$("#calm"+j).classList.toggle("all",all);var oi=$("#calm"+j+" [data-own]");if(oi)oi.disabled=all;var os=$("#calm"+j+" [data-owns]");var pi=$("#calm"+j+" [data-pr]");if(pi){if(!lack){if(!pi.disabled){pi.disabled=true;pi.value="0"}}else if(pi.disabled){pi.disabled=false;pi.value=mmCm(CALS.p[m[0]])}}if(os){os.disabled=all;if(os.dataset.need!=need){os.dataset.need=need;os.innerHTML=calOop(need)}}
 r.innerHTML=lack?'<span class="calbuy">不足 <b>'+lack.toLocaleString(ja)+'</b> 個を購入'+(pr?' ＝ <b>'+calYen(lack*pr)+'</b>':'')+'</span>':'<span class="calenough">'+(all?'全部所持':'所持で足りています')+'</span>'});
 var sp=Math.floor(calNum(CALS.s[x.n])),gross=sp*n,fee=Math.round(gross*CAL.fee),net=gross-fee,pf=net-buy,pc=net-cost;function sg(v){return (v<0?'−':'+')+calYen(Math.abs(v))}
@@ -1582,16 +1582,23 @@ $("#calsum").innerHTML=(CAL.tab=="eq"?'<div class="csbig cstot">'+calIc("cart")+
 +'<div class="cs"><span>'+calIc("pct","sm")+'手数料<small>'+(CAL.fee==0.1?'連盟会員':'通常')+' '+Math.round(CAL.fee*100)+'%</small></span><b class="csm">−'+calYen(fee)+'</b></div>'
 +'<div class="cs"><span>'+calIc("cart","sm")+'購入総合計<small>足りない分を交易で買う</small></span><b class="csm">−'+calYen(buy)+'</b></div>'
 +'<div class="csbig'+(pf<0?' neg':'')+'">'+calIc(pf<0?"down":"up")+'<span>利益<small>売上 − 手数料 − 購入総合計</small></span><b>'+sg(pf)+'</b></div>'
-+(cost?'<div class="csbe">'+calIc("flag","sm")+'<span>赤字にならない交易売価</span><b><small>1個</small>'+calYen(calBe(cost,n,CAL.fee))+'<small>以上</small><em>販売総額 '+calYen(calBe(cost,n,CAL.fee)*n)+' 以上</em></b></div>':'')+(CAL.tab=="eq"?(own0(x,n)?'':'<p class="csx">材料を全部交易で買った場合の利益 <b>'+sg(pc)+'</b></p>'):'<p class="csx">原価（材料を全部交易で買った場合）<b>'+calYen(cost)+'</b>'+(own0(x,n)?'':'　→ 利益 <b>'+sg(pc)+'</b>')+'</p>')
++calBreakEvenRows(buy,cost,n,CAL.fee,miss,missAll).map(function(row){
+  return '<div class="csbe">'+calIc("flag","sm")+'<span>赤字にならない交易売価<small style="display:block">'+row.label+'</small></span><b>'+(row.price===null?'単価未入力':'<small>1個</small>'+calYen(row.price)+'<small>以上</small><em>販売総額 '+calYen(row.price*n)+' 以上</em>')+'</b></div>';
+}).join("")+(CAL.tab=="eq"?(own0(x,n)?'':'<p class="csx">材料を全部交易で買った場合の利益 <b>'+sg(pc)+'</b></p>'):'<p class="csx">原価（材料を全部交易で買った場合）<b>'+calYen(cost)+'</b>'+(own0(x,n)?'':'　→ 利益 <b>'+sg(pc)+'</b>')+'</p>')
 +(miss||!sp?'<p class="csw">'+(miss?'交易単価が未入力の材料が'+miss+'つあります（0として計算）。':'')+(!sp?'<span class="csr">交易売価が未入力です。</span>':'')+'</p>':'')}
 function calBe(c,n,r){if(!c)return 0;var p=Math.max(1,Math.ceil(c/(1-r)/n));function ok(v){var g=v*n;return g-Math.round(g*r)>=c}while(p>1&&ok(p-1))p--;while(!ok(p))p++;return p}
+function calBreakEvenRows(buy,cost,n,fee,miss,missAll){
+  var rows=[{label:"不足分だけ購入",price:miss?null:calBe(buy,n,fee)}];
+  if(buy!==cost||miss!==missAll)rows.push({label:"材料をすべて購入",price:missAll?null:calBe(cost,n,fee)});
+  return rows;
+}
 function calQop(){var h='<option value="" selected hidden></option>';for(var i=1;i<=100;i++)h+='<option value="'+i+'">'+i+'個</option>';return h}
 function calOop(nd){var v=[0],h='<option value="" selected hidden></option>',st=1;if(nd<=100)for(var i=1;i<nd;i++)v.push(i);else for(var b=1;b<nd;b*=10)for(var k=1;k<10&&b*k<nd;k++)v.push(b*k);v.push(nd);v.forEach(function(i){h+='<option value="'+i+'">'+i.toLocaleString("ja-JP")+'個'+(i==nd?'（必要数）':'')+'</option>'});return h}
 /* 計算結果を画像にする（canvasに描いて、保存・共有ダイアログを出す） */
-function calShotData(){var x=calCur();if(!x||!x.mt)return null;var q=Math.max(1,Math.floor(calNum(CAL.qty))||1),y=x.y||1,cr=Math.ceil(q/y),n=cr*y,cost=0,buy=0;
-var R=x.mt.map(function(m){var all=!!CALS.a[m[0]],need=m[1]*cr,own=all?need:Math.floor(calNum(CALS.o[m[0]])),pr=Math.floor(calNum(CALS.p[m[0]])),lack=Math.max(0,need-own);cost+=need*pr;buy+=lack*pr;return {n:m[0],img:IM[m[0]]||matImg(m[0]),need:need,own:Math.min(own,need),all:all,lack:lack,pr:pr}});
+function calShotData(){var x=calCur();if(!x||!x.mt)return null;var q=Math.max(1,Math.floor(calNum(CAL.qty))||1),y=x.y||1,cr=Math.ceil(q/y),n=cr*y,cost=0,buy=0,miss=0,missAll=0;
+var R=x.mt.map(function(m){var all=!!CALS.a[m[0]],need=m[1]*cr,own=all?need:Math.floor(calNum(CALS.o[m[0]])),pr=Math.floor(calNum(CALS.p[m[0]])),lack=Math.max(0,need-own);cost+=need*pr;buy+=lack*pr;if(!pr){missAll++;if(lack)miss++;}return {n:m[0],img:IM[m[0]]||matImg(m[0]),need:need,own:Math.min(own,need),all:all,lack:lack,pr:pr}});
 var sp=Math.floor(calNum(CALS.s[x.n])),gross=sp*n,fee=Math.round(gross*CAL.fee),net=gross-fee;
-return {x:x,n:n,cr:cr,y:y,R:R,sp:sp,gross:gross,fee:fee,buy:buy,cost:cost,pf:net-buy,pc:net-cost,be:calBe(cost,n,CAL.fee)}}
+return {x:x,n:n,cr:cr,y:y,R:R,sp:sp,gross:gross,fee:fee,buy:buy,cost:cost,pf:net-buy,pc:net-cost,breakEven:calBreakEvenRows(buy,cost,n,CAL.fee,miss,missAll)}}
 function calLoad(u){return new Promise(function(ok){if(!u){ok(null);return}var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u})}
 function calShot(){if(CAL.tab=="memo"){mmShot();return}var D=calShotData();if(!D)return;Promise.all([calLoad(D.x.img)].concat(D.R.map(function(r){return calLoad(r.img)}))).then(function(I){
 var S=2,W=540,P=20,F='"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif',ja="ja-JP",eq=CAL.tab=="eq",TX="#e3e7ef",MU="#8b95aa",SF="#121825",LN="#273047";
@@ -1601,7 +1608,7 @@ rows.push(["売上","交易売価 "+calYen(D.sp)+" × "+D.n.toLocaleString(ja)+"
 rows.push(["手数料",(CAL.fee==0.1?"連盟会員":"通常")+" "+Math.round(CAL.fee*100)+"%","−"+calYen(D.fee),TX,SF,LN]);
 rows.push(["購入総合計","足りない分を交易で買う","−"+calYen(D.buy),TX,SF,LN]);
 rows.push(["利益","売上 − 手数料 − 購入総合計",sg(D.pf),D.pf<0?"#f08a86":"#9fd3b6",D.pf<0?"#2a1a1f":"#16262a",D.pf<0?"#d9625f":"#7fb39a",1]);
-if(D.cost)rows.push(["赤字にならない交易売価","販売総額 "+calYen(D.be*D.n)+" 以上","1個 "+calYen(D.be)+" 以上","#a9c8e6",SF,"#7fa7c9"]);
+D.breakEven.forEach(function(row){rows.push(["赤字にならない交易売価",row.label+(row.price===null?"":"／販売総額 "+calYen(row.price*D.n)+" 以上"),row.price===null?"単価未入力":"1個 "+calYen(row.price)+" 以上","#a9c8e6",SF,"#7fa7c9"]);});
 if(!eq)rows.push(["原価","材料を全部交易で買った場合",calYen(D.cost),TX,SF,LN]);
 var hH=100,mH=58,rH=56,H=P+hH+34+D.R.length*mH+14+rows.length*(rH+8)+40;
 var c=document.createElement("canvas");c.width=W*S;c.height=H*S;var g=c.getContext("2d");g.scale(S,S);g.fillStyle="#0a0e17";g.fillRect(0,0,W,H);

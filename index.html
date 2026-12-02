@@ -1399,7 +1399,7 @@ var PLANT_DESCRIPTIONS={
     desc:"荘園で栽培したこの品種の群れを採集すると入手できます。栽培箱に挿して飾れます。"
   });
 });
-["アジサイ","ヒヤシンス"].forEach(function(type){
+["薔薇","アジサイ","ヒヤシンス"].forEach(function(type){
   var seed="星空ディスカラー"+type+"の種";
   PLANT_LOC.set(seed,["密集栽培"]);
   PLANT_DESCRIPTIONS[seed]="極上で貴重な"+type+"の品種。花びらは銀河から落ちたような鱗甲をまとい、終末世界で輝きを放ちます。";
@@ -1409,7 +1409,11 @@ var PLANT_DESCRIPTIONS={
   ["虹大根の苗","有機大根"],
   ["金色のスイカの苗","有機スイカ"],
   ["金色の大根の苗","有機大根"],
-  ["星空のスイカの苗","有機スイカ"]
+  ["星空のスイカの苗","有機スイカ"],
+  ["金色のパイナップルの苗","有機パイナップル"],
+  ["星空のパイナップルの苗","有機パイナップル"],
+  ["金色のかぼちゃの苗","有機かぼちゃ"],
+  ["星空のかぼちゃの苗","有機かぼちゃ"]
 ].forEach(function(plant){
   PLANT_LOC.set(plant[0],["密集栽培"]);
   PLANT_DESCRIPTIONS[plant[0]]="荘園で"+plant[1]+"を密植栽培すると、ごくまれに変異してできる苗です。";
@@ -1423,6 +1427,11 @@ PLANT_DESCRIPTIONS["純粋な緑ブドウの苗"]="農地にブドウ棚を設�
 PLANT_DESCRIPTIONS["純粋な紫ブドウの苗"]="農地にブドウ棚を設置して苗を植えると、時期が来たら藤の花のような紫色のブドウが実ります。";
 PLANT_LOC.set("有機ゆずの苗",["密集栽培"]);
 var berrySeed=DATA.item.items.find(function(x){return x.n=="ベリーの種"&&x.c=="食材"});
+MIMG["星空ディスカラー薔薇の種"]="img/plant-cabinet-rose-starry.webp";
+MIMG["金色のパイナップルの苗"]="img/plant-cabinet-pineapple-gold.webp";
+MIMG["金色のかぼちゃの苗"]="img/plant-cabinet-pumpkin-gold.webp";
+MIMG["星空のかぼちゃの苗"]="img/plant-cabinet-pumpkin-starry.webp";
+MIMG["星空のパイナップルの苗"]="img/plant-cabinet-pineapple-starry.webp";
 ["苗","種","他"].forEach(function(group){
   var plants={n:group,c:"花・苗",d:"入手方法",v:[]};
   PLANT_LOC.forEach(function(loc,n){
@@ -1545,7 +1554,6 @@ var ANIMAL_NEW=[["鶏","黒褐色矮鶏","卵","品種は矮鶏です。卵を�
   ["ヒツジ","ダークグレーもふもふ子羊","飼育","品種はもふもふ羊。成長するとウールを産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-lamb-dark-gray.webp"],
   ["ヒツジ","コーヒーフワフワ羊（子ども）","飼育","品種はもふもふ羊。成長するとウールを産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-lamb-coffee.webp"],
   ["ブタ","栗色長鼻子豚","飼育","品種は長鼻豚。成長すると剛毛を産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-piglet-chestnut.webp"],
-  ["ブタ","茶色長鼻子豚","飼育","品種は長鼻豚。成長すると剛毛を産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-piglet-brown.webp"],
   ["ブタ","黒焦げ長鼻子豚","飼育","品種は長鼻豚。成長すると剛毛を産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-piglet-charred.webp"],
   ["ブタ","赤褐色長鼻豚（子ども）","飼育","品種は長鼻豚。成長すると剛毛を産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-piglet-red-brown.webp"],
   ["ブタ","深紫色長鼻子豚","飼育","品種は長鼻豚。成長すると剛毛を産出できる。飼育するには家畜用フェンスに入れる必要がある。","img/animal-cabinet-piglet-deep-purple.webp"]
@@ -1941,6 +1949,11 @@ var PLANT_IMG2_RANK={"img/pl2-9c8ffb1ca9.webp":2,"img/pl2-9465adf4b4.webp":1,"im
 Object.assign(PLANT_IMG2_RANK,{"img/pl3-994d85d0e7.webp":1,"img/pl3-1530808f2a-clean-edge.webp":4,"img/pl3-e9e880775c-clean.webp":4,"img/pl3-0ea1f7505f-clean-edge.webp":4,"img/pl3-02b82633de.webp":1,"img/pl3-23b6e6c66f.webp":2,"img/pl3-def821144d.webp":2,"img/pl3-a731c78d9c.webp":1,"img/pl3-780bf3d54e.webp":2,"img/pl3-53fd56d134.webp":3,"img/pl3-f5513a9175-clean-edge.webp":4,"img/pl3-a426522a1c.webp":1,"img/pl3-3dd51dbace.webp":2,"img/pl3-c4693fa889.webp":3,"img/pl3-87d2a576b9-clean-edge.webp":4,"img/pl3-c375fe0efc.webp":2,"img/pl3-181c73e433.webp":3,"img/pl3-847a18e603-clean-edge.webp":4,"img/pl3-18b3b7ef2d.webp":2,"img/pl3-b5c58b0b5f.webp":2,"img/pl3-c3f0b69a66.webp":2,"img/pl3-65ac9b2b23-edge.webp":3,"img/pl3-37795add1e.webp":3,"img/pl3-4706476781.webp":2,"img/pl3-0fe39f20cf.webp":3,"img/pl3-06997c9c24.webp":1,"img/pl3-c19d231069.webp":2,"img/pl3-7605129b28.webp":2,"img/pl3-6675707c2f.webp":2});
 Object.assign(PLANT_IMG2_RANK,{"img/pl3-122cc7d975.webp":3,"img/pl3-3b563708d2.webp":3,"img/pl3-0ec1c036c9.webp":3,"img/pl3-dd15632b49.webp":3,"img/infected-tomato-seedling-green.webp":1,"img/pl3-6869d0a152.webp":3,"img/pl3-2bd3e7eeaf-clean.webp":4});
 Object.assign(PLANT_IMG2_RANK,{"img/pl4-7b10f6a205.webp": 2, "img/wild-yellow-rose-seed.webp": 1, "img/pl4-a3d71ef5a9.webp": 2, "img/pl4-141acfc023.webp": 1, "img/pl4-7e10cd265d.webp": 1, "img/pl4-73a29f1394.webp": 1, "img/pl4-4a171c5945.webp": 1, "img/pl4-a34abaa687.webp": 1, "img/pl4-c9b3169c40.webp": 2});
+PLANT_IMG2_RANK["img/plant-cabinet-rose-starry.webp"]=4;
+PLANT_IMG2_RANK["img/plant-cabinet-pineapple-gold.webp"]=4;
+PLANT_IMG2_RANK["img/plant-cabinet-pumpkin-gold.webp"]=4;
+PLANT_IMG2_RANK["img/plant-cabinet-pumpkin-starry.webp"]=4;
+PLANT_IMG2_RANK["img/plant-cabinet-pineapple-starry.webp"]=4;
 Object.keys(PLANT_IMG2_RANK).forEach(function(p){MATERIAL_BACKGROUND_RANK[p]=PLANT_IMG2_RANK[p]});
 Object.assign(MATERIAL_BACKGROUND_RANK,{"img/hen-europe-kani-niku.webp":3,"img/hen-tobiuo-niku.webp":3,"img/drill-dia-v2.webp":2,"img/drill-alloy-v2.webp":2,"img/drill-carbon-v2.webp":2,"img/drill-cast-v2.webp":2,"img/ichibi-seed-v2.webp":2,"img/hima-seed-v2.webp":2,"img/berry-seed-v2.webp":2,"img/volcanic-ash-v2.webp":2,"img/sp2-icho.webp":2,"img/sp2-oak.webp":2,"img/sp2-chiisana.webp":2,"img/sp2-jinzo.webp":2,"img/sp2-kikai1.webp":2,"img/sp2-nut.webp":2,"img/sp2-resist.webp":2,"img/sp2-cond.webp":2,"img/sp2-bearing.webp":2,"img/sp2-ic.webp":2,"img/sp2-optmod.webp":2,"img/sp2-seiho.webp":2,"img/sp2-micro.webp":2,"img/sp2-raremicro.webp":2,"img/sp2-saikochiku.webp":2,"img/sp2-kioku2.webp":2,"img/sp2-kioku1.webp":2,"img/sp2-stepper.webp":2,"img/sp2-etching.webp":2,"img/sp2-kobunshi.webp":2,"img/sp2-polyester.webp":2,"img/sp2-handguard.webp":2,"img/sp2-bodan.webp":2});
 function materialBackgroundRank(img){

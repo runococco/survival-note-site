@@ -860,12 +860,10 @@ html.rgdo{overflow:hidden}
 .cgs.run i.cgrg{animation:cgrg .7s ease-out infinite}
 .cgs.run i.cgrg+i.cgrg{animation-delay:.35s}
 .cgs.hi .cgo{animation-duration:.06s}
-.cgsk{animation:cgsk .45s cubic-bezier(.3,.7,.4,1)}
 }
 @keyframes cgfl{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(-6px) rotate(45deg)}}
 @keyframes cgsh{0%{transform:translate(-2px,1px) rotate(43deg)}50%{transform:translate(2px,-1px) rotate(47deg)}100%{transform:translate(-2px,1px) rotate(43deg)}}
 @keyframes cgrg{0%{transform:rotate(45deg) scale(.45);opacity:.9}100%{transform:rotate(45deg) scale(2.3);opacity:0}}
-@keyframes cgsk{0%,100%{transform:none}15%{transform:translate(-7px,4px)}30%{transform:translate(6px,-5px)}45%{transform:translate(-5px,-3px)}60%{transform:translate(4px,4px)}80%{transform:translate(-2px,1px)}}
 .cgbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
 .cgb{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:11px 6px 10px;border:0;font:inherit;color:#0b0f18;cursor:pointer;background:var(--bc);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
 .cgb b{font-size:1.02rem;letter-spacing:.04em}.cgb small{font-size:.66rem;opacity:.75;font-weight:700}
@@ -909,29 +907,42 @@ html.rgdo{overflow:hidden}
 .cgrr+.cgrr{border-top:1px solid color-mix(in srgb,var(--ln) 60%,transparent)}
 .cgrr b{color:var(--tc)}.cgrr span{height:6px;background:var(--sf2)}.cgrr span i{display:block;height:100%;background:var(--tc)}
 .cgrr em{font-style:normal;text-align:right;font-weight:700}.cgrr small{text-align:right;font-size:.7rem;color:var(--mu)}
-/* 極上 歓喜演出 */
-.cgjoy{position:fixed;inset:0;z-index:9990;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:rgba(6,8,12,.72);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.cgjoy .cgfl{position:absolute;inset:0;background:#fff8dc;opacity:0;pointer-events:none}
-.cgjoy .cgray{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(255,214,102,.5) 0deg 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 46%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 46%);pointer-events:none}
-.cgjoy .cgjt{position:relative;margin:0;font-size:clamp(64px,22vw,120px);font-weight:900;line-height:1;letter-spacing:.06em;color:#ffe48a;background:linear-gradient(180deg,#fffbe6 0,#ffe27a 40%,#e0a62b 62%,#fff1b0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #7a4e0c) drop-shadow(0 0 18px rgba(255,200,80,.8))}
-.cgjoy .cgjs{position:relative;margin:10px 0 0;padding:4px 16px;font-size:1rem;font-weight:800;letter-spacing:.08em;color:#2a1a00;background:linear-gradient(90deg,transparent,#ffd75e 15%,#ffe9a0 50%,#ffd75e 85%,transparent)}
-.cgjoy .cgjn{position:relative;margin:12px 16px 0;font-size:.9rem;font-weight:700;color:#fff3c4;text-align:center;line-height:1.5;text-shadow:0 1px 4px #000}
-.cgjoy .cgjh{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:.72rem;color:rgba(255,255,255,.6)}
+/* コアのチャージと極上リビール */
+.cgs{isolation:isolate;height:clamp(220px,48vw,300px)}
+.cgs::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 49%,color-mix(in srgb,var(--oc) 24%,transparent) 50%,transparent 51%),repeating-linear-gradient(0deg,transparent 0 23px,#a7c6f00c 24px);mask-image:radial-gradient(ellipse,#000 30%,transparent 78%)}
+.cgdial{position:absolute;left:50%;top:46%;width:148px;aspect-ratio:1;transform:translate(-50%,-50%);border:1px dashed color-mix(in srgb,var(--oc) 64%,transparent);border-radius:50%;pointer-events:none}
+.cgdial::before,.cgdial::after{content:"";position:absolute;inset:8px;border-radius:inherit;border:3px solid transparent;border-block-color:var(--oc);opacity:.6}
+.cgdial::after{inset:-8px;border-block-color:transparent;border-inline-color:var(--oc);opacity:.35}
+.cght{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.13em;color:var(--oc)}
+.cgs p.cgh{bottom:43px}
+.cgmeter{position:absolute;left:24%;right:24%;bottom:34px;height:3px;background:#e4efff26}
+.cgmeter i{display:block;height:100%;width:0;background:var(--oc);box-shadow:0 0 9px var(--oc)}
+.cgs.run .cgmeter i,.cgs[data-phase="done"] .cgmeter i{width:100%}
+.cgskip{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);border:0;background:none;color:var(--tx);font:inherit;font-size:.72rem;padding:5px 12px;cursor:pointer}
+.cgjoy{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;box-sizing:border-box;border:0;color:#fff3c4;background:#090b11;overflow:auto}
+.cgjoy[open]{display:grid;place-items:center}
+.cgjoy::backdrop{background:#090b11}
+.cgjbody{position:relative;width:min(100%,540px);text-align:center;padding:12px 0}
+.cgjoy .cgray{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.cgray::before{content:"";position:absolute;left:50%;top:48%;width:150vmax;aspect-ratio:1;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(#ffc54488 0deg 7deg,transparent 7deg 21deg);mask:radial-gradient(circle,#000,transparent 46%)}
+.cgjoy .cgjt{margin:0;font-size:clamp(62px,19vw,124px);font-weight:900;line-height:1.03;letter-spacing:.06em;color:#ffe48a;background:linear-gradient(#fffbe6,#ffe27a 40%,#d69827 65%,#fff1b0);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #7a4e0c) drop-shadow(0 0 18px #ffc85099)}
+.cgjs{margin:5px 0 16px;font-size:.92rem;font-weight:800;letter-spacing:.08em;color:#ffe29b}
+.cgjcards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 16px}
+.cgjcards .cgt{width:min(29%,130px);box-sizing:border-box;padding:8px 3px;animation-iteration-count:1,2}
+.cgjclose{border:1px solid #ecc867;background:#ffe6a0;color:#291a04;padding:9px 20px;font:inherit;font-weight:800;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){
-.cgjoy{animation:cgbg .3s ease-out}
-.cgjoy .cgfl{animation:cgflash .55s ease-out}
-.cgjoy .cgray{animation:cgspin 9s linear infinite,cgrayin .6s ease-out}
-.cgjoy .cgjt{animation:cgpop .7s cubic-bezier(.2,1.6,.4,1) both,cgbeat 1.1s ease-in-out .8s infinite}
-.cgjoy .cgjs{animation:cgslide .45s ease-out .3s both}
-.cgjoy .cgjn{animation:cgslide .45s ease-out .5s both}
+.cgs.run .cgdial{animation:cgdial 2.5s linear infinite}
+.cgs.hi .cgdial{animation-duration:.65s}
+.cgs.run .cgmeter i{animation:cgfill 1.7s cubic-bezier(.22,.8,.8,.22) both}
+.cgray::before{animation:cgspin 12s linear infinite}
+.cgjoy .cgjt{animation:cgpop .65s cubic-bezier(.18,.9,.32,1.25) both}
+.cgjs,.cgjclose{animation:cgslide .35s ease-out .25s both}
 }
-@keyframes cgbg{from{background:rgba(6,8,12,0)}}
-@keyframes cgflash{0%{opacity:.95}100%{opacity:0}}
+@keyframes cgfill{from{width:0}to{width:100%}}
+@keyframes cgdial{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes cgspin{to{transform:rotate(360deg)}}
-@keyframes cgrayin{from{opacity:0;scale:.3}}
-@keyframes cgpop{0%{opacity:0;transform:scale(3.2) rotate(-8deg)}60%{opacity:1;transform:scale(.88) rotate(2deg)}100%{transform:none}}
-@keyframes cgbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@keyframes cgslide{from{opacity:0;transform:translateY(12px)}}
+@keyframes cgpop{0%{opacity:0;transform:scale(.3)}58%{opacity:1;transform:scale(1.12)}100%{transform:none}}
+@keyframes cgslide{from{opacity:0;transform:translateY(10px)}}
 .cgcv{position:fixed;inset:0;width:100%;height:100%;z-index:9995;pointer-events:none}
 </style>
 <meta name="theme-color" content="#0d1118">
@@ -2168,40 +2179,104 @@ else if(GA.n)h+='<p class="mu" style="margin:8px 0 0;font-size:.74rem">極上は
 function cgView(){
 var h='<p class="mu jlead">コアを引いたつもりで遊べるシミュレーターです。極上が出ると歓喜の演出が入ります。</p>';
 h+='<p class="cgnote">ここの確率は仮の数字で、ゲーム公式の確率ではありません。</p>';
-h+='<div class="cgs" id="cgs"><i class="cgrg"></i><i class="cgrg"></i><div class="cgo"></div><p class="cgh" id="cgh">下のボタンで引いてください</p></div>';
+h+='<div class="cgs" id="cgs"><span class="cght" id="cght"></span><i class="cgdial" aria-hidden="true"></i><i class="cgrg"></i><i class="cgrg"></i><div class="cgo"></div><p class="cgh" id="cgh" role="status">下のボタンで引いてください</p><div class="cgmeter" aria-hidden="true"><i></i></div><button type="button" class="cgskip" hidden>演出をスキップ</button></div>';
 h+='<div class="cgbt"><button type="button" class="cgb" data-cg="1"><b>1回引く</b><small>SINGLE</small></button><button type="button" class="cgb" data-cg="10"><b>10回引く</b><small>×10</small></button></div>';
 h+='<div class="cgres" id="cgres">'+cgResHtml()+'</div>';
 h+='<div class="cgst" id="cgst">'+cgStatHtml()+'</div>';
 h+='<div class="cgrt"><h3>等級ごとの確率（仮）</h3>'+CGR.map(function(r){return '<div class="cgrr" style="--tc:'+CGC[r[0]]+'"><b>'+r[0]+'</b><span><i style="width:'+r[1]*2+'%"></i></span><em>'+r[1]+'%</em><small>'+cgPool(r[0]).length+'種</small></div>'}).join("")+'<p class="mu" style="margin:8px 0 0;font-size:.74rem">同じ等級の中では、どのコアも同じ確率で出ます。</p></div>';
 return h}
 function cgRM(){return matchMedia("(prefers-reduced-motion: reduce)").matches}
-function cgPull(n){if(GA.busy)return;var R=[];for(var i=0;i<n;i++)R.push(cgRoll());
-var top=CGR.map(function(r){return r[0]}).filter(function(g){return R.some(function(x){return x[1]==g})})[0];
-GA.busy=true;var s=$("#cgs"),res=$("#cgres"),hn=$("#cgh"),bs=document.querySelectorAll(".cgb");for(var j=0;j<bs.length;j++)bs[j].disabled=true;
-if(res)res.innerHTML="";if(s){s.style.setProperty("--oc","#5fa8d8");s.classList.add("run")}if(hn)hn.textContent="タップでスキップ";
-var rm=cgRM(),t1=rm?150:700,t2=rm?300:1500,done=false,tm=[];
-function fin(){if(done)return;done=true;tm.forEach(clearTimeout);var s2=$("#cgs");if(s2){s2.classList.remove("run","hi");s2.style.setProperty("--oc",CGC[top]);s2.onclick=null}
-R.forEach(function(x){GA.n++;GA.c[x[1]]++;if(x[1]=="極上"){if(!GA.got[x[0]])GA.got[x[0]]=[x,0];GA.got[x[0]][1]++}});GA.last=R;
-var show=function(){GA.busy=false;var r2=$("#cgres"),st=$("#cgst"),h2=$("#cgh");if(r2)r2.innerHTML=cgResHtml();if(st)st.innerHTML=cgStatHtml();if(h2)h2.textContent="もう一度引けます";var b2=document.querySelectorAll(".cgb");for(var k=0;k<b2.length;k++)b2[k].disabled=false;if(top=="高級"&&!rm)cgBurst("hi");if(r2&&r2.getBoundingClientRect().top>innerHeight*.6)r2.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"})};
-if(top=="極上")cgJoy(R.filter(function(x){return x[1]=="極上"}),show);else show()}
-if(s)s.onclick=fin;
-tm.push(setTimeout(function(){var s2=$("#cgs");if(!s2)return;s2.style.setProperty("--oc",top=="極上"||top=="高級"?CGC[top]:"#7f9fc6");if(top=="極上")s2.classList.add("hi")},t1));
-tm.push(setTimeout(fin,t2))}
-function cgJoy(G,cb){var rm=cgRM(),o=document.createElement("div");o.className="cgjoy";o.setAttribute("role","dialog");o.setAttribute("aria-label","極上コアが出ました");
-var nm={};G.forEach(function(x){nm[x[0]]=(nm[x[0]]||0)+1});
-o.innerHTML='<div class="cgray"></div><div class="cgfl"></div><p class="cgjt">極上</p><p class="cgjs">極上コア獲得！'+(G.length>1?' ×'+G.length:'')+'</p><p class="cgjn">'+Object.keys(nm).map(function(n){return esc(n)+(nm[n]>1?' ×'+nm[n]:'')}).join("<br>")+'</p><p class="cgjh">タップで閉じる</p>';
-document.body.appendChild(o);var m=$("#main");if(m&&!rm){m.classList.remove("cgsk");void m.offsetWidth;m.classList.add("cgsk");setTimeout(function(){m.classList.remove("cgsk")},500)}
-if(navigator.vibrate&&!rm)try{navigator.vibrate([60,40,120])}catch(e){}
-cgBurst("joy");var closed=false,at=setTimeout(cl,rm?1500:3600);
-function cl(){if(closed)return;closed=true;clearTimeout(at);o.remove();cb()}o.onclick=cl}
-function cgBurst(kind){if(cgRM())return;var c=document.createElement("canvas");c.className="cgcv";document.body.appendChild(c);var dp=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;c.width=W*dp;c.height=H*dp;var x=c.getContext("2d");x.scale(dp,dp);
+function cgPull(n){
+  var stage=$("#cgs");
+  if(GA.busy||!stage)return;
+  var results=Array.from({length:n},cgRoll);
+  var top=CGR.find(function(r){return results.some(function(x){return x[1]===r[0]})})[0];
+  var rare=results.filter(function(x){return x[1]==="極上"});
+  var reduced=cgRM(),timers=[],done=false;
+  var skip=stage.querySelector(".cgskip"),title=$("#cght"),hint=$("#cgh");
+  GA.busy=true;
+  document.querySelectorAll(".cgb").forEach(function(button){button.disabled=true});
+  $("#cgres").innerHTML="";
+  stage.dataset.phase="charge";
+  stage.style.setProperty("--oc","#5fa8d8");
+  stage.classList.add("run");
+  title.textContent="コアを解析中";
+  hint.textContent="チャージ中…";
+  skip.hidden=false;
+  skip.onclick=function(){finish(true)};
+  function finish(skipped){
+    if(done)return;
+    done=true;
+    timers.forEach(clearTimeout);
+    results.forEach(function(x){
+      GA.n++;
+      GA.c[x[1]]++;
+      if(x[1]==="極上"){
+        if(!GA.got[x[0]])GA.got[x[0]]=[x,0];
+        GA.got[x[0]][1]++;
+      }
+    });
+    GA.last=results;
+    function show(){
+      GA.busy=false;
+      if($("#cgs")!==stage)return;
+      $("#cgres").innerHTML=cgResHtml();
+      $("#cgst").innerHTML=cgStatHtml();
+      hint.textContent=results.length+"件の結果を表示しました";
+      document.querySelectorAll(".cgb").forEach(function(button){button.disabled=false});
+      if(skipped)stage.parentElement.querySelector('.cgb[data-cg="'+n+'"]').focus({preventScroll:true});
+      if(top==="高級"&&!skipped&&!reduced)cgBurst("hi");
+    }
+    if($("#cgs")!==stage){show();return}
+    stage.classList.remove("run","hi");
+    stage.dataset.phase="done";
+    stage.style.setProperty("--oc",CGC[top]);
+    title.textContent=top+(rare.length>1?" ×"+rare.length:"");
+    skip.hidden=true;
+    if(rare.length&&!skipped&&!reduced)cgJoy(rare,show);
+    else show();
+  }
+  if(!reduced)timers.push(setTimeout(function(){
+    if(!stage.isConnected)return;
+    if(top==="極上"||top==="高級"){
+      stage.style.setProperty("--oc",CGC[top]);
+      title.textContent=rare.length?"極上反応を検知":"高エネルギー反応";
+      if(rare.length)stage.classList.add("hi");
+    }else{
+      title.textContent="解析完了";
+    }
+    hint.textContent="コアを解放中…";
+  },720));
+  timers.push(setTimeout(function(){finish(false)},reduced?0:1700));
+}
+function cgJoy(rare,show){
+  var dialog=document.createElement("dialog");
+  dialog.className="cgjoy";
+  dialog.setAttribute("aria-labelledby","cg-jackpot-title");
+  dialog.innerHTML='<div class="cgray" aria-hidden="true"></div><div class="cgjbody"><h3 class="cgjt" id="cg-jackpot-title">極上</h3><p class="cgjs">極上コア獲得！'+(rare.length>1?' ×'+rare.length:'')+'</p><div class="cgjcards">'+rare.map(function(x,i){return cgTile(x,i,false)}).join("")+'</div><button type="button" class="cgjclose" autofocus>結果を見る</button></div>';
+  document.body.appendChild(dialog);
+  dialog.querySelector("button").onclick=function(){dialog.close()};
+  dialog.addEventListener("close",function(){
+    dialog.remove();
+    show();
+    var result=$("#cgres");
+    if(result){
+      result.tabIndex=-1;
+      result.focus({preventScroll:true});
+      if(result.getBoundingClientRect().top>innerHeight*.6)result.scrollIntoView({block:"center",behavior:cgRM()?"auto":"smooth"});
+    }
+  },{once:true});
+  dialog.showModal();
+  cgBurst("joy",dialog);
+}
+function cgBurst(kind,host){if(cgRM())return;var c=document.createElement("canvas");c.className="cgcv";(host||document.body).appendChild(c);var dp=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;c.width=W*dp;c.height=H*dp;var x=c.getContext("2d");if(!x){c.remove();return}x.scale(dp,dp);
 var joy=kind=="joy",P=[],col=joy?["#ffe27a","#fff6d0","#f0b93a","#ffffff","#ffd0e8","#a8e0ff"]:["#c9b3ec","#a58fc6","#ffffff","#e0d4f7"];
 function add(px,py,a0,a1,sp0,sp1,n){for(var i=0;i<n;i++){var a=a0+Math.random()*(a1-a0),s=sp0+Math.random()*(sp1-sp0);P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,w:4+Math.random()*6,h:6+Math.random()*8,c:col[Math.floor(Math.random()*col.length)],st:Math.random()<(joy?.28:.4),l:1,f:.4+Math.random()*.6})}}
 var cx=W/2,cy=H*(joy?.42:.35);
 if(joy){add(cx,cy,0,6.3,4,16,170);add(0,H,-1.45,-.75,12,22,70);add(W,H,-2.4,-1.7,12,22,70)}else{var rs=$("#cgres"),b=rs&&rs.getBoundingClientRect();if(b){cx=W/2;cy=Math.max(40,Math.min(H-40,b.top+30))}add(cx,cy,0,6.3,3,9,60)}
 var t0=performance.now(),lim=joy?4200:2000,wave=false;
 function star(p){var s=p.w*.9;x.beginPath();for(var i=0;i<8;i++){var a=i*Math.PI/4,r=i%2?s*.32:s*1.4;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill()}
-function fr(t){var e=t-t0;if(joy&&!wave&&e>900){wave=true;add(cx,cy,0,6.3,3,11,90)}x.clearRect(0,0,W,H);var alive=0;
+function fr(t){if(!c.isConnected)return;var e=t-t0;if(joy&&!wave&&e>900){wave=true;add(cx,cy,0,6.3,3,11,90)}x.clearRect(0,0,W,H);var alive=0;
 P.forEach(function(p){p.vy+=.28*p.f;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(e>lim-700)p.l=Math.max(0,p.l-.03);if(p.y<H+30&&p.l>0){alive++;x.save();x.globalAlpha=p.l;x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.st){x.shadowColor=p.c;x.shadowBlur=8;star(p)}else{x.scale(1,Math.cos(p.r*2.3));x.fillRect(-p.w/2,-p.h/2,p.w,p.h)}x.restore()}});
 if(alive&&e<lim)requestAnimationFrame(fr);else c.remove()}
 requestAnimationFrame(fr)}

@@ -2124,16 +2124,75 @@ function cfSyncURL(){if(sec!="core"||CV!="list"||navPop)return;try{
   var u=pgURL();if(location.pathname+location.search!==u)history.replaceState(history.state,"",u);
 }catch(_){}}
 function cskV(o){if(!o)return "";var h=function(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b class="cskh">$1</b>').replace(/\n/g,"<br>")};return '<details class="csk"><summary>性能（★ごとの効果）</summary><ul>'+o.s.map(function(z){return '<li><span class="cskn">★'+z[0]+'</span><span>'+h(z[1])+'</span></li>'}).join("")+'</ul>'+(o.st?'<div class="csst"><span>'+esc(o.st[0])+'</span>'+esc(o.st[1])+'<b>'+esc(o.st[2])+'</b></div>':'')+'</details>'}
-var CORE_MARKET_IMAGES={
-  "極上":{"燃焼":"img/core-market-top-fire.webp","氷結":"img/core-market-top-ice.webp","電磁":"img/core-market-top-electric.webp","酸液":"img/core-market-top-acid.webp"},
-  "高級":{"燃焼":"img/core-market-high-fire.webp","氷結":"img/core-market-high-ice.webp","電磁":"img/core-market-high-electric.webp","酸液":"img/core-market-high-acid.webp"}
+var CORE_CARD_IMAGES={
+  "錆刃連斬":"img/core-card-01-01.webp",
+  "強酸激化":"img/core-card-01-02.webp",
+  "酸雨重砲":"img/core-card-01-03.webp",
+  "骨喰強撃":"img/core-card-01-04.webp",
+  "酸液噴出":"img/core-card-01-05.webp",
+  "酸蝕増幅":"img/core-card-01-06.webp",
+  "酸蝕飛散":"img/core-card-01-07.webp",
+  "インパルスライトニング":"img/core-card-02-01.webp",
+  "オーロラ狙撃":"img/core-card-02-02.webp",
+  "電光双刃":"img/core-card-02-03.webp",
+  "ボールライトニング":"img/core-card-02-04.webp",
+  "流光速射":"img/core-card-02-05.webp",
+  "電極効果":"img/core-card-02-06.webp",
+  "心を貫く極雷":"img/core-card-02-07.webp",
+  "磁気キャノン":"img/core-card-02-08.webp",
+  "侵蝕作用":"img/core-card-03-01.webp",
+  "酸焔激流":"img/core-card-03-02.webp",
+  "連鎖反応":"img/core-card-03-03.webp",
+  "貫通戦術":"img/core-card-03-04.webp",
+  "深蝕追撃":"img/core-card-03-05.webp",
+  "蝕光洪流":"img/core-card-03-06.webp",
+  "二重爆裂":"img/core-card-04-01.webp",
+  "蛍火流星":"img/core-card-04-02.webp",
+  "ノッキングロケット":"img/core-card-04-03.webp",
+  "連続爆発":"img/core-card-04-04.webp",
+  "機動武装":"img/core-card-04-05.webp",
+  "チャージ式鉄砲":"img/core-card-04-06.webp",
+  "フレイムバースト":"img/core-card-04-07.webp",
+  "爆炎重撃":"img/core-card-04-08.webp",
+  "飛び散る氷星":"img/core-card-05-01.webp",
+  "ホークアイ":"img/core-card-05-02.webp",
+  "守護の氷晶":"img/core-card-05-03.webp",
+  "砕氷飛散":"img/core-card-05-04.webp",
+  "フリーズアロー":"img/core-card-05-05.webp",
+  "氷刃追撃":"img/core-card-05-07.webp",
+  "誅滅堅氷":"img/core-card-05-08.webp",
+  "電磁天幕":"img/core-card-06-01.webp",
+  "ライトチェイス":"img/core-card-06-02.webp",
+  "電光意志":"img/core-card-06-03.webp",
+  "飛び散る電光":"img/core-card-06-04.webp",
+  "電光疾走":"img/core-card-06-05.webp",
+  "雷鳴電光":"img/core-card-06-06.webp",
+  "マグネットアロー":"img/core-card-06-07.webp",
+  "先制雷霆":"img/core-card-06-08.webp",
+  "絶対零度":"img/core-card-07-01.webp",
+  "極地氷バースト":"img/core-card-07-02.webp",
+  "氷霧凍寒":"img/core-card-07-03.webp",
+  "アイシクル":"img/core-card-07-04.webp",
+  "氷龍の息吹":"img/core-card-07-05.webp",
+  "ディレイアサルト":"img/core-card-07-06.webp",
+  "凝華作用":"img/core-card-07-07.webp",
+  "凍てつく刃":"img/core-card-07-08.webp",
+  "迅影火刃":"img/core-card-08-01.webp",
+  "灼熱の銃身":"img/core-card-08-02.webp",
+  "ラピッドファイヤー":"img/core-card-08-03.webp",
+  "烈火咆哮":"img/core-card-08-04.webp",
+  "分裂作用":"img/core-card-08-05.webp",
+  "スパーク鳴閃":"img/core-card-08-06.webp",
+  "燎原の炎":"img/core-card-08-07.webp",
+  "決闘の刻":"img/core-card-08-08.webp",
+  "余燼流火":"img/core-card-08-09.webp"
 };
 function coreList(){var E=["燃焼","氷結","電磁","酸液"],W=CWP.concat(["全武器","未確認"]);var a=DATA.core.list.map(function(x,i){return [x,i]}).filter(function(p){var x=p[0];return (!CF.r.length||CF.r.indexOf(x[1])>=0)&&(CF.e=="すべて"||x[2]==CF.e)&&(CF.w=="すべて"||x[3]==CF.w||(x[3]=="全武器"&&CF.w!="弓矢"))&&(!CF.q||(x[0]+" "+(x[4]||"")+" "+(x[5]?JSON.stringify(x[5].s):"")).indexOf(CF.q)>=0)});
 var k=function(x){return [CRK.indexOf(x[1]),E.indexOf(x[2]),W.indexOf(x[3])]};
 a.sort(function(p,q){var u=k(p[0]),v=k(q[0]);for(var j=0;j<3;j++)if(u[j]!=v[j])return u[j]-v[j];return p[1]-q[1]});
 if(!a.length)return '<p class="mu">該当するコアがありません。</p>';
 var g={},o=[];a.forEach(function(p){var r=p[0][1]||"その他";if(!g[r]){g[r]=[];o.push(r)}g[r].push(p)});
-return '<p class="mu cln">'+a.length+'件</p>'+o.map(function(r){var tc=CTC[r]||(r=="基礎"?"#9aa3b5":"#8a93a6");return '<section class="clgp" style="--tc:'+tc+'"><h5 class="clg"><b>'+r+'</b><span>'+g[r].length+'件</span></h5><div class="clw">'+g[r].map(function(p){var x=p[0],img=CORE_MARKET_IMAGES[x[1]]?.[x[2]];return '<div class="clc" style="--ec:'+CEC[x[2]]+'">'+(img?'<div class="clhead"><img class="clthumb" src="'+img+'?v=full-frame" width="240" height="125" alt="" loading="lazy"><div>':'')+'<div class="clh"><b>'+esc(x[0])+'</b>'+(x[1]?'<span class="crk" style="--tc:'+(CTC[x[1]]||"#8a93a6")+'">'+x[1]+'</span>':'')+'<span class="cel">'+(CEI[x[2]]||"")+x[2]+'</span></div><div class="clwp">'+(CWI[x[3]]||"")+esc(x[3])+'</div>'+(img?'</div></div>':'')+(x[4]?'<p>'+esc(x[4])+'</p>':'')+cskV(x[5])+'</div>'}).join("")+'</div></section>'}).join("")}
+return '<p class="mu cln">'+a.length+'件</p>'+o.map(function(r){var tc=CTC[r]||(r=="基礎"?"#9aa3b5":"#8a93a6");return '<section class="clgp" style="--tc:'+tc+'"><h5 class="clg"><b>'+r+'</b><span>'+g[r].length+'件</span></h5><div class="clw">'+g[r].map(function(p){var x=p[0],img=CORE_CARD_IMAGES[x[0]];return '<div class="clc" style="--ec:'+CEC[x[2]]+'">'+(img?'<div class="clhead"><img class="clthumb" src="'+img+'" width="240" height="125" alt="" loading="lazy"><div>':'')+'<div class="clh"><b>'+esc(x[0])+'</b>'+(x[1]?'<span class="crk" style="--tc:'+(CTC[x[1]]||"#8a93a6")+'">'+x[1]+'</span>':'')+'<span class="cel">'+(CEI[x[2]]||"")+x[2]+'</span></div><div class="clwp">'+(CWI[x[3]]||"")+esc(x[3])+'</div>'+(img?'</div></div>':'')+(x[4]?'<p>'+esc(x[4])+'</p>':'')+cskV(x[5])+'</div>'}).join("")+'</div></section>'}).join("")}
 document.addEventListener("click",function(e){if(sec!="core")return;var b=e.target.closest&&e.target.closest(".cfb");if(!b)return;e.stopPropagation();var d=b.dataset;if(d.cr){var v=d.cr;CF.r=v=="すべて"?[]:[v];[].slice.call(document.querySelectorAll(".cfb[data-cr]")).forEach(function(z){z.setAttribute("aria-pressed",z.dataset.cr=="すべて"?!CF.r.length:CF.r.indexOf(z.dataset.cr)>=0)})}else{var k=d.ce?"e":"w",v=d.ce||d.cw;CF[k]=v;[].slice.call(document.querySelectorAll(".cfb[data-c"+k+"]")).forEach(function(z){z.setAttribute("aria-pressed",z==b)})}cfSync(b.parentNode);cfAnim();cfSyncURL()},true);
 var SPC="すべて";function cfK(a,f,g){var i=0;a.forEach(function(v,j){if(f(v))i=j});var c=g(a[i]);return '<i class="cfk'+(c?' e':'')+'" style="--c:'+i%5+';--r:'+Math.floor(i/5)+';--rows:'+Math.ceil(a.length/5)+(c?';--ec:'+c:'')+'"></i>'}
 function cfSync(t){var k=t&&t.querySelector(".cfk");if(!k)return;var N=+t.style.getPropertyValue("--n")||5,bs=[].slice.call(t.querySelectorAll(".cfb")),i=0;bs.forEach(function(z,j){if(z.getAttribute("aria-pressed")=="true")i=j});var c=bs[i].style.getPropertyValue("--ec"),dx=i%N-(+k.style.getPropertyValue("--c")||0),dy=Math.floor(i/N)-(+k.style.getPropertyValue("--r")||0);if((dx||dy)&&k.animate&&window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var h=Math.abs(dx)>=Math.abs(dy),q=Math.min(.1+.05*Math.max(Math.abs(dx),Math.abs(dy)),.3),S=function(a,b){return "scale("+(h?a:b)+","+(h?b:a)+")"};k.animate([{transform:"none"},{transform:S(1+q,1-q*.6),offset:.3},{transform:S(1-q*.35,1+q*.3),offset:.62},{transform:S(1+q*.1,1-q*.08),offset:.82},{transform:"none"}],{duration:480,easing:"ease-out"});bs[i].animate([{transform:"scale(.88)"},{transform:"scale(1.1)",offset:.45},{transform:"none"}],{duration:380,delay:120,easing:"ease-out",fill:"backwards"})}k.style.setProperty("--c",i%N);k.style.setProperty("--r",Math.floor(i/N));if(c){k.style.setProperty("--ec",c);k.classList.add("e")}else{k.style.removeProperty("--ec");k.classList.remove("e")}}

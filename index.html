@@ -1268,7 +1268,9 @@ function recQa(r){var t=r.n+"のもらい方は？",Q=DATA.qa.items;for(var i=0;
 function rxIn(r){
   var hideMaterials=/週末パトロール/.test(r.nt)||(r.nt==="イベント"&&r.d)||(r.nz&&!r.mats.length);
   return (hideMaterials?'':'<b class="rxl">材料</b><div class="rm">'+(r.mats.length?rmH(r.mats):'<span class="rna">材料未登録</span>')+'</div>'+(r.pat?'<b class="rxl rxb">祝福バフ</b><div class="rpt">'+r.pat.map(function(p){return '<div class="rpr"><p class="rpb">'+esc(p.b)+'</p><div class="rm">'+rmH(p.m)+'</div></div>'}).join("")+'</div>':''))
-    +(r.d?rdH(r.d):'')+(r.ds?'<b class="rxl rxb">説明</b><p class="rxn rxds">'+esc(r.ds)+'</p>':'')+(r.nt||r.dk?'<b class="rxl rxb">備考</b><p class="rxn">'+(r.nt?'<em class="rnt'+(/週末パトロール/.test(r.nt)?' rpk':'')+'">'+esc(r.nt)+'</em>'+recQa(r):'<span class="rwant">情報求む</span>　画像が未入手です')+'</p>':'')}
+    +(r.d?rdH(r.d):'')
+    +(r.nt||r.dk?'<b class="rxl rxb">備考</b><p class="rxn">'+(r.nt?'<em class="rnt'+(/週末パトロール/.test(r.nt)?' rpk':'')+'">'+esc(r.nt)+'</em>'+recQa(r):'<span class="rwant">情報求む</span>　画像が未入手です')+'</p>':'')
+    +(r.ds?'<b class="rxl rxb">説明</b><p class="rxn rxds">'+esc(r.ds)+'</p>':'')}
 function recipeEffectAmount(recipe,effect,pattern){
   var lines=(recipe.d||"").split("\n");
   (recipe.pat||[]).forEach(function(p){lines.push(p.b.replace(/([+＋]\s*\d)/,"|$1"))});

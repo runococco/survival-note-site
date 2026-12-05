@@ -2357,16 +2357,26 @@ function evBefore(soon,now){
 }
 function evBeforeUpdate(now){
   var box=$("#es-before-top");if(!box)return;
-  var soon=EVSCH.filter(function(x){return Array.isArray(x.todo)&&x.todo.length}).map(function(x){return {x:x,a:evT(x.s),b:evT(x.e,1)}});
-  soon=soon.filter(function(o){return evEndingSoon(o.a,o.b,now)}).sort(function(a,b){return a.b.t-b.b.t});
-  var markup=evBefore(soon,now);
+  var G=evGroups(now),markup=evBefore(G.soon,now);
   if(box.beforeMarkup!==markup){box.beforeMarkup=markup;if(box.innerHTML!==markup)box.innerHTML=markup}
+  evListUpdate(G,now);
 }
-function evSched(){var now=Date.now(),G={soon:[],on:[],next:[],end:[]};EVSCH.forEach(function(x){var a=evT(x.s),b=evT(x.e,1),o={x:x,a:a,b:b};if(b&&b.t<=now)G.end.push(o);else if(a&&a.t>now)G.next.push(o);else if(evEndingSoon(a,b,now))G.soon.push(o);else G.on.push(o)});
-var by=function(k){return function(p,q){return (p[k]?p[k].t:9e15)-(q[k]?q[k].t:9e15)}};G.soon.sort(by("b"));G.on.sort(by("b"));G.next.sort(by("a"));
-var card=function(o,st){var x=o.x,cd=st=="next"?"あと"+evLeft(o.a.t-now)+"で開始":o.b?(st=="end"?"終了":"残り"+evLeft(o.b.t-now)):"終了日未定";return '<div class="esc'+(x.cc?' esx':'')+'" style="--cc:'+(x.cc||EVCC[x.c]||"#9aa4b8")+'">'+(x.dc&&EVDC[x.dc]?'<svg class="esdc" viewBox="0 0 120 60" aria-hidden="true">'+EVDC[x.dc]+'</svg>':'')+'<span class="esi">'+evSv(x.ic||EVCD[x.c])+'</span><div class="ess"><span class="esn">'+esc(x.n)+'</span><b class="esd">'+cd+'</b><span class="esm"><i>'+esc(x.c||"")+'</i>'+(o.a?o.a.s:"")+'〜'+(o.b?o.b.s:"")+'</span>'+'<span class="esl">'+esc(x.d||"")+'</span>'+(x.p&&st!="end"?'<details class="espd"><summary>詳しく<small>'+x.p.length+'</small></summary><ul class="esp">'+x.p.map(function(q){return '<li><b>'+esc(q[0])+'</b>'+esc(q[1])+'</li>'}).join("")+'</ul></details>':'')+'</div></div>'};
+// 開いたままでもメモと同じ時刻でカードを振り分け直す。開いている「詳しく」はそのまま残す。
+function evListUpdate(G,now){
+  var box=$("#es-list");if(!box)return;
+  var markup=evList(G,now);if(box.listMarkup===undefined){box.listMarkup=markup;return}
+  if(box.listMarkup===markup)return;
+  var opened=[].slice.call(box.querySelectorAll("details.espd[open]")).map(function(d){return d.dataset.evk});
+  box.listMarkup=markup;box.innerHTML=markup;
+  opened.forEach(function(k){var d=box.querySelector('details.espd[data-evk="'+k+'"]');if(d)d.open=true});
+}
+function evGroups(now){var G={soon:[],on:[],next:[],end:[]};EVSCH.forEach(function(x,i){var a=evT(x.s),b=evT(x.e,1),o={x:x,a:a,b:b,k:i};if(b&&b.t<=now)G.end.push(o);else if(a&&a.t>now)G.next.push(o);else if(evEndingSoon(a,b,now))G.soon.push(o);else G.on.push(o)});
+var by=function(k){return function(p,q){return (p[k]?p[k].t:9e15)-(q[k]?q[k].t:9e15)}};G.soon.sort(by("b"));G.on.sort(by("b"));G.next.sort(by("a"));return G}
+function evList(G,now){
+var card=function(o,st){var x=o.x,cd=st=="next"?"あと"+evLeft(o.a.t-now)+"で開始":o.b?(st=="end"?"終了":"残り"+evLeft(o.b.t-now)):"終了日未定";return '<div class="esc'+(x.cc?' esx':'')+'" style="--cc:'+(x.cc||EVCC[x.c]||"#9aa4b8")+'">'+(x.dc&&EVDC[x.dc]?'<svg class="esdc" viewBox="0 0 120 60" aria-hidden="true">'+EVDC[x.dc]+'</svg>':'')+'<span class="esi">'+evSv(x.ic||EVCD[x.c])+'</span><div class="ess"><span class="esn">'+esc(x.n)+'</span><b class="esd">'+cd+'</b><span class="esm"><i>'+esc(x.c||"")+'</i>'+(o.a?o.a.s:"")+'〜'+(o.b?o.b.s:"")+'</span>'+'<span class="esl">'+esc(x.d||"")+'</span>'+(x.p&&st!="end"?'<details class="espd" data-evk="'+o.k+'"><summary>詳しく<small>'+x.p.length+'</small></summary><ul class="esp">'+x.p.map(function(q){return '<li><b>'+esc(q[0])+'</b>'+esc(q[1])+'</li>'}).join("")+'</ul></details>':'')+'</div></div>'};
 var grp=function(k,t,emp){var L=G[k];if(!L.length&&!emp)return "";return '<div class="esg es-'+k+'"><h2 class="esh"><span class="esbm" aria-hidden="true"><span class="ebg"><i><b></b></i></span><i><b></b></i></span>'+t+'<small>'+L.length+'</small></h2>'+(L.length?L.map(function(o){return card(o,k)}).join(""):'<p class="mu esn0">'+emp+'</p>')+'</div>'};
-return '<section class="es"><div id="es-before-top">'+evBefore(G.soon,now)+'</div><p class="mu esnote">日本時間・この端末の時計で自動判定</p>'+grp("soon","もうすぐ終了")+grp("on","開催中")+grp("next","もうすぐ開始","今のところ予定はありません")+'</section>'}
+return grp("soon","もうすぐ終了")+grp("on","開催中")+grp("next","もうすぐ開始","今のところ予定はありません")}
+function evSched(){var now=Date.now(),G=evGroups(now);return '<section class="es"><div id="es-before-top">'+evBefore(G.soon,now)+'</div><p class="mu esnote">日本時間・この端末の時計で自動判定</p><div id="es-list">'+evList(G,now)+'</div></section>'}
 function schedView(){return '<button class="back" id="back"><span class="bka">‹</span>戻る</button><h2 class="tt">'+DATA.sched.t+'</h2><div class="ul">'+DATA.sched.en+'</div>'+evSched()}
 function hbView(){
 var D=DATA.hb,bk='<button class="back" id="back"><span class="bka">‹</span>戻る</button>';

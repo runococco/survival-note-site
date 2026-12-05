@@ -854,6 +854,105 @@ html.rgdo{overflow:hidden}
 .rj{padding-top:14px;padding-bottom:14px}
 .rj .chip,.rj .rjtop{padding-top:7px;padding-bottom:7px}
 .rr,.rzh{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)}
+/* ===== コアガチャ シミュレーター ===== */
+.cgnote{margin:0 0 10px;padding:7px 10px;font-size:.76rem;line-height:1.55;color:#f0c35a;background:color-mix(in srgb,#f0c35a 9%,var(--sf));border:1px solid color-mix(in srgb,#f0c35a 35%,transparent)}
+.cgs{--oc:#5fa8d8;position:relative;height:210px;margin:0 0 10px;overflow:hidden;background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--oc) 20%,#121825) 0,#0e131d 62%);border:1px solid color-mix(in srgb,var(--oc) 35%,var(--ln));transition:border-color .3s;cursor:default;-webkit-tap-highlight-color:transparent}
+.cgs.run{cursor:pointer}
+.cgo{position:absolute;left:50%;top:46%;width:78px;height:78px;margin:-39px 0 0 -39px;transform:rotate(45deg);background:linear-gradient(135deg,color-mix(in srgb,var(--oc) 35%,#fff) 0,var(--oc) 45%,color-mix(in srgb,var(--oc) 45%,#000) 100%);box-shadow:0 0 22px color-mix(in srgb,var(--oc) 70%,transparent),inset 0 0 0 2px rgba(255,255,255,.35);transition:background .35s,box-shadow .35s}
+.cgo::before{content:"";position:absolute;inset:14px;border:2px solid rgba(255,255,255,.55)}
+.cgo::after{content:"";position:absolute;inset:-14px;border:1px solid color-mix(in srgb,var(--oc) 55%,transparent)}
+.cgs i.cgrg{position:absolute;left:50%;top:46%;width:90px;height:90px;margin:-45px 0 0 -45px;border:2px solid var(--oc);transform:rotate(45deg) scale(.4);opacity:0;pointer-events:none}
+.cgs p.cgh{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-size:.74rem;color:var(--mu)}
+@media (prefers-reduced-motion:no-preference){
+.cgo{animation:cgfl 3.2s ease-in-out infinite}
+.cgs.run .cgo{animation:cgsh .09s linear infinite}
+.cgs.run i.cgrg{animation:cgrg .7s ease-out infinite}
+.cgs.run i.cgrg+i.cgrg{animation-delay:.35s}
+.cgs.hi .cgo{animation-duration:.06s}
+}
+@keyframes cgfl{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(-6px) rotate(45deg)}}
+@keyframes cgsh{0%{transform:translate(-2px,1px) rotate(43deg)}50%{transform:translate(2px,-1px) rotate(47deg)}100%{transform:translate(-2px,1px) rotate(43deg)}}
+@keyframes cgrg{0%{transform:rotate(45deg) scale(.45);opacity:.9}100%{transform:rotate(45deg) scale(2.3);opacity:0}}
+.cgbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.cgb{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:11px 6px 10px;border:0;font:inherit;color:#0b0f18;cursor:pointer;background:var(--bc);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.cgb b{font-size:1.02rem;letter-spacing:.04em}.cgb small{font-size:.66rem;opacity:.75;font-weight:700}
+.cgb[data-cg="1"]{--bc:linear-gradient(180deg,#8cc3e6,#5fa8d8)}
+.cgb[data-cg="10"]{--bc:linear-gradient(180deg,#f3dc8e,#d0b45a)}
+.cgb:disabled{filter:grayscale(.7) brightness(.6);cursor:default}
+.cgb:active:not(:disabled){transform:translateY(1px)}
+.cgres{min-height:0;margin:0 0 14px}
+.cgrw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.cgrw.one{grid-template-columns:minmax(0,150px);justify-content:center}
+.cgt{--tc:#9aa3b5;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:9px 3px 7px;overflow:hidden;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 32%,#121825),color-mix(in srgb,var(--tc) 10%,#121825));border:1px solid color-mix(in srgb,var(--tc) 70%,transparent)}
+.cgt .cgk{font-size:.6rem;font-weight:700;line-height:1;color:#0b0f18;background:var(--tc);padding:2px 5px}
+.cgt .cgi{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--ec);color:#0b0f18}
+.cgt .cgi svg{width:20px;height:20px}
+.cgt b{font-size:11px;line-height:1.3;color:var(--tx);word-break:break-all;min-height:2.6em;display:flex;align-items:center}
+.cgt small{display:flex;align-items:center;justify-content:center;min-height:2.4em;font-size:9.5px;line-height:1.2;color:var(--mu);word-break:keep-all;white-space:nowrap}.cgrw.one .cgt small{min-height:0}.cgrw.one .cgt small br{display:none}
+.cgrw.one .cgt{padding:14px 8px 10px;gap:6px}.cgrw.one .cgt b{font-size:.92rem;min-height:0}.cgrw.one .cgt .cgi{width:46px;height:46px}.cgrw.one .cgt .cgi svg{width:26px;height:26px}.cgrw.one .cgt small{font-size:.7rem}
+.cgt.g{box-shadow:0 0 0 1px #f3dc8e,0 0 14px rgba(240,195,90,.55)}
+.cgt.g b{color:#ffe9a8}
+.cgt.g::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,250,220,.55),transparent);transform:skewX(-18deg);pointer-events:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.cgt{animation:cgin .42s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:var(--d,0s)}
+.cgt.g{animation:cgin .5s cubic-bezier(.2,.9,.3,1.4) both,cgglow 1.6s ease-in-out infinite;animation-delay:var(--d,0s),calc(var(--d,0s) + .5s)}
+.cgt.g::after{animation:cgshine 2.2s ease-in-out infinite;animation-delay:calc(var(--d,0s) + .3s)}
+}
+@keyframes cgin{0%{opacity:0;transform:translateY(14px) scale(.6) rotateY(80deg)}100%{opacity:1;transform:none}}
+@keyframes cgglow{0%,100%{box-shadow:0 0 0 1px #f3dc8e,0 0 10px rgba(240,195,90,.4)}50%{box-shadow:0 0 0 1px #fff3c4,0 0 20px rgba(240,195,90,.85)}}
+@keyframes cgshine{0%{left:-60%;opacity:1}55%,100%{left:130%;opacity:1}}
+.cgst{margin:0 0 14px;padding:10px 12px;background:var(--sf);border:1px solid var(--ln)}
+.cgst h3,.cgrt h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:.88rem;color:var(--tx)}
+.cgst h3 button{margin-left:auto;padding:3px 9px;font:inherit;font-size:.7rem;color:var(--mu);background:var(--sf2);border:1px solid var(--ln);cursor:pointer}
+.cgsn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center}
+.cgsn div{padding:5px 2px;background:var(--sf2)}
+.cgsn small{display:block;font-size:.62rem;color:var(--mu)}
+.cgsn b{font-size:.95rem;color:var(--tc,var(--tx))}
+.cggl{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0;padding:0;list-style:none}
+.cggl li{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;font-size:.72rem;color:#ffe9a8;border:1px solid color-mix(in srgb,#d0b45a 60%,transparent);background:color-mix(in srgb,#d0b45a 12%,transparent)}
+.cggl li svg{width:12px;height:12px;color:var(--ec)}
+.cgrt{margin:0 0 14px;padding:10px 12px;background:var(--sf);border:1px solid var(--ln)}
+.cgrr{display:grid;grid-template-columns:3.2em 1fr 3.6em 4.4em;align-items:center;gap:8px;padding:5px 0;font-size:.8rem}
+.cgrr+.cgrr{border-top:1px solid color-mix(in srgb,var(--ln) 60%,transparent)}
+.cgrr b{color:var(--tc)}.cgrr span{height:6px;background:var(--sf2)}.cgrr span i{display:block;height:100%;background:var(--tc)}
+.cgrr em{font-style:normal;text-align:right;font-weight:700}.cgrr small{text-align:right;font-size:.7rem;color:var(--mu)}
+/* コアのチャージと極上リビール */
+.cgs{isolation:isolate;height:clamp(220px,48vw,300px)}
+.cgs::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 49%,color-mix(in srgb,var(--oc) 24%,transparent) 50%,transparent 51%),repeating-linear-gradient(0deg,transparent 0 23px,#a7c6f00c 24px);mask-image:radial-gradient(ellipse,#000 30%,transparent 78%)}
+.cgdial{position:absolute;left:50%;top:46%;width:148px;aspect-ratio:1;transform:translate(-50%,-50%);border:1px dashed color-mix(in srgb,var(--oc) 64%,transparent);border-radius:50%;pointer-events:none}
+.cgdial::before,.cgdial::after{content:"";position:absolute;inset:8px;border-radius:inherit;border:3px solid transparent;border-block-color:var(--oc);opacity:.6}
+.cgdial::after{inset:-8px;border-block-color:transparent;border-inline-color:var(--oc);opacity:.35}
+.cght{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.13em;color:var(--oc)}
+.cgs p.cgh{bottom:43px}
+.cgmeter{position:absolute;left:24%;right:24%;bottom:34px;height:3px;background:#e4efff26}
+.cgmeter i{display:block;height:100%;width:0;background:var(--oc);box-shadow:0 0 9px var(--oc)}
+.cgs.run .cgmeter i,.cgs[data-phase="done"] .cgmeter i{width:100%}
+.cgskip{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);border:0;background:none;color:var(--tx);font:inherit;font-size:.72rem;padding:5px 12px;cursor:pointer}
+.cgjoy{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:16px;box-sizing:border-box;border:0;color:#fff3c4;background:#090b11;overflow:auto}
+.cgjoy[open]{display:grid;place-items:center}
+.cgjoy::backdrop{background:#090b11}
+.cgjbody{position:relative;width:min(100%,540px);text-align:center;padding:12px 0}
+.cgjoy .cgray{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.cgray::before{content:"";position:absolute;left:50%;top:48%;width:150vmax;aspect-ratio:1;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(#ffc54488 0deg 7deg,transparent 7deg 21deg);mask:radial-gradient(circle,#000,transparent 46%)}
+.cgjoy .cgjt{margin:0;font-size:clamp(62px,19vw,124px);font-weight:900;line-height:1.03;letter-spacing:.06em;color:#ffe48a;background:linear-gradient(#fffbe6,#ffe27a 40%,#d69827 65%,#fff1b0);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #7a4e0c) drop-shadow(0 0 18px #ffc85099)}
+.cgjs{margin:5px 0 16px;font-size:.92rem;font-weight:800;letter-spacing:.08em;color:#ffe29b}
+.cgjcards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 16px}
+.cgjcards .cgt{width:min(29%,130px);box-sizing:border-box;padding:8px 3px;animation-iteration-count:1,2}
+.cgjclose{border:1px solid #ecc867;background:#ffe6a0;color:#291a04;padding:9px 20px;font:inherit;font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+.cgs.run .cgdial{animation:cgdial 2.5s linear infinite}
+.cgs.hi .cgdial{animation-duration:.65s}
+.cgs.run .cgmeter i{animation:cgfill 1.7s cubic-bezier(.22,.8,.8,.22) both}
+.cgray::before{animation:cgspin 12s linear infinite}
+.cgjoy .cgjt{animation:cgpop .65s cubic-bezier(.18,.9,.32,1.25) both}
+.cgjs,.cgjclose{animation:cgslide .35s ease-out .25s both}
+}
+@keyframes cgfill{from{width:0}to{width:100%}}
+@keyframes cgdial{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes cgspin{to{transform:rotate(360deg)}}
+@keyframes cgpop{0%{opacity:0;transform:scale(.3)}58%{opacity:1;transform:scale(1.12)}100%{transform:none}}
+@keyframes cgslide{from{opacity:0;transform:translateY(10px)}}
+.cgcv{position:fixed;inset:0;width:100%;height:100%;z-index:9995;pointer-events:none}
 a.item.csearch{box-sizing:border-box;color:var(--tx);text-decoration:none;font:inherit}
 </style>
 <meta name="theme-color" content="#0d1118">
@@ -2056,11 +2155,12 @@ function coreView(){
 var D=DATA.core;
 if(D.cats.indexOf(cat)<0)cat=D.cats[0];
 var h='<button class="back" id="back"><span class="bka">‹</span>戻る</button><h2 class="tt">コア</h2><div class="ul">CORE</div>';
-var CVT=[["list","コア一覧",'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/></g><g fill="currentColor"><circle cx="4.5" cy="6" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="4.5" cy="18" r="1.6"/></g>'],["mu","属性の相性",'<g fill="currentColor"><circle cx="12" cy="4.6" r="2.6"/><circle cx="4.7" cy="17.6" r="2.6"/><circle cx="19.3" cy="17.6" r="2.6"/></g><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6.2Q18.6 9 19.1 13.4M17.2 12.1l1.9 1.9 1.6-2.1M16.1 19.9Q12 21.3 7.9 19.9M9.8 18.4l-2 1.5 1.7 1.9M4.9 13.5Q5.3 9 8.9 6.2M6.7 5.9l2.3.2-.2 2.4"/></g>'],["lv","コアレベル上げ",'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l6-6 6 6M6 19l6-6 6 6"/></g>']];
-var CVC={list:"#5fa8d8",mu:"#b08ad8",lv:"#d0b45a"},CVE={list:["01","CORE LIST"],mu:["02","AFFINITY"],lv:["03","LEVEL UP"]};
-var CVD={list:"等級・属性・武器で絞り込めるコアの一覧です。",mu:"コアの属性と、大ダメージを与えられる奇形感染体の組み合わせです。",lv:"異変コアの星ごとに必要なコア数と異変液滴の数です。"};
+var CVT=[["list","コア一覧",'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/></g><g fill="currentColor"><circle cx="4.5" cy="6" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="4.5" cy="18" r="1.6"/></g>'],["mu","属性の相性",'<g fill="currentColor"><circle cx="12" cy="4.6" r="2.6"/><circle cx="4.7" cy="17.6" r="2.6"/><circle cx="19.3" cy="17.6" r="2.6"/></g><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6.2Q18.6 9 19.1 13.4M17.2 12.1l1.9 1.9 1.6-2.1M16.1 19.9Q12 21.3 7.9 19.9M9.8 18.4l-2 1.5 1.7 1.9M4.9 13.5Q5.3 9 8.9 6.2M6.7 5.9l2.3.2-.2 2.4"/></g>'],["lv","コアレベル上げ",'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l6-6 6 6M6 19l6-6 6 6"/></g>'],["gacha","コアガチャ",'<g fill="currentColor"><path d="M12 2l2.2 6.3L20.5 9l-5 4 1.7 6.5L12 16l-5.2 3.5L8.5 13l-5-4 6.3-.7z"/><circle cx="20" cy="3.5" r="1.4"/><circle cx="4" cy="20" r="1.1"/></g>']];
+var CVC={list:"#5fa8d8",mu:"#b08ad8",lv:"#d0b45a",gacha:"#e07a8e"},CVE={list:["01","CORE LIST"],mu:["02","AFFINITY"],lv:["03","LEVEL UP"],gacha:["04","GACHA SIM"]};
+var CVD={list:"等級・属性・武器で絞り込めるコアの一覧です。",mu:"コアの属性と、大ダメージを与えられる奇形感染体の組み合わせです。",lv:"異変コアの星ごとに必要なコア数と異変液滴の数です。",gacha:"コアを引いたつもりで遊べるガチャのシミュレーターです。"};
 if(!CV)return h+'<p class="calpk">見たい項目を選んでください。</p><div class="calpg">'+CVT.map(function(t){return '<button type="button" class="calpc cvp" data-cv="'+t[0]+'" style="--qc:'+CVC[t[0]]+'"><span class="cico big" aria-hidden="true">'+cvg(t[2])+'</span><span><em class="cven"><u>'+CVE[t[0]][0]+'</u>'+CVE[t[0]][1]+'</em><b>'+t[1]+'</b><small>'+CVD[t[0]]+'</small></span><i aria-hidden="true">›</i></button>'}).join("")+'</div>';
 var cvn=CVT.filter(function(t){return t[0]==CV})[0];h=h.replace('<h2 class="tt">コア</h2><div class="ul">CORE</div>','<h2 class="tt">'+cvn[1]+'</h2><div class="ul">CORE</div>');
+if(CV=="gacha")return h+cgView();
 if(CV=="lv"){
 var it=D.items.filter(function(x){return x.c==cat})[0];
 var f=function(n){return n.toLocaleString("ja-JP")};
@@ -2088,6 +2188,121 @@ mu.forEach(function(m,i){var t=-3*Math.PI/4+i*Math.PI/2,a=P(RI+30+6,t),b=P(RO-34
 h+='<g style="color:'+CEC[m[0]]+'"><line class="cmar" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" marker-end="url(#cmh'+i+')"/>'+nd(P(RI,t),30,CEI[m[0]],m[0],0)+nd(P(RO,t),34,CEZ[m[1]],m[1],1)+'</g>'});
 return h+'</svg><p class="mu cmlg">内側＝コアの属性　外側＝奇形感染体<br>矢印の先の敵に大ダメージ</p>'}
 var CV=null;
+/* ===== コアガチャ シミュレーター（確率は仮） ===== */
+var CGR=[["極上",3],["高級",17],["中級",30],["基礎",50]],CGC={"極上":"#d0b45a","高級":"#a58fc6","中級":"#7f9fc6","基礎":"#9aa3b5"};
+var GA={n:0,c:{"極上":0,"高級":0,"中級":0,"基礎":0},got:{},last:null,busy:false};
+function cgPool(r){return DATA.core.list.filter(function(x){return x[1]==r})}
+function cgRoll(){var v=Math.random()*100,a=0,r="基礎";for(var i=0;i<CGR.length;i++){a+=CGR[i][1];if(v<a){r=CGR[i][0];break}}var p=cgPool(r);return p[Math.floor(Math.random()*p.length)]}
+function cgTile(x,i,one){var g=x[1]=="極上";return '<div class="cgt'+(g?' g':'')+'" style="--tc:'+CGC[x[1]]+';--ec:'+(CEC[x[2]]||"#9aa3b5")+';--d:'+(i*(one?0:.08)).toFixed(2)+'s"><span class="cgk">'+x[1]+'</span><span class="cgi">'+(CEI[x[2]]||"")+'</span><b>'+esc(x[0])+'</b><small>'+(CWS[x[3]]||esc(x[3]))+'</small></div>'}
+function cgResHtml(){if(!GA.last)return "";var one=GA.last.length==1;return '<div class="cgrw'+(one?' one':'')+'">'+GA.last.map(function(x,i){return cgTile(x,i,one)}).join("")+'</div>'}
+function cgStatHtml(){var h='<h3>これまでの結果<button type="button" data-cg="reset">リセット</button></h3><div class="cgsn"><div><small>回数</small><b>'+GA.n+'</b></div>'+CGR.map(function(r){return '<div style="--tc:'+CGC[r[0]]+'"><small>'+r[0]+'</small><b>'+GA.c[r[0]]+'</b></div>'}).join("")+'</div>';
+var k=Object.keys(GA.got);if(k.length)h+='<ul class="cggl">'+k.map(function(n){var x=GA.got[n];return '<li style="--ec:'+(CEC[x[0][2]]||"#9aa3b5")+'">'+(CEI[x[0][2]]||"")+esc(n)+(x[1]>1?' ×'+x[1]:'')+'</li>'}).join("")+'</ul>';
+else if(GA.n)h+='<p class="mu" style="margin:8px 0 0;font-size:.74rem">極上はまだ出ていません。</p>';return h}
+function cgView(){
+var h='<p class="mu jlead">コアを引いたつもりで遊べるシミュレーターです。極上が出ると歓喜の演出が入ります。</p>';
+h+='<p class="cgnote">ここの確率は仮の数字で、ゲーム公式の確率ではありません。</p>';
+h+='<div class="cgs" id="cgs"><span class="cght" id="cght"></span><i class="cgdial" aria-hidden="true"></i><i class="cgrg"></i><i class="cgrg"></i><div class="cgo"></div><p class="cgh" id="cgh" role="status">下のボタンで引いてください</p><div class="cgmeter" aria-hidden="true"><i></i></div><button type="button" class="cgskip" hidden>演出をスキップ</button></div>';
+h+='<div class="cgbt"><button type="button" class="cgb" data-cg="1"><b>1回引く</b><small>SINGLE</small></button><button type="button" class="cgb" data-cg="10"><b>10回引く</b><small>×10</small></button></div>';
+h+='<div class="cgres" id="cgres">'+cgResHtml()+'</div>';
+h+='<div class="cgst" id="cgst">'+cgStatHtml()+'</div>';
+h+='<div class="cgrt"><h3>等級ごとの確率（仮）</h3>'+CGR.map(function(r){return '<div class="cgrr" style="--tc:'+CGC[r[0]]+'"><b>'+r[0]+'</b><span><i style="width:'+r[1]*2+'%"></i></span><em>'+r[1]+'%</em><small>'+cgPool(r[0]).length+'種</small></div>'}).join("")+'<p class="mu" style="margin:8px 0 0;font-size:.74rem">同じ等級の中では、どのコアも同じ確率で出ます。</p></div>';
+return h}
+function cgRM(){return matchMedia("(prefers-reduced-motion: reduce)").matches}
+function cgPull(n){
+  var stage=$("#cgs");
+  if(GA.busy||!stage)return;
+  var results=Array.from({length:n},cgRoll);
+  var top=CGR.find(function(r){return results.some(function(x){return x[1]===r[0]})})[0];
+  var rare=results.filter(function(x){return x[1]==="極上"});
+  var reduced=cgRM(),timers=[],done=false;
+  var skip=stage.querySelector(".cgskip"),title=$("#cght"),hint=$("#cgh");
+  GA.busy=true;
+  document.querySelectorAll(".cgb").forEach(function(button){button.disabled=true});
+  $("#cgres").innerHTML="";
+  stage.dataset.phase="charge";
+  stage.style.setProperty("--oc","#5fa8d8");
+  stage.classList.add("run");
+  title.textContent="コアを解析中";
+  hint.textContent="チャージ中…";
+  skip.hidden=false;
+  skip.onclick=function(){finish(true)};
+  function finish(skipped){
+    if(done)return;
+    done=true;
+    timers.forEach(clearTimeout);
+    results.forEach(function(x){
+      GA.n++;
+      GA.c[x[1]]++;
+      if(x[1]==="極上"){
+        if(!GA.got[x[0]])GA.got[x[0]]=[x,0];
+        GA.got[x[0]][1]++;
+      }
+    });
+    GA.last=results;
+    function show(){
+      GA.busy=false;
+      if($("#cgs")!==stage)return;
+      $("#cgres").innerHTML=cgResHtml();
+      $("#cgst").innerHTML=cgStatHtml();
+      hint.textContent=results.length+"件の結果を表示しました";
+      document.querySelectorAll(".cgb").forEach(function(button){button.disabled=false});
+      if(skipped)stage.parentElement.querySelector('.cgb[data-cg="'+n+'"]').focus({preventScroll:true});
+      if(top==="高級"&&!skipped&&!reduced)cgBurst("hi");
+    }
+    if($("#cgs")!==stage){show();return}
+    stage.classList.remove("run","hi");
+    stage.dataset.phase="done";
+    stage.style.setProperty("--oc",CGC[top]);
+    title.textContent=top+(rare.length>1?" ×"+rare.length:"");
+    skip.hidden=true;
+    if(rare.length&&!skipped&&!reduced)cgJoy(rare,show);
+    else show();
+  }
+  if(!reduced)timers.push(setTimeout(function(){
+    if(!stage.isConnected)return;
+    if(top==="極上"||top==="高級"){
+      stage.style.setProperty("--oc",CGC[top]);
+      title.textContent=rare.length?"極上反応を検知":"高エネルギー反応";
+      if(rare.length)stage.classList.add("hi");
+    }else{
+      title.textContent="解析完了";
+    }
+    hint.textContent="コアを解放中…";
+  },720));
+  timers.push(setTimeout(function(){finish(false)},reduced?0:1700));
+}
+function cgJoy(rare,show){
+  var dialog=document.createElement("dialog");
+  dialog.className="cgjoy";
+  dialog.setAttribute("aria-labelledby","cg-jackpot-title");
+  dialog.innerHTML='<div class="cgray" aria-hidden="true"></div><div class="cgjbody"><h3 class="cgjt" id="cg-jackpot-title">極上</h3><p class="cgjs">極上コア獲得！'+(rare.length>1?' ×'+rare.length:'')+'</p><div class="cgjcards">'+rare.map(function(x,i){return cgTile(x,i,false)}).join("")+'</div><button type="button" class="cgjclose" autofocus>結果を見る</button></div>';
+  document.body.appendChild(dialog);
+  dialog.querySelector("button").onclick=function(){dialog.close()};
+  dialog.addEventListener("close",function(){
+    dialog.remove();
+    show();
+    var result=$("#cgres");
+    if(result){
+      result.tabIndex=-1;
+      result.focus({preventScroll:true});
+      if(result.getBoundingClientRect().top>innerHeight*.6)result.scrollIntoView({block:"center",behavior:cgRM()?"auto":"smooth"});
+    }
+  },{once:true});
+  dialog.showModal();
+  cgBurst("joy",dialog);
+}
+function cgBurst(kind,host){if(cgRM())return;var c=document.createElement("canvas");c.className="cgcv";(host||document.body).appendChild(c);var dp=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;c.width=W*dp;c.height=H*dp;var x=c.getContext("2d");if(!x){c.remove();return}x.scale(dp,dp);
+var joy=kind=="joy",P=[],col=joy?["#ffe27a","#fff6d0","#f0b93a","#ffffff","#ffd0e8","#a8e0ff"]:["#c9b3ec","#a58fc6","#ffffff","#e0d4f7"];
+function add(px,py,a0,a1,sp0,sp1,n){for(var i=0;i<n;i++){var a=a0+Math.random()*(a1-a0),s=sp0+Math.random()*(sp1-sp0);P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,w:4+Math.random()*6,h:6+Math.random()*8,c:col[Math.floor(Math.random()*col.length)],st:Math.random()<(joy?.28:.4),l:1,f:.4+Math.random()*.6})}}
+var cx=W/2,cy=H*(joy?.42:.35);
+if(joy){add(cx,cy,0,6.3,4,16,170);add(0,H,-1.45,-.75,12,22,70);add(W,H,-2.4,-1.7,12,22,70)}else{var rs=$("#cgres"),b=rs&&rs.getBoundingClientRect();if(b){cx=W/2;cy=Math.max(40,Math.min(H-40,b.top+30))}add(cx,cy,0,6.3,3,9,60)}
+var t0=performance.now(),lim=joy?4200:2000,wave=false;
+function star(p){var s=p.w*.9;x.beginPath();for(var i=0;i<8;i++){var a=i*Math.PI/4,r=i%2?s*.32:s*1.4;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill()}
+function fr(t){if(!c.isConnected)return;var e=t-t0;if(joy&&!wave&&e>900){wave=true;add(cx,cy,0,6.3,3,11,90)}x.clearRect(0,0,W,H);var alive=0;
+P.forEach(function(p){p.vy+=.28*p.f;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(e>lim-700)p.l=Math.max(0,p.l-.03);if(p.y<H+30&&p.l>0){alive++;x.save();x.globalAlpha=p.l;x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.st){x.shadowColor=p.c;x.shadowBlur=8;star(p)}else{x.scale(1,Math.cos(p.r*2.3));x.fillRect(-p.w/2,-p.h/2,p.w,p.h)}x.restore()}});
+if(alive&&e<lim)requestAnimationFrame(fr);else c.remove()}
+requestAnimationFrame(fr)}
+document.addEventListener("click",function(e){if(sec!="core"||CV!="gacha")return;var b=e.target.closest&&e.target.closest("[data-cg]");if(!b)return;e.stopPropagation();var v=b.dataset.cg;if(v=="reset"){if(GA.busy)return;GA.n=0;GA.c={"極上":0,"高級":0,"中級":0,"基礎":0};GA.got={};GA.last=null;var st=$("#cgst"),r=$("#cgres");if(st)st.innerHTML=cgStatHtml();if(r)r.innerHTML="";return}cgPull(+v)},true);
 function cvg(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
 var CEI={"燃焼":cvg('<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 0-6 1-9z" fill="currentColor"/>'),"氷結":cvg('<g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9 4l3 3 3-3M9 20l3-3 3 3"/></g>'),"電磁":cvg('<path d="M14 2L5 13h6l-2 9 10-12h-6l1-8z" fill="currentColor"/>'),"酸液":cvg('<path d="M12 2c3 5 7 9 7 13a7 7 0 0 1-14 0c0-4 4-8 7-13z" fill="currentColor"/><circle cx="9.5" cy="15" r="1.6" fill="#0b0f18" opacity=".45"/>')};
 var CWI={"アサルトライフル":cvg('<path d="M1 9h4l1 1h9V8h2v2h6v2h-6v1h-3l-1 2-2 5H8l2-5H8l-2 3H3l1-3H1z" fill="currentColor"/>'),"ショットガン":cvg('<path d="M1 10l5-1h17v2H12v2h6v2h-6l-1 1H8l-2 3H3l1-3H1z" fill="currentColor"/>'),"狙撃銃":cvg('<path d="M8 5h8v1h-2v2h-3V6H8zM1 10l4-1h18v2h-9l-2 2v2H9l-1 3H5l1-3H1z" fill="currentColor"/>'),"拳銃・双銃":cvg('<g fill="currentColor"><path d="M2 6h10v3H7l-1 6H3l1-5H2z"/><path d="M12 11h10v3h-5l-1 6h-3l1-5h-2z"/></g>'),"擲弾発射器":cvg('<path d="M3 9h6V7h11a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H11l-2 5H6l1-5H3z" fill="currentColor"/>'),"電磁マシンガン":cvg('<path d="M1 9h15v2h7v2h-7v2h-4l-2 5H7l1-5H1zM14 3l-4 4h3l-2 3 5-5h-3z" fill="currentColor"/>'),"火炎放射器":cvg('<g fill="currentColor"><rect x="2" y="9" width="5" height="9" rx="2.5"/><path d="M7 11h8v2h2v2h-2v1h-4l-1 3H8v-3H7z"/><path d="M18 9c2 1 4 3 5 5-2 0-3 1-5 1 1-2 1-4 0-6z"/></g>'),"冷兵器":cvg('<g fill="currentColor"><path d="M20 2l2 0 0 2-11 11-2-2z"/><path d="M5 12l7 7-1.5 1.5-2-2L5 22l-2-2 3.5-3.5-2-2z"/></g>'),"弓矢":cvg('<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2c9 3 9 17 0 20"/><path d="M6 2v20" stroke-width="1"/><path d="M3 12h18M18 9l3 3-3 3"/></g>')};
@@ -2099,7 +2314,7 @@ function cfDefaults(){return {r:["極上"],e:"すべて",w:"すべて",q:""}}
 function cfRead(P){
   CF=cfDefaults();var v=P.get("view"),g=P.get("grade"),e=P.get("element"),w=P.get("weapon"),t=(P.get("q")||"").trim();
   var gOK=g=="すべて"||!!g&&CRK.indexOf(g)>=0,eOK=e=="すべて"||Object.prototype.hasOwnProperty.call(CEC,e),wOK=CWP.indexOf(w)>=0;
-  CV=v=="list"||v=="mu"||v=="lv"?v:gOK||eOK||wOK||t?"list":null;
+  CV=v=="list"||v=="mu"||v=="lv"||v=="gacha"?v:gOK||eOK||wOK||t?"list":null;
   if(CV!="list")return;
   if(gOK)CF.r=g=="すべて"?[]:[g];
   if(eOK)CF.e=e;

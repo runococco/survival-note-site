@@ -878,7 +878,40 @@ html.rgdo{overflow:hidden}
 .rj .chip,.rj .rjtop{padding-top:7px;padding-bottom:7px}
 .rr,.rzh{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)}
 a.item.csearch{box-sizing:border-box;color:var(--tx);text-decoration:none;font:inherit}
-body[data-sec] #main .jb .jbt .jrace:not(#_){font-size:.56rem!important;line-height:1.6!important;padding:0 4px!important;text-align:center}body[data-sec] #main .jl:not(.jrel) .jb{padding-left:5px!important}@media (max-width:420px){body[data-sec] #main .jl:not(.jrel) .jb{padding-right:0!important;gap:3px!important}}</style>
+body[data-sec] #main .jb .jbt .jrace:not(#_){font-size:.56rem!important;line-height:1.6!important;padding:0 4px!important;text-align:center}body[data-sec] #main .jl:not(.jrel) .jb{padding-left:5px!important}@media (max-width:420px){body[data-sec] #main .jl:not(.jrel) .jb{padding-right:0!important;gap:3px!important}}.clwp .cmpb{margin-left:auto}
+.cmpb{flex:none;font:inherit;font-size:.68rem;font-weight:700;color:var(--mu);background:transparent;border:1px solid var(--ln);padding:2px 7px;cursor:pointer}
+.cmpb[aria-pressed="true"]{color:#0b0f18;background:#f0c35a;border-color:#f0c35a}
+.cmpbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(13,17,24,.96);border-top:1px solid var(--ln)}
+.cmpbar[hidden]{display:none}
+.cmpbi{max-width:488px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.cmpbn{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cmpch{display:flex;align-items:center;min-width:0;font-size:.74rem;font-weight:700;padding:5px 4px 5px 7px;border:1px solid color-mix(in srgb,var(--ec) 65%,transparent);background:color-mix(in srgb,var(--ec) 14%,var(--sf));white-space:nowrap;overflow:hidden}
+.cmpch button{margin-left:auto;flex:none;background:none;border:0;color:var(--mu);font-size:.85rem;padding:0 3px;cursor:pointer}
+.cmpch.emp{border:1px dashed var(--ln);background:none;color:var(--mu);font-weight:400}
+.cmpgo{flex:none;font:inherit;font-size:.8rem;font-weight:800;padding:8px 12px;background:#f0c35a;color:#0b0f18;border:0;cursor:pointer}
+.cmpgo:disabled{background:#2a3246;color:var(--mu);cursor:default}
+body:has(#cmpbar:not([hidden])) #app{padding-bottom:80px}
+.cmpk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 8px}
+.cmpc{position:relative;min-width:0;padding:6px;border:1px solid color-mix(in srgb,var(--ec) 65%,transparent);background:color-mix(in srgb,var(--ec) 14%,var(--sf))}
+.cmpc img{display:block;width:100%;height:auto;aspect-ratio:240/125;object-fit:contain}
+.cmpc b{display:block;font-size:.9rem;margin:5px 0 4px;line-height:1.3}
+.cmpbd{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.cmpc .clwp{font-size:.68rem;margin-top:4px}
+.cmpx{position:absolute;right:4px;top:4px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;background:rgba(13,17,24,.8);border:1px solid var(--ln);color:var(--mu);font-size:.8rem;cursor:pointer;padding:0}
+.cmpt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.76rem;margin:0 0 10px;background:var(--sf)}
+.cmpt th{width:3.4em;text-align:left;color:var(--mu);font-weight:600;padding:7px 6px;border-bottom:1px solid var(--ln);vertical-align:top;background:color-mix(in srgb,var(--ln) 35%,var(--sf))}
+.cmpt td{padding:7px 6px;border-bottom:1px solid var(--ln);vertical-align:top;line-height:1.55;font-weight:700}
+.cmpt td.same{color:var(--mu);font-weight:400}
+.cmpt td .cskh{color:inherit}
+.cmps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;padding:3px;margin:4px 0 8px;background:#0f141f;border:1px solid var(--ln)}
+.cmps button{font:inherit;font-size:.86rem;font-weight:800;padding:8px 0;background:none;border:0;color:var(--mu);cursor:pointer}
+.cmps button[aria-pressed="true"]{background:#2a3246;color:#f0c35a;outline:1px solid rgba(240,195,90,.5)}
+.cmpbk{margin-bottom:6px;padding:7px 10px 8px;border:1px solid color-mix(in srgb,var(--ec) 55%,transparent);background:color-mix(in srgb,var(--ec) 10%,var(--sf))}
+.cmpn{display:inline-block;font-size:.68rem;font-weight:800;color:#0b0f18;background:var(--ec);padding:0 6px;margin-bottom:4px}
+.cmpbk p{font-size:.8rem;line-height:1.65;margin:0}
+.cmpbk .cskh{color:#f4a862;font-weight:700}
+.cmpre{display:block;margin:12px auto 0;font:inherit;font-size:.8rem;font-weight:700;padding:8px 16px;background:none;border:1px solid var(--ln);color:var(--tx);cursor:pointer}
+</style>
 <meta name="theme-color" content="#0d1118">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2088,6 +2121,7 @@ var CVT=[["list","コア一覧",'<g fill="none" stroke="currentColor" stroke-wid
 var CVC={list:"#5fa8d8",mu:"#b08ad8",lv:"#d0b45a"},CVE={list:["01","CORE LIST"],mu:["02","AFFINITY"],lv:["03","LEVEL UP"]};
 var CVD={list:"等級・属性・武器で絞り込めるコアの一覧です。",mu:"コアの属性と、大ダメージを与えられる奇形感染体の組み合わせです。",lv:"異変コアの星ごとに必要なコア数と異変液滴の数です。"};
 if(!CV)return h+'<p class="calpk">見たい項目を選んでください。</p><div class="calpg">'+CVT.map(function(t){return '<button type="button" class="calpc cvp" data-cv="'+t[0]+'" style="--qc:'+CVC[t[0]]+'"><span class="cico big" aria-hidden="true">'+cvg(t[2])+'</span><span><em class="cven"><u>'+CVE[t[0]][0]+'</u>'+CVE[t[0]][1]+'</em><b>'+t[1]+'</b><small>'+CVD[t[0]]+'</small></span><i aria-hidden="true">›</i></button>'}).join("")+'</div>';
+if(CV=="cmp"){var cv2=cmpView();if(cv2)return h.replace('<h2 class="tt">コア</h2><div class="ul">CORE</div>','<h2 class="tt">コア比較</h2><div class="ul">COMPARE</div>')+cv2;CV="list"}
 var cvn=CVT.filter(function(t){return t[0]==CV})[0];h=h.replace('<h2 class="tt">コア</h2><div class="ul">CORE</div>','<h2 class="tt">'+cvn[1]+'</h2><div class="ul">CORE</div>');
 if(CV=="lv"){
 var it=D.items.filter(function(x){return x.c==cat})[0];
@@ -2106,7 +2140,7 @@ if(CV=="mu"){h+='<p class="mu jlead">コアの属性と同じ色の奇形感染�
 h+='<p class="mu jlead">等級・属性・武器で絞り込めるコアの一覧です。上の検索欄でコア名や効果でも探せます。</p>';
 h+='<div class="sw cqw"><input id="cq" class="search" type="search" placeholder="コア名・効果で探す" value="'+esc(CF.q)+'" autocomplete="off"></div><div class="cfl"><span>等級</span><div class="cft">'+["すべて","極上","高級","中級","基礎"].map(function(v){var c=CTC[v]||(v=="基礎"?"#9aa3b5":"");return '<button class="cfb'+(c?' cfe':'')+'" data-cr="'+v+'" aria-pressed="'+(v=="すべて"?!CF.r.length:CF.r.indexOf(v)>=0)+'"'+(c?' style="--ec:'+c+'"':'')+'>'+v+'</button>'}).join("")+cfK(["すべて","極上","高級","中級","基礎"],function(v){return v=="すべて"?!CF.r.length:CF.r.indexOf(v)>=0},function(v){return CTC[v]||(v=="基礎"?"#9aa3b5":"")})+'</div></div><div class="cfl"><span>属性</span><div class="cft">'+["すべて","燃焼","氷結","電磁","酸液"].map(function(v){return '<button class="cfb'+(CEC[v]?' cfe':'')+'" data-ce="'+v+'" aria-pressed="'+(v==CF.e)+'"'+(CEC[v]?' style="--ec:'+CEC[v]+'"':'')+'>'+(CEI[v]||"")+v+'</button>'}).join("")+cfK(["すべて","燃焼","氷結","電磁","酸液"],function(v){return v==CF.e},function(v){return CEC[v]||""})+'</div></div>';
 h+='<div class="cfl"><span>武器</span><div class="cft">'+CWP.map(function(v){return '<button class="cfb" data-cw="'+v+'" aria-pressed="'+(v==CF.w)+'"'+''+'>'+(CWI[v]||"")+'<span>'+(CWS[v]||v)+'</span></button>'}).join("")+cfK(CWP,function(v){return v==CF.w},function(){return ""})+'</div></div>';
-h+='<div id="clist">'+coreList()+'</div>';
+h+='<div id="clist">'+coreList()+'</div>'+cmpBar();
 return h}
 function cmDia(mu){var C=180,RI=64,RO=172,h='<svg class="cmd" viewBox="0 0 360 360" role="img" aria-label="コア属性と奇形感染体の相性図"><defs>'+mu.map(function(m,i){return '<marker id="cmh'+i+'" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5 0 10z" fill="'+CEC[m[0]]+'"/></marker>'}).join("")+'</defs>';
 h+='<circle class="cmr" cx="180" cy="180" r="'+RI+'"/><circle class="cmr o" cx="180" cy="180" r="'+RO+'"/><circle class="cmc0" cx="180" cy="180" r="24"/><text class="cmct" x="180" y="177">コア</text><text class="cmct" x="180" y="190">属性</text>';
@@ -2128,6 +2162,7 @@ function cfRead(P){
   CF=cfDefaults();var v=P.get("view"),g=P.get("grade"),e=P.get("element"),w=P.get("weapon"),t=(P.get("q")||"").trim();
   var gOK=g=="すべて"||!!g&&CRK.indexOf(g)>=0,eOK=e=="すべて"||Object.prototype.hasOwnProperty.call(CEC,e),wOK=CWP.indexOf(w)>=0;
   CV=v=="list"||v=="mu"||v=="lv"?v:gOK||eOK||wOK||t?"list":null;
+  if(v=="cmp"){var ca=cmpFind(P.get("a")),cb=cmpFind(P.get("b"));if(ca&&cb&&ca!=cb){CMPS=[ca[0],cb[0]];var cs=+P.get("star");if(cs)CMPST=cs;CV="cmp";return}CV="list"}
   if(CV!="list")return;
   if(gOK)CF.r=g=="すべて"?[]:[g];
   if(eOK)CF.e=e;
@@ -2136,6 +2171,7 @@ function cfRead(P){
 }
 function cfParams(){
   var P=new URLSearchParams();P.set("p","core");if(CV)P.set("view",CV);
+  if(CV=="cmp"){P.set("a",CMPS[0]||"");P.set("b",CMPS[1]||"");if(CMPST)P.set("star",CMPST);return P.toString()}
   if(CV=="list"){
     var g=CF.r[0]||"すべて";if(g!="極上")P.set("grade",g);
     if(CF.e!="すべて")P.set("element",CF.e);
@@ -2234,7 +2270,34 @@ var k=function(x){return [CRK.indexOf(x[1]),E.indexOf(x[2]),W.indexOf(x[3])]};
 a.sort(function(p,q){var u=k(p[0]),v=k(q[0]);for(var j=0;j<3;j++)if(u[j]!=v[j])return u[j]-v[j];return p[1]-q[1]});
 if(!a.length)return '<p class="mu">該当するコアがありません。</p>';
 var g={},o=[];a.forEach(function(p){var r=p[0][1]||"その他";if(!g[r]){g[r]=[];o.push(r)}g[r].push(p)});
-return '<p class="mu cln">'+a.length+'件</p>'+o.map(function(r){var tc=CTC[r]||(r=="基礎"?"#9aa3b5":"#8a93a6");return '<section class="clgp" style="--tc:'+tc+'"><h5 class="clg"><b>'+r+'</b><span>'+g[r].length+'件</span></h5><div class="clw">'+g[r].map(function(p){var x=p[0],img=CORE_CARD_IMAGES[x[0]];return '<div class="clc" style="--ec:'+CEC[x[2]]+'">'+(img?'<div class="clhead"><img class="clthumb" src="'+img+'" width="240" height="125" alt="" loading="lazy"><div>':'')+'<div class="clh"><b>'+esc(x[0])+'</b>'+(x[1]?'<span class="crk" style="--tc:'+(CTC[x[1]]||"#8a93a6")+'">'+x[1]+'</span>':'')+'<span class="cel">'+(CEI[x[2]]||"")+x[2]+'</span></div><div class="clwp">'+(CWI[x[3]]||"")+esc(x[3])+'</div>'+(img?'</div></div>':'')+(x[4]?'<p>'+esc(x[4])+'</p>':'')+cskV(x[5])+'</div>'}).join("")+'</div></section>'}).join("")}
+return '<p class="mu cln">'+a.length+'件</p>'+o.map(function(r){var tc=CTC[r]||(r=="基礎"?"#9aa3b5":"#8a93a6");return '<section class="clgp" style="--tc:'+tc+'"><h5 class="clg"><b>'+r+'</b><span>'+g[r].length+'件</span></h5><div class="clw">'+g[r].map(function(p){var x=p[0],img=CORE_CARD_IMAGES[x[0]];return '<div class="clc" style="--ec:'+CEC[x[2]]+'">'+(img?'<div class="clhead"><img class="clthumb" src="'+img+'" width="240" height="125" alt="" loading="lazy"><div>':'')+'<div class="clh"><b>'+esc(x[0])+'</b>'+(x[1]?'<span class="crk" style="--tc:'+(CTC[x[1]]||"#8a93a6")+'">'+x[1]+'</span>':'')+'<span class="cel">'+(CEI[x[2]]||"")+x[2]+'</span></div><div class="clwp">'+(CWI[x[3]]||"")+esc(x[3])+cmpBtn(x[0])+'</div>'+(img?'</div></div>':'')+(x[4]?'<p>'+esc(x[4])+'</p>':'')+cskV(x[5])+'</div>'}).join("")+'</div></section>'}).join("")}
+/* コア比較：一覧で2つ選ぶ → 表＋★切り替え（白 2026-12-06 案C） */
+var CMPS=[],CMPST=0;
+function cmpFind(n){return n?DATA.core.list.filter(function(x){return x[0]==n})[0]:null}
+function cmpBtn(n){var on=CMPS.indexOf(n)>=0;return '<button type="button" class="cmpb" data-cmp="'+esc(n)+'" aria-pressed="'+on+'">'+(on?'✓ 比較':'＋ 比較')+'</button>'}
+function cmpBar(){var n=CMPS.length;return '<div id="cmpbar" class="cmpbar"'+(n?'':' hidden')+'><div class="cmpbi"><div class="cmpbn">'+[0,1].map(function(i){var c=CMPS[i];return c?'<span class="cmpch" style="--ec:'+CEC[(cmpFind(c)||[])[2]]+'">'+esc(c)+'<button type="button" data-cmpx="'+esc(c)+'" aria-label="外す">×</button></span>':'<span class="cmpch emp">もう1つ選ぶ</span>'}).join("")+'</div><button type="button" class="cmpgo"'+(n==2?'':' disabled')+'>比較する</button></div></div>'}
+function cmpUpd(){[].slice.call(document.querySelectorAll(".cmpb")).forEach(function(b){var on=CMPS.indexOf(b.dataset.cmp)>=0;b.setAttribute("aria-pressed",on);b.textContent=on?'✓ 比較':'＋ 比較'});var o=document.getElementById("cmpbar");if(o)o.outerHTML=cmpBar()}
+function cmpStars(A,B){var u={};[A,B].forEach(function(x){((x[5]||{}).s||[]).forEach(function(z){u[z[0]]=1})});return Object.keys(u).map(Number).sort(function(a,b){return a-b})}
+function cmpTxt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b class="cskh">$1</b>').replace(/\n/g,"<br>")}
+function cmpBody(A,B){return [A,B].map(function(x){var z=((x[5]||{}).s||[]).filter(function(z){return z[0]==CMPST})[0];return '<div class="cmpbk" style="--ec:'+CEC[x[2]]+'"><span class="cmpn">'+esc(x[0])+'</span>'+(z?'<p>'+cmpTxt(z[1])+'</p>':'<p class="mu">★'+CMPST+'の効果はありません。</p>')+'</div>'}).join("")}
+function cmpView(){var A=cmpFind(CMPS[0]),B=cmpFind(CMPS[1]);if(!A||!B)return "";var st=cmpStars(A,B);if(st.indexOf(CMPST)<0)CMPST=st[0]||0;
+var card=function(x){var img=CORE_CARD_IMAGES[x[0]];return '<div class="cmpc" style="--ec:'+CEC[x[2]]+'"><button type="button" class="cmpx" data-cmpx="'+esc(x[0])+'" aria-label="外す">×</button>'+(img?'<img src="'+img+'" width="240" height="125" alt="">':'')+'<b>'+esc(x[0])+'</b><div class="cmpbd">'+(x[1]?'<span class="crk" style="--tc:'+(CTC[x[1]]||"#9aa3b5")+'">'+x[1]+'</span>':'')+'<span class="cel">'+(CEI[x[2]]||"")+x[2]+'</span></div><div class="clwp">'+(CWI[x[3]]||"")+esc(x[3])+'</div></div>'};
+var row=function(k,a,b,ra,rb){var same=ra==rb;return '<tr><th>'+k+'</th><td'+(same?' class="same"':'')+'>'+a+'</td><td'+(same?' class="same"':'')+'>'+b+'</td></tr>'};
+var el=function(x){return '<span style="color:'+CEC[x[2]]+'">'+x[2]+'</span>'};
+var h='<p class="mu jlead">選んだ2つのコアを並べてくらべます。★をタップすると、そのレベルの効果を表示します。</p>';
+h+='<div class="cmpk">'+card(A)+card(B)+'</div>';
+h+='<table class="cmpt">'+row("等級",A[1]||"—",B[1]||"—",A[1],B[1])+row("属性",el(A),el(B),A[2],B[2])+row("武器",esc(A[3]),esc(B[3]),A[3],B[3])+row("概要",A[4]?cmpTxt(A[4]):"—",B[4]?cmpTxt(B[4]):"—",A[4]||"",B[4]||"x")+'</table>';
+if(st.length)h+='<div class="cmps" style="--n:'+st.length+'">'+st.map(function(k){return '<button type="button" data-cst="'+k+'" aria-pressed="'+(k==CMPST)+'">★'+k+'</button>'}).join("")+'</div><div id="cmpbody">'+cmpBody(A,B)+'</div>';
+else h+='<p class="mu">★ごとの効果はまだ登録されていません。</p>';
+h+='<button type="button" class="cmpre">別のコアを選ぶ</button>';
+return h}
+document.addEventListener("click",function(e){if(sec!="core"||!e.target.closest)return;var b=e.target.closest(".cmpb,[data-cmpx],.cmpgo,[data-cst],.cmpre");if(!b)return;e.stopPropagation();
+if(b.classList.contains("cmpb")){var n=b.dataset.cmp,i=CMPS.indexOf(n);if(i>=0)CMPS.splice(i,1);else{if(CMPS.length>=2)CMPS.shift();CMPS.push(n)}cmpUpd();return}
+if(b.dataset.cmpx!==undefined){CMPS=CMPS.filter(function(c){return c!=b.dataset.cmpx});if(CV=="cmp"){CV="list";render();scrollTo(0,0)}else cmpUpd();return}
+if(b.classList.contains("cmpgo")){if(CMPS.length==2){CMPST=0;CV="cmp";render();scrollTo(0,0)}return}
+if(b.classList.contains("cmpre")){CV="list";render();scrollTo(0,0);return}
+if(b.dataset.cst){CMPST=+b.dataset.cst;[].slice.call(document.querySelectorAll(".cmps button")).forEach(function(z){z.setAttribute("aria-pressed",z==b)});var A=cmpFind(CMPS[0]),B=cmpFind(CMPS[1]),o=document.getElementById("cmpbody");if(o&&A&&B)o.innerHTML=cmpBody(A,B);cfSyncURLc()}},true);
+function cfSyncURLc(){if(navPop)return;try{var u=pgURL();if(location.pathname+location.search!==u)history.replaceState(history.state,"",u)}catch(_){}}
 document.addEventListener("click",function(e){if(sec!="core")return;var b=e.target.closest&&e.target.closest(".cfb");if(!b)return;e.stopPropagation();var d=b.dataset;if(d.cr){var v=d.cr;CF.r=v=="すべて"?[]:[v];[].slice.call(document.querySelectorAll(".cfb[data-cr]")).forEach(function(z){z.setAttribute("aria-pressed",z.dataset.cr=="すべて"?!CF.r.length:CF.r.indexOf(z.dataset.cr)>=0)})}else{var k=d.ce?"e":"w",v=d.ce||d.cw;CF[k]=v;[].slice.call(document.querySelectorAll(".cfb[data-c"+k+"]")).forEach(function(z){z.setAttribute("aria-pressed",z==b)})}cfSync(b.parentNode);cfAnim();cfSyncURL()},true);
 var SPC="すべて";function cfK(a,f,g){var i=0;a.forEach(function(v,j){if(f(v))i=j});var c=g(a[i]);return '<i class="cfk'+(c?' e':'')+'" style="--c:'+i%5+';--r:'+Math.floor(i/5)+';--rows:'+Math.ceil(a.length/5)+(c?';--ec:'+c:'')+'"></i>'}
 function cfSync(t){var k=t&&t.querySelector(".cfk");if(!k)return;var N=+t.style.getPropertyValue("--n")||5,bs=[].slice.call(t.querySelectorAll(".cfb")),i=0;bs.forEach(function(z,j){if(z.getAttribute("aria-pressed")=="true")i=j});var c=bs[i].style.getPropertyValue("--ec"),dx=i%N-(+k.style.getPropertyValue("--c")||0),dy=Math.floor(i/N)-(+k.style.getPropertyValue("--r")||0);if((dx||dy)&&k.animate&&window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches){var h=Math.abs(dx)>=Math.abs(dy),q=Math.min(.1+.05*Math.max(Math.abs(dx),Math.abs(dy)),.3),S=function(a,b){return "scale("+(h?a:b)+","+(h?b:a)+")"};k.animate([{transform:"none"},{transform:S(1+q,1-q*.6),offset:.3},{transform:S(1-q*.35,1+q*.3),offset:.62},{transform:S(1+q*.1,1-q*.08),offset:.82},{transform:"none"}],{duration:480,easing:"ease-out"});bs[i].animate([{transform:"scale(.88)"},{transform:"scale(1.1)",offset:.45},{transform:"none"}],{duration:380,delay:120,easing:"ease-out",fill:"backwards"})}k.style.setProperty("--c",i%N);k.style.setProperty("--r",Math.floor(i/N));if(c){k.style.setProperty("--ec",c);k.classList.add("e")}else{k.style.removeProperty("--ec");k.classList.remove("e")}}
@@ -2271,7 +2334,7 @@ try{new MutationObserver(slSoon).observe(document.getElementById("main"),{childL
 function seoDay(){return SITE_DAY}
 function pgLd(it,D,u){var L=[["トップ",SITE_U]];if(!q&&D){L.push([D.t,SITE_U+"?p="+sec]);if(it)L.push([it.n,u])}var e=document.getElementById("ldbc");if(L.length<2){if(e)e.remove();return}if(!e){e=document.createElement("script");e.type="application/ld+json";e.id="ldbc";document.head.appendChild(e)}e.textContent=JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":u,"name":document.title,"inLanguage":"ja","dateModified":seoDay()},{"@type":"BreadcrumbList","itemListElement":L.map(function(z,i){return {"@type":"ListItem","position":i+1,"name":String(z[0]),"item":z[1]}})}]})}
 function pgMeta(){var it=pgIt(),D=sec&&DATA[sec],t=SITE_T,d=SITE_D,u=SITE_U;if(!q&&D){if(it){var o=seoIt(sec,it);t=o.t;d=o.d||SEO_D[sec]||SITE_D;u=SITE_U+"?p="+sec+"&n="+encodeURIComponent(it.n)}else{t="ライフアフター "+(SEO_T[sec]||D.t)+"｜"+SITE_N;d=SEO_D[sec]||("ライフアフターの"+D.t+"をまとめたページです。");u=SITE_U+"?p="+sec;if(sec=="rec"){var Y=seoDay();t="ライフアフター 料理レシピ一覧【"+Y.slice(0,4)+"年最新・全"+D.items.length+"品】材料と効果｜"+SITE_N;d="ライフアフターの最新の料理レシピ一覧（"+Y.slice(0,4)+"年"+(+Y.slice(5,7))+"月更新・全"+D.items.length+"品）。料理ごとの材料・効果・美味ステータスを掲載。料理名や材料で検索できます。"}}}if(d.length>120)d=d.slice(0,119)+"…";document.title=t;var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",d);var c=document.querySelector('link[rel="canonical"]');if(!c){c=document.createElement("link");c.rel="canonical";document.head.appendChild(c)}c.href=u;pgLd(it,D,u);[["og:title",t],["og:description",d],["og:url",u]].forEach(function(z){var e=document.querySelector('meta[property="'+z[0]+'"]');if(e)e.setAttribute("content",z[1])})}
-function navSync(){if(pgN&&(pgN.s!=sec||q))pgN=null;var k=navKey(),u=pgURL();try{if(navKey0===null){history.replaceState({sec:sec,open:open,cat:cat,esub:esub,rmf:rmf,ftab:FTAB,cv:CV,d:0},"",u)}else if(!navPop&&k!==navKey0){history.pushState({sec:sec,open:open,cat:cat,esub:esub,rmf:rmf,ftab:FTAB,cv:CV,coreMenuBack:sec=="core"&&!!CV&&history.state&&history.state.sec=="core"&&!history.state.cv,d:bcRoot?0:((history.state&&history.state.d)||0)+1},"",u)}else if(!navPop&&location.pathname+location.search!==u){history.replaceState(history.state,"",u)}}catch(_){}navKey0=k;pgMeta();window.snCount&&snCount()}
+function navSync(){if(pgN&&(pgN.s!=sec||q))pgN=null;var k=navKey(),u=pgURL();try{if(navKey0===null){history.replaceState({sec:sec,open:open,cat:cat,esub:esub,rmf:rmf,ftab:FTAB,cv:CV,d:0},"",u)}else if(!navPop&&k!==navKey0){history.pushState({sec:sec,open:open,cat:cat,esub:esub,rmf:rmf,ftab:FTAB,cv:CV,coreMenuBack:sec=="core"&&!!CV&&history.state&&history.state.sec=="core"&&!history.state.cv,cmpBack:sec=="core"&&CV=="cmp"&&history.state&&history.state.sec=="core"&&history.state.cv=="list",d:bcRoot?0:((history.state&&history.state.d)||0)+1},"",u)}else if(!navPop&&location.pathname+location.search!==u){history.replaceState(history.state,"",u)}}catch(_){}navKey0=k;pgMeta();window.snCount&&snCount()}
 function pgLoad(){try{var P=new URLSearchParams(location.search),p=P.get("p"),n=P.get("n");if(!p||!DATA[p]||KEYS.indexOf(p)<0)return;sec=p;open=p=="mim"?0:null;if(p=="core")cfRead(P);if(n&&DATA[p].items&&!(p=="core"&&CV)){var i=DATA[p].items.map(function(x){return x.n}).indexOf(n);if(i<0)DATA[p].items.some(function(x,j){if((x.lk||[]).indexOf(n)>=0){i=j;return true}});if(i<0||(p=="item"&&HIDX.indexOf(n)>=0))return;if(LIST_SEC.indexOf(p)<0){open=i}else{var it0=DATA[p].items[i];pgN={s:p,n:n};var variant=it0==otherPlants&&it0.v.find(function(v){return v.n==n||v.nm==n});HL=variant?variant.nm:n;HLNO=(p=="rec"&&it0.no)?it0.no:null;SHOWN=HIDN.indexOf(n)>=0?n:null;if(DATA[p].cats&&DATA[p].cats.indexOf(it0.c)>=0)cat=it0.c;if(p=="chip"&&it0.r)crk=it0.r}}}catch(_){}}
 addEventListener("popstate",function(e){var st=e.state||{sec:null,open:null,cat:"すべて"};sec=st.sec;open=st.open;cat=st.cat||"すべて";esub=(st.esub===undefined?null:st.esub);rmf=st.rmf||"";FTAB=st.ftab||"top";if(sec=="core")cfRead(new URLSearchParams(location.search));sq="";navPop=true;try{render()}finally{navPop=false}scrollTo(0,0)});
 var MCOL={"獣の皮": "b", "流紋岩": "b", "銀鉱": "g", "砂岩": "b", "楡の皮": "b", "ナイロン": "b", "硬い甲鉗": "b", "ニッケル鉱": "g", "亜鉛鉱": "g", "マニラ麻の茎": "b", "白鉛鉱": "g", "水銀": "g", "オノオレの残り根": "b", "獣の脊": "b", "樺の皮": "b", "菱苦土鉱": "b", "アパタイト": "b", "キバ": "b", "バブルサンゴ": "b", "クルミの葉": "b", "銅鉱": "g", "リン鉱": "g", "重晶石": "b", "イチビの茎": "b", "桃花": "b", "樟木の葉っぱ": "b", "シナアブラギリ": "g", "家禽の羽": "b", "花崗岩": "g", "草木灰": "b", "獣の袋角": "b", "松かさ": "b", "漢麻の葉": "g", "青桐の木": "g", "蛍石": "b", "熱液鉱": "b", "スピネル": "b", "升麻の茎": "b", "イチビ": "g", "触手": "b", "マニラ麻": "g", "古びたオーク": "g", "火山灰": "b", "のり": "g", "楡の葉っぱ": "g", "黄鉄鉱": "b", "イチビの種": "b", "マグネシウム鉱": "g", "プラスチック": "b", "鋼": "b", "鱗": "b", "パール": "b", "楠木": "g", "油脂": "g", "金鉱": "g", "獣の血": "g", "セコイア": "g", "巨大な海藻の葉": "g", "イラクサの茎": "b", "墨袋": "b", "漢麻の茎の芯": "b", "マンガン鉱": "g", "ガラス繊維": "b", "毛糸": "b", "硝石": "b", "方鉛鉱": "b", "樟木": "g", "希土類鉱": "b", "タイワントリアシの葉": "b", "胸骨": "b", "紅麻の皮": "b", "ウラジロエノキ": "g", "高強度鋼": "b", "サイザルアサの葉": "g", "桐油": "b", "白樺": "g", "カマサイト": "g", "背びれ": "g", "巨大な海藻のエアバッグ": "b", "マダラ銅鉱": "b", "青桐の花": "b", "菱亜鉛鉱": "b", "アラミド繊維": "b", "毒腺": "b", "ラフマ": "g", "ウラジロエノキの種": "b", "ツゲ": "g", "イラクサの葉": "g", "黄麻の葉": "g", "粘着テープ": "g", "白麻の茎": "b", "繊維布": "b", "アルミ鉱": "g"};
@@ -2876,7 +2939,7 @@ if(b.id=="fqx"){var f=$("#fq");f.value="";FQ="";b.hidden=true;fqf();f.focus();re
 if(b.dataset.k){if(b.dataset.k=="tip")tipAnim=true;sec=b.dataset.k;if(sec=="calc")CAL.tab=null;cat="すべて";open=(sec=="mim")?0:null;esub=null;eff="";rq="";sq="";rmf=""}
 else if(b.dataset.i){esub=null;sec=b.dataset.s;open=(sec=="rec"||sec=="bio"||sec=="item"||sec=="semi"||sec=="drone"||sec=="map"||sec=="chip")?null:+b.dataset.i;if(open===null){var it0=DATA[sec].items[+b.dataset.i];pgN={s:sec,n:it0.n};HL=it0.n;HLNO=(sec=="rec"&&it0.no)?it0.no:null;SHOWN=HIDN.indexOf(it0.n)>=0?it0.n:null;sq="";eff="";rq="";rmf="";if(DATA[sec].cats&&DATA[sec].cats.indexOf(it0.c)>=0)cat=it0.c;if(sec=="chip"&&it0.r)crk=it0.r}q="";$("#q").value="";var hd0=document.querySelector("header");if(hd0)hd0.classList.remove("qo")}
 else if(b.dataset.c){cat=b.dataset.c;eff="";SHOWN=null;FSUB="すべて"}
-else if((b.id=="back"||b.id=="fback")){if(!e.target.closest(".bka"))runGel(b);if(sec=="job"&&open!==null){open=null;cat="すべて";sq="";render();scrollTo(0,0);return}if(sec=="job"&&open===null){sec=null;sq="";render();scrollTo(0,0);return}if(sec=="calc"&&CAL.tab){CAL.tab=null;render();scrollTo(0,0);return}if(sec=="core"&&CV){if(history.state&&history.state.coreMenuBack){history.back();return}CV=null;render();scrollTo(0,0);return}if(history.state&&history.state.d>0){history.back();return}if(sec=="mim"){sec=null;open=null;sq=""}else if(esub!==null)esub=null;else if(open!==null)open=null;else if(sec=="job"&&cat!="すべて"){cat="すべて";sq=""}else if(sec=="rec"&&rmf){rmf=""}else{sec=null;sq=""}}
+else if((b.id=="back"||b.id=="fback")){if(!e.target.closest(".bka"))runGel(b);if(sec=="job"&&open!==null){open=null;cat="すべて";sq="";render();scrollTo(0,0);return}if(sec=="job"&&open===null){sec=null;sq="";render();scrollTo(0,0);return}if(sec=="calc"&&CAL.tab){CAL.tab=null;render();scrollTo(0,0);return}if(sec=="core"&&CV=="cmp"){if(history.state&&history.state.cmpBack){history.back();return}CV="list";render();scrollTo(0,0);return}if(sec=="core"&&CV){if(history.state&&history.state.coreMenuBack){history.back();return}CV=null;render();scrollTo(0,0);return}if(history.state&&history.state.d>0){history.back();return}if(sec=="mim"){sec=null;open=null;sq=""}else if(esub!==null)esub=null;else if(open!==null)open=null;else if(sec=="job"&&cat!="すべて"){cat="すべて";sq=""}else if(sec=="rec"&&rmf){rmf=""}else{sec=null;sq=""}}
 else return;
 render();scrollTo(0,0);
 if(b.dataset.jc){[].some.call(document.querySelectorAll(".jsec"),function(x){var g=x.querySelector(".jsh b");if(g&&g.textContent==b.dataset.jc){x.scrollIntoView();return true}})}

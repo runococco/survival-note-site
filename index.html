@@ -2618,7 +2618,7 @@ var row=function(k,a,b,same){return '<div class="cmpr'+(same?' same':'')+'"><div
 var cr=function(x){return '<span style="color:'+(CHRC[x.r]||"inherit")+'">'+esc(x.r)+'</span>'};
 h+='<p class="mu jlead">選んだ2つのチップを並べてくらべます。</p>';
 h+='<div class="cmpk">'+card(A)+card(B)+'</div>';
-h+='<div class="cmpt">'+row("レア度",cr(A),cr(B),A.r==B.r)+row("種類",esc(A.c),esc(B.c),A.c==B.c)+'</div>';
+
 h+='<p class="mu cmplv">数値は<b>Lv1</b>、<i>（ ）</i>内は最大レベル（Lv12）の値です。</p><div id="cmpbody">'+chcBody(A,B)+'</div>';
 if(!CHLV[A.n]||!CHLV[B.n])h+='<p class="mu cmpnt">（ ）がない数値は、レベルごとの値がまだ分かっていません。</p>';
 h+='<button type="button" class="cmpre">別のチップを選ぶ</button>';

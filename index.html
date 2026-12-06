@@ -894,22 +894,16 @@ body[data-sec] #main .jb .jbt .jrace:not(#_){font-size:.56rem!important;line-hei
 body:has(#cmpbar:not([hidden])) #app{padding-bottom:80px}
 .cmpk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 8px}
 .cmpc{position:relative;min-width:0;padding:6px;border:1px solid color-mix(in srgb,var(--ec) 65%,transparent);background:color-mix(in srgb,var(--ec) 14%,var(--sf))}
-.cmph{display:flex;align-items:center;gap:6px;margin-right:22px}
-.cmpc img{display:block;flex:none;width:56px;height:auto;aspect-ratio:240/125;object-fit:contain}
-.cmpc b{display:block;min-width:0;font-size:.86rem;line-height:1.3}
-.cmpbd{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px}
+.cmpc img{display:block;width:100%;height:auto;aspect-ratio:240/125;object-fit:contain}
+.cmpc b{display:block;font-size:.9rem;margin:5px 0 4px;line-height:1.3}
+.cmpbd{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .cmpc .clwp{font-size:.68rem;margin-top:4px}
 .cmpx{position:absolute;right:4px;top:4px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;background:rgba(13,17,24,.8);border:1px solid var(--ln);color:var(--mu);font-size:.8rem;cursor:pointer;padding:0}
-.cmpt{margin:0 0 10px;border:1px solid var(--ln);background:var(--sf)}
-.cmpr{display:grid;grid-template-columns:1fr 1fr}
-.cmpr+.cmpr{border-top:1px solid var(--ln)}
-.cmpl{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;padding:3px 0;font-size:.7rem;font-weight:700;letter-spacing:.1em;color:var(--mu);background:color-mix(in srgb,var(--ln) 40%,var(--sf))}
-.cmpl small{font-size:.62rem;font-weight:400;letter-spacing:0;color:var(--mu);border:1px solid var(--ln);padding:0 4px}
-.cmpv{min-width:0;padding:7px 9px;font-size:.8rem;line-height:1.55;font-weight:700;text-align:center}
-.cmpv+.cmpv{border-left:1px solid var(--ln)}
-.cmpr.same .cmpv{color:var(--mu);font-weight:400}
-.cmpr:last-child .cmpv{text-align:left;font-size:.76rem;font-weight:400}
-.cmpv .cskh{color:inherit}
+.cmpt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.76rem;margin:0 0 10px;background:var(--sf)}
+.cmpt th{width:3.4em;text-align:left;color:var(--mu);font-weight:600;padding:7px 6px;border-bottom:1px solid var(--ln);vertical-align:top;background:color-mix(in srgb,var(--ln) 35%,var(--sf))}
+.cmpt td{padding:7px 6px;border-bottom:1px solid var(--ln);vertical-align:top;line-height:1.55;font-weight:700}
+.cmpt td.same{color:var(--mu);font-weight:400}
+.cmpt td .cskh{color:inherit}
 .cmps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;padding:3px;margin:4px 0 8px;background:#0f141f;border:1px solid var(--ln)}
 .cmps button{font:inherit;font-size:.86rem;font-weight:800;padding:8px 0;background:none;border:0;color:var(--mu);cursor:pointer}
 .cmps button[aria-pressed="true"]{background:#2a3246;color:#f0c35a;outline:1px solid rgba(240,195,90,.5)}
@@ -2288,12 +2282,12 @@ function cmpStars(A,B){var u={};[A,B].forEach(function(x){((x[5]||{}).s||[]).for
 function cmpTxt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b class="cskh">$1</b>').replace(/\n/g,"<br>")}
 function cmpBody(A,B){return [A,B].map(function(x){var z=((x[5]||{}).s||[]).filter(function(z){return z[0]==CMPST})[0];return '<div class="cmpbk" style="--ec:'+CEC[x[2]]+'"><span class="cmpn">'+esc(x[0])+'</span>'+(z?'<p>'+cmpTxt(z[1])+'</p>':'<p class="mu">★'+CMPST+'の効果はありません。</p>')+'</div>'}).join("")}
 function cmpView(){var A=cmpFind(CMPS[0]),B=cmpFind(CMPS[1]);if(!A||!B)return "";var st=cmpStars(A,B);if(st.indexOf(CMPST)<0)CMPST=st[0]||0;
-var card=function(x){var img=CORE_CARD_IMAGES[x[0]];return '<div class="cmpc" style="--ec:'+CEC[x[2]]+'"><button type="button" class="cmpx" data-cmpx="'+esc(x[0])+'" aria-label="外す">×</button>'+'<div class="cmph">'+(img?'<img src="'+img+'" width="240" height="125" alt="">':'')+'<b>'+esc(x[0])+'</b></div><div class="cmpbd">'+(x[1]?'<span class="crk" style="--tc:'+(CTC[x[1]]||"#9aa3b5")+'">'+x[1]+'</span>':'')+'<span class="cel">'+(CEI[x[2]]||"")+x[2]+'</span></div><div class="clwp">'+(CWI[x[3]]||"")+esc(x[3])+'</div></div>'};
-var row=function(k,a,b,ra,rb){var same=ra==rb;return '<div class="cmpr'+(same?' same':'')+'"><div class="cmpl">'+k+(same?'<small>同じ</small>':'')+'</div><div class="cmpv">'+a+'</div><div class="cmpv">'+b+'</div></div>'};
+var card=function(x){var img=CORE_CARD_IMAGES[x[0]];return '<div class="cmpc" style="--ec:'+CEC[x[2]]+'"><button type="button" class="cmpx" data-cmpx="'+esc(x[0])+'" aria-label="外す">×</button>'+(img?'<img src="'+img+'" width="240" height="125" alt="">':'')+'<b>'+esc(x[0])+'</b><div class="cmpbd">'+(x[1]?'<span class="crk" style="--tc:'+(CTC[x[1]]||"#9aa3b5")+'">'+x[1]+'</span>':'')+'<span class="cel">'+(CEI[x[2]]||"")+x[2]+'</span></div><div class="clwp">'+(CWI[x[3]]||"")+esc(x[3])+'</div></div>'};
+var row=function(k,a,b,ra,rb){var same=ra==rb;return '<tr><th>'+k+'</th><td'+(same?' class="same"':'')+'>'+a+'</td><td'+(same?' class="same"':'')+'>'+b+'</td></tr>'};
 var el=function(x){return '<span style="color:'+CEC[x[2]]+'">'+x[2]+'</span>'};
 var h='<p class="mu jlead">選んだ2つのコアを並べてくらべます。★をタップすると、そのレベルの効果を表示します。</p>';
 h+='<div class="cmpk">'+card(A)+card(B)+'</div>';
-h+='<div class="cmpt">'+row("等級",A[1]||"—",B[1]||"—",A[1],B[1])+row("属性",el(A),el(B),A[2],B[2])+row("武器",esc(A[3]),esc(B[3]),A[3],B[3])+row("概要",A[4]?cmpTxt(A[4]):"—",B[4]?cmpTxt(B[4]):"—",A[4]||"",B[4]||"x")+'</div>';
+h+='<table class="cmpt">'+row("等級",A[1]||"—",B[1]||"—",A[1],B[1])+row("属性",el(A),el(B),A[2],B[2])+row("武器",esc(A[3]),esc(B[3]),A[3],B[3])+row("概要",A[4]?cmpTxt(A[4]):"—",B[4]?cmpTxt(B[4]):"—",A[4]||"",B[4]||"x")+'</table>';
 if(st.length)h+='<div class="cmps" style="--n:'+st.length+'">'+st.map(function(k){return '<button type="button" data-cst="'+k+'" aria-pressed="'+(k==CMPST)+'">★'+k+'</button>'}).join("")+'</div><div id="cmpbody">'+cmpBody(A,B)+'</div>';
 else h+='<p class="mu">★ごとの効果はまだ登録されていません。</p>';
 h+='<button type="button" class="cmpre">別のコアを選ぶ</button>';

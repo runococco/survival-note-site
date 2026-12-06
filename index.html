@@ -914,7 +914,9 @@ body.cmpon #app{padding-bottom:80px}
 .cmpbk{margin-bottom:6px;padding:7px 10px 8px;border:1px solid color-mix(in srgb,var(--ec) 55%,transparent);background:color-mix(in srgb,var(--ec) 10%,var(--sf))}
 .cmpn{display:inline-block;font-size:.68rem;font-weight:800;color:#0b0f18;background:var(--ec);padding:0 6px;margin-bottom:4px}
 .cmpbk p{font-size:.8rem;line-height:1.65;margin:0}
-.cmpbk .cskh{color:#f4a862;font-weight:700}
+.cmpbk .cnum{color:var(--ec);font-weight:700}
+.cmpbk .cmax{color:#ef8a78;font-weight:700;font-size:.92em}
+.cmplv{font-size:.74rem;margin:4px 0 6px}.cmplv b{color:#d9b45f}.cmplv i{font-style:normal;color:#ef8a78;font-weight:700}
 .cmpnt{font-size:.7rem;margin:4px 0 0}
 .cmpre{display:block;margin:12px auto 0;font:inherit;font-size:.8rem;font-weight:700;padding:8px 16px;background:none;border:1px solid var(--ln);color:var(--tx);cursor:pointer}
 </style>
@@ -2604,30 +2606,28 @@ function coreSearch(t,w){var hit=csWeapon(t),shortcut=hit?csRow(hit.label+"の�
 var list=w?DATA.core.list.filter(function(x){return (hit&&x[3]==hit.weapon)||ftx(x).n.indexOf(w)>=0}):[];
 return {shortcut:shortcut,rows:list.map(function(x){return csRow(x[0],[x[3],x[2],x[4]].filter(Boolean).join(" / "),"コア"+(x[1]?" / "+x[1]:""),csHref(x[3],x[1],x[0],x[2]))}).join("")}}
 /* チップ比較：詳細の「＋ 比較」で2つ選ぶ → 表＋Lv切り替え（白 2026-12-06） */
-var CHCS=[],CHC=false,CHCL=1,CHRC={"金":"#d9b45f","紫":"#b093e6","青":"#6fb0e8"};
+var CHCS=[],CHC=false,CHRC={"金":"#d9b45f","紫":"#b093e6","青":"#6fb0e8"};
 function chcFind(n){return DATA.chip.items.filter(function(x){return x.n==n})[0]}
 function chcBtn(n){var on=CHCS.indexOf(n)>=0;return '<button type="button" class="cmpb chcb" data-chc="'+esc(n)+'" aria-pressed="'+on+'">'+(on?'✓ 比較に追加済み':'＋ 比較に追加')+'</button>'}
 function chcBarH(){var n=CHCS.length;return '<div class="cmpbi"><div class="cmpbn">'+[0,1].map(function(i){var c=CHCS[i],x=c&&chcFind(c);return x?'<span class="cmpch" style="--ec:'+(CHRC[x.r]||"#8a93a6")+'">'+esc(c)+'<button type="button" data-chcx="'+esc(c)+'" aria-label="外す">×</button></span>':'<span class="cmpch emp">もう1つ選ぶ</span>'}).join("")+'</div><button type="button" class="cmpgo"'+(n==2?'':' disabled')+'>比較する</button></div>'}
 function chcUpd(){if(!CHCS)return;[].slice.call(document.querySelectorAll(".chcb")).forEach(function(b){var on=CHCS.indexOf(b.dataset.chc)>=0;b.setAttribute("aria-pressed",on);b.textContent=on?'✓ 比較に追加済み':'＋ 比較に追加'});var o=document.getElementById("cmpbar");if(!o){o=document.createElement("div");o.id="cmpbar";o.className="cmpbar";document.body.appendChild(o)}var show=sec=="chip"&&!CHC&&!q&&CHCS.length>0;o.hidden=!show;if(show)o.innerHTML=chcBarH();document.body.classList.toggle("cmpon",show)}
-function chcLv(x,L){var lv=CHLV[x.n],n=-1;return esc(x.desc).replace(/(<[^>]*>)|(&#?\w+;)|([+＋\-－]?\d+(?:[.．]\d+)?(?:%|％|秒|s|回|倍|m|ｍ|メートル|層|個|発|ポイント|pt)?)/g,function(m,t,e,v){if(!v)return m;n++;var z=lv&&lv[n];return '<b class="cskh">'+(z?v.replace(/\d+(?:[.．]\d+)?/,z[L==1?0:1]):v)+'</b>'}).replace(/\n/g,"<br>")}
-function chcBody(A,B){return [A,B].map(function(x){return '<div class="cmpbk" style="--ec:'+(CHRC[x.r]||"#8a93a6")+'"><span class="cmpn">'+esc(x.n)+'</span><p>'+chcLv(x,CHCL)+'</p></div>'}).join("")}
+function chcBody(A,B){return [A,B].map(function(x){return '<div class="cmpbk" style="--ec:'+(CHRC[x.r]||"#8a93a6")+'"><span class="cmpn">'+esc(x.n)+'</span><p>'+numHl(esc(x.desc),CHLV[x.n]).replace(/\n/g,"<br>")+'</p></div>'}).join("")}
 function chcView(){var A=chcFind(CHCS[0]),B=chcFind(CHCS[1]);var h='<button class="back" id="back"><span class="bka">‹</span>戻る</button><h2 class="tt">チップ比較</h2><div class="ul">COMPARE</div>';if(!A||!B){CHC=false;return h}
 var card=function(x){var c=CHRC[x.r]||"#8a93a6";return '<div class="cmpc" style="--ec:'+c+'"><button type="button" class="cmpx" data-chcx="'+esc(x.n)+'" aria-label="外す">×</button><div class="cmph"><img src="'+x.img+'" alt=""><b>'+esc(x.n)+'</b></div><div class="cmpbd"><span class="crk" style="--tc:'+c+'">'+esc(x.r)+'</span><span class="cel" style="--ec:'+(CCOL[x.c]||"#8a93a6")+'">'+esc(x.c)+'</span></div></div>'};
-var row=function(k,a,b,same){return '<div class="cmpr'+(same?' same':'')+'"><div class="cmpl">'+k+(same?'<small>同じ</small>':'')+'</div><div class="cmpv">'+a+'</div><div class="cmpv">'+b+'</div></div>'};
+var row=function(k,a,b,same){return '<div class="cmpr'+(same?' same':'')+'"><div class="cmpl">'+k+'</div><div class="cmpv">'+a+'</div><div class="cmpv">'+b+'</div></div>'};
 var cr=function(x){return '<span style="color:'+(CHRC[x.r]||"inherit")+'">'+esc(x.r)+'</span>'};
-h+='<p class="mu jlead">選んだ2つのチップを並べてくらべます。レベルをタップすると、そのレベルの数値で表示します。</p>';
+h+='<p class="mu jlead">選んだ2つのチップを並べてくらべます。</p>';
 h+='<div class="cmpk">'+card(A)+card(B)+'</div>';
 h+='<div class="cmpt">'+row("レア度",cr(A),cr(B),A.r==B.r)+row("種類",esc(A.c),esc(B.c),A.c==B.c)+'</div>';
-h+='<div class="cmps" style="--n:2">'+[1,12].map(function(L){return '<button type="button" data-chl="'+L+'" aria-pressed="'+(L==CHCL)+'">Lv'+L+'</button>'}).join("")+'</div><div id="cmpbody">'+chcBody(A,B)+'</div>';
-if(!CHLV[A.n]||!CHLV[B.n])h+='<p class="mu cmpnt">Lvごとの数値が分からないチップは、説明文の数値のまま表示しています。</p>';
+h+='<p class="mu cmplv">数値は<b>Lv1</b>、<i>（ ）</i>内は最大レベル（Lv12）の値です。</p><div id="cmpbody">'+chcBody(A,B)+'</div>';
+if(!CHLV[A.n]||!CHLV[B.n])h+='<p class="mu cmpnt">（ ）がない数値は、レベルごとの値がまだ分かっていません。</p>';
 h+='<button type="button" class="cmpre">別のチップを選ぶ</button>';
 return h}
-document.addEventListener("click",function(e){if(sec!="chip"||!e.target.closest)return;var b=e.target.closest(".chcb,[data-chcx],.cmpgo,[data-chl],.cmpre");if(!b)return;e.stopPropagation();e.preventDefault();
+document.addEventListener("click",function(e){if(sec!="chip"||!e.target.closest)return;var b=e.target.closest(".chcb,[data-chcx],.cmpgo,.cmpre");if(!b)return;e.stopPropagation();e.preventDefault();
 if(b.classList.contains("chcb")){var n=b.dataset.chc,i=CHCS.indexOf(n);if(i>=0)CHCS.splice(i,1);else{if(CHCS.length>=2)CHCS.shift();CHCS.push(n)}chcUpd();return}
 if(b.dataset.chcx!==undefined){CHCS=CHCS.filter(function(c){return c!=b.dataset.chcx});if(CHC){CHC=false;render();scrollTo(0,0)}else chcUpd();return}
 if(b.classList.contains("cmpgo")){if(CHCS.length==2){CHC=true;render();scrollTo(0,0)}return}
-if(b.classList.contains("cmpre")){CHC=false;render();scrollTo(0,0);return}
-if(b.dataset.chl){CHCL=+b.dataset.chl;[].slice.call(document.querySelectorAll(".cmps button")).forEach(function(z){z.setAttribute("aria-pressed",z==b)});var A=chcFind(CHCS[0]),B=chcFind(CHCS[1]),o=document.getElementById("cmpbody");if(o&&A&&B)o.innerHTML=chcBody(A,B)}},true);
+if(b.classList.contains("cmpre")){CHC=false;render();scrollTo(0,0);return}},true);
 function render(){
 if(sec!="chip")CHC=false;if(sec!="core")CV=null;else if(open!==null&&DATA.core.items[open]){cat=DATA.core.items[open].c;open=null;CV="lv"}rgdClose();var h="";var mm=$("#main");if(sec&&!q&&ICC[sec]){mm.style.setProperty("--ac",ICC[sec]);mm.style.setProperty("--acx","#0b0f18");if(GEL[sec])mm.style.setProperty("--gel","url("+GEL[sec]+")")}else{mm.style.removeProperty("--ac");mm.style.removeProperty("--acx");mm.style.removeProperty("--gel")}navSync();document.body.classList.toggle("nohd",!!sec);setTimeout(fbk,0);document.body.dataset.sec=(!q&&sec)||"";if(!q&&sec=="fish"&&FTAB!="top"&&FTAB!="fish"&&FTAB!="field"&&FTAB!="spec")document.body.dataset.sec="qa";if(!q&&(sec=="tip"||sec=="mim")&&open!==null&&DATA[sec].items[open]&&DATA[sec].items[open].dark)document.body.dataset.sec="tipx";if(!q&&sec=="qa"&&open!==null&&DATA.qa.items[open]&&DATA.qa.items[open].memo)document.body.dataset.sec="tip";var ft=$(".ft");if(ft)ft.hidden=!!(q||sec);var hb=$("#homebar");if(hb)hb.hidden=!sec;var hs=$(".sq");if(hs)hs.hidden=!!sec;
 if(q){

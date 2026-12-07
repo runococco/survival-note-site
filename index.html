@@ -2379,9 +2379,9 @@ function evCountdown(ms){
   return (minutes?minutes+"分":"")+seconds%60+"秒";
 }
 function evEndingSoon(start,end,now){return !!(end&&end.t>now&&end.t-now<=3*864e5&&(!start||start.t<=now))}
-var HNOTE=[],HNOTED="2026.12.05",HNEXT={d:"2026-12-23",l:"先駆レベル 次回の上限解放"};
+var HNOTE=[],HNOTED="",HNEXT={d:"2026-12-23",l:"先駆レベル 次回の上限解放"};
 function hNext(){if(!HNEXT||!HNEXT.d)return "";var p=HNEXT.d.split("-"),t=Date.UTC(+p[0],p[1]-1,+p[2])/864e5,n=Math.floor((Date.now()+9*36e5)/864e5),r=t-n;if(r<0)return "";return '<span class="hnx"><span>'+esc(HNEXT.l)+'</span><em>'+(r?"あと"+r+"日":"本日解放")+'</em></span>'}
-function hNote(){return HNOTE.length?'<div class="hnote" role="button" tabindex="0" aria-haspopup="dialog" aria-label="お知らせ。タップで更新履歴を開く"><span class="hnh"><svg class="hnic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg><b>お知らせ</b><span class="hne">NEWS</span>'+(HNOTED?'<time class="hnd">'+HNOTED+'</time>':'')+'<i class="hnch" aria-hidden="true">›</i></span>'+HNOTE.map(function(t){return '<p class="hnr">'+esc(t)+'</p>'}).join("")+hNext()+'</div>':""}
+function hNote(){return '<div class="hnote" role="button" tabindex="0" aria-haspopup="dialog" aria-label="お知らせ。タップで更新履歴を開く"><span class="hnh"><svg class="hnic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg><b>お知らせ</b><span class="hne">NEWS</span>'+(HNOTED?'<time class="hnd">'+HNOTED+'</time>':'')+'<i class="hnch" aria-hidden="true">›</i></span>'+HNOTE.map(function(t){return '<p class="hnr">'+esc(t)+'</p>'}).join("")+hNext()+'</div>'}
 function evTop(now){
   var L=[];
   EVSCH.forEach(function(x){

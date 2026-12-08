@@ -2321,9 +2321,9 @@ function seoDay(){return SITE_DAY}
 function pgLd(it,D,u){var L=[["トップ",SITE_U]];if(!q&&D){L.push([D.t,SITE_U+"?p="+sec]);if(it)L.push([it.n,u])}var e=document.getElementById("ldbc");if(L.length<2){if(e)e.remove();return}if(!e){e=document.createElement("script");e.type="application/ld+json";e.id="ldbc";document.head.appendChild(e)}e.textContent=JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":u,"name":document.title,"inLanguage":"ja","dateModified":seoDay()},{"@type":"BreadcrumbList","itemListElement":L.map(function(z,i){return {"@type":"ListItem","position":i+1,"name":String(z[0]),"item":z[1]}})}]})}
 function pgMeta(){var it=pgIt(),D=sec&&DATA[sec],t=SITE_T,d=SITE_D,u=SITE_U;if(!q&&D){if(it){var o=seoIt(sec,it);t=o.t;d=o.d||SEO_D[sec]||SITE_D;u=SITE_U+"?p="+sec+"&n="+encodeURIComponent(it.n)}else{t="ライフアフター "+(SEO_T[sec]||D.t)+"｜"+SITE_N;d=(SEO_D[sec]||("ライフアフターの"+D.t+"をまとめたページです。")).replace("ライフアフター","ライフアフター（ライアフ）");if(sec=="drone")d="ライフアフター（ライアフ）のドローン一覧（"+D.items.length+"種）。"+D.items.slice(0,6).map(function(x){return x.n}).join("・")+"など、ドローンごとの性能とスキンをまとめています。";u=SITE_U+"?p="+sec;if(sec=="rec"){var Y=seoDay();t="ライフアフター 料理レシピ一覧【"+Y.slice(0,4)+"年最新・全"+D.items.length+"品】材料と効果｜"+SITE_N;d="ライフアフター（ライアフ）の最新の料理レシピ一覧（"+Y.slice(0,4)+"年"+(+Y.slice(5,7))+"月更新・全"+D.items.length+"品）。料理ごとの材料・効果・美味ステータスを掲載。料理名や材料で検索できます。"}}}if(d.length>120)d=d.slice(0,119)+"…";document.title=t;var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",d);var c=document.querySelector('link[rel="canonical"]');if(!c){c=document.createElement("link");c.rel="canonical";document.head.appendChild(c)}c.href=u;pgLd(it,D,u);[["og:title",t],["og:description",d],["og:url",u]].forEach(function(z){var e=document.querySelector('meta[property="'+z[0]+'"]');if(e)e.setAttribute("content",z[1])})}
 var _chcR=render;render=function(){_chcR.apply(this,arguments);chcUpd()};
-function navSync(){if(pgN&&(pgN.s!=sec||q))pgN=null;var k=navKey(),u=pgURL();try{if(navKey0===null){history.replaceState({sec:sec,open:open,cat:cat,esub:esub,rmf:rmf,ftab:FTAB,cv:CV,d:0},"",u)}else if(!navPop&&k!==navKey0){history.pushState({sec:sec,open:open,cat:cat,esub:esub,rmf:rmf,ftab:FTAB,cv:CV,coreMenuBack:sec=="core"&&!!CV&&history.state&&history.state.sec=="core"&&!history.state.cv,d:bcRoot?0:((history.state&&history.state.d)||0)+1},"",u)}else if(!navPop&&location.pathname+location.search!==u){history.replaceState(history.state,"",u)}}catch(_){}navKey0=k;pgMeta();window.snCount&&snCount()}
+function navSync(){if(pgN&&(pgN.s!=sec||q))pgN=null;var k=navKey(),u=pgURL();try{if(navKey0===null){if(!CHC)history.replaceState({sec:sec,open:open,cat:cat,esub:esub,rmf:rmf,ftab:FTAB,cv:CV,d:0},"",u)}else if(!navPop&&k!==navKey0){history.pushState({sec:sec,open:open,cat:cat,esub:esub,rmf:rmf,ftab:FTAB,cv:CV,coreMenuBack:sec=="core"&&!!CV&&history.state&&history.state.sec=="core"&&!history.state.cv,d:bcRoot?0:((history.state&&history.state.d)||0)+1},"",u)}else if(!navPop&&location.pathname+location.search!==u){history.replaceState(history.state,"",u)}}catch(_){}navKey0=k;pgMeta();window.snCount&&snCount()}
 function pgLoad(){try{var P=new URLSearchParams(location.search),p=P.get("p"),n=P.get("n");if(!p||!DATA[p]||KEYS.indexOf(p)<0)return;sec=p;open=p=="mim"?0:null;if(p=="core")cfRead(P);if(n&&DATA[p].items&&!(p=="core"&&CV)){var i=DATA[p].items.map(function(x){return x.n}).indexOf(n);if(i<0)DATA[p].items.some(function(x,j){if((x.lk||[]).indexOf(n)>=0){i=j;return true}});if(i<0||(p=="item"&&HIDX.indexOf(n)>=0))return;if(LIST_SEC.indexOf(p)<0){open=i}else{var it0=DATA[p].items[i];pgN={s:p,n:n};var variant=it0==otherPlants&&it0.v.find(function(v){return v.n==n||v.nm==n});HL=variant?variant.nm:n;HLNO=(p=="rec"&&it0.no)?it0.no:null;SHOWN=HIDN.indexOf(n)>=0?n:null;if(DATA[p].cats&&DATA[p].cats.indexOf(it0.c)>=0)cat=it0.c;if(p=="chip"&&it0.r)crk=it0.r}}}catch(_){}}
-addEventListener("popstate",function(e){var st=e.state||{sec:null,open:null,cat:"すべて"};sec=st.sec;open=st.open;cat=st.cat||"すべて";esub=(st.esub===undefined?null:st.esub);rmf=st.rmf||"";FTAB=st.ftab||"top";if(sec=="core")cfRead(new URLSearchParams(location.search));sq="";navPop=true;try{render()}finally{navPop=false}scrollTo(0,0)});
+addEventListener("popstate",function(e){var st=e.state||{sec:null,open:null,cat:"すべて"};sec=st.sec;open=st.open;cat=st.cat||"すべて";esub=(st.esub===undefined?null:st.esub);rmf=st.rmf||"";FTAB=st.ftab||"top";if(sec=="core")cfRead(new URLSearchParams(location.search));sq="";chcRestore(st);navPop=true;try{render()}finally{navPop=false}scrollTo(0,0)});
 var MCOL={"獣の皮": "b", "流紋岩": "b", "銀鉱": "g", "砂岩": "b", "楡の皮": "b", "ナイロン": "b", "硬い甲鉗": "b", "ニッケル鉱": "g", "亜鉛鉱": "g", "マニラ麻の茎": "b", "白鉛鉱": "g", "水銀": "g", "オノオレの残り根": "b", "獣の脊": "b", "樺の皮": "b", "菱苦土鉱": "b", "アパタイト": "b", "キバ": "b", "バブルサンゴ": "b", "クルミの葉": "b", "銅鉱": "g", "リン鉱": "g", "重晶石": "b", "イチビの茎": "b", "桃花": "b", "樟木の葉っぱ": "b", "シナアブラギリ": "g", "家禽の羽": "b", "花崗岩": "g", "草木灰": "b", "獣の袋角": "b", "松かさ": "b", "漢麻の葉": "g", "青桐の木": "g", "蛍石": "b", "熱液鉱": "b", "スピネル": "b", "升麻の茎": "b", "イチビ": "g", "触手": "b", "マニラ麻": "g", "古びたオーク": "g", "火山灰": "b", "のり": "g", "楡の葉っぱ": "g", "黄鉄鉱": "b", "イチビの種": "b", "マグネシウム鉱": "g", "プラスチック": "b", "鋼": "b", "鱗": "b", "パール": "b", "楠木": "g", "油脂": "g", "金鉱": "g", "獣の血": "g", "セコイア": "g", "巨大な海藻の葉": "g", "イラクサの茎": "b", "墨袋": "b", "漢麻の茎の芯": "b", "マンガン鉱": "g", "ガラス繊維": "b", "毛糸": "b", "硝石": "b", "方鉛鉱": "b", "樟木": "g", "希土類鉱": "b", "タイワントリアシの葉": "b", "胸骨": "b", "紅麻の皮": "b", "ウラジロエノキ": "g", "高強度鋼": "b", "サイザルアサの葉": "g", "桐油": "b", "白樺": "g", "カマサイト": "g", "背びれ": "g", "巨大な海藻のエアバッグ": "b", "マダラ銅鉱": "b", "青桐の花": "b", "菱亜鉛鉱": "b", "アラミド繊維": "b", "毒腺": "b", "ラフマ": "g", "ウラジロエノキの種": "b", "ツゲ": "g", "イラクサの葉": "g", "黄麻の葉": "g", "粘着テープ": "g", "白麻の茎": "b", "繊維布": "b", "アルミ鉱": "g"};
 function matSort(a){var R={g:0,b:1};return a.map(function(z,i){return [z,i]}).sort(function(p,q){var x=R[MCOL[p[0][0]]],y=R[MCOL[q[0][0]]];x=x===undefined?2:x;y=y===undefined?2:y;return x-y||p[1]-q[1]}).map(function(p){return p[0]})}
 /* レシピ材料の表記ゆれ → 素材ページの名前（MALIAS にないものだけ） */
@@ -2616,6 +2616,27 @@ return {shortcut:shortcut,rows:list.map(function(x){return csRow(x[0],[x[3],x[2]
 /* チップ比較：詳細の「＋ 比較」で2つ選ぶ → 表＋Lv切り替え（白 2026-12-06） */
 var CHCS=[],CHC=false,CHRC={"金":"#d9b45f","紫":"#b093e6","青":"#6fb0e8"};
 function chcFind(n){return DATA.chip.items.filter(function(x){return x.n==n})[0]}
+function chcRestore(st){
+  var a=sec==="chip"&&st.sec==="chip"&&st.chipCompare;
+  CHC=Array.isArray(a)&&a.length===2&&a[0]!==a[1]&&a.every(chcFind);
+  if(CHC)CHCS=a.slice();
+  if(sec==="chip"&&st.sec==="chip"&&st.chipList){
+    cat=st.cat||"すべて";crk=st.chipList.rarity;sq=st.chipList.search;
+  }
+}
+function chcOpen(){
+  if(CHC||CHCS.length!==2)return;
+  try{
+    var st=Object.assign({},history.state,{cat:cat,chipList:{rarity:crk,search:sq}});
+    history.replaceState(st,"");
+    history.pushState(Object.assign({},st,{chipCompare:CHCS.slice(),d:(st.d||0)+1}),"");
+  }catch(_){}
+  CHC=true;render();scrollTo(0,0);
+}
+function chcClose(){
+  if(history.state&&history.state.chipCompare){history.back();return}
+  CHC=false;render();scrollTo(0,0);
+}
 function chcBtn(n){var on=CHCS.indexOf(n)>=0;return '<button type="button" class="cmpb chcb" data-chc="'+esc(n)+'" aria-pressed="'+on+'">'+(on?'✓ 比較に追加済み':'＋ 比較に追加')+'</button>'}
 function chcBarH(){var n=CHCS.length;return '<div class="cmpbi"><div class="cmpbn">'+[0,1].map(function(i){var c=CHCS[i],x=c&&chcFind(c);return x?'<span class="cmpch" style="--ec:'+(CHRC[x.r]||"#8a93a6")+'">'+esc(c)+'<button type="button" data-chcx="'+esc(c)+'" aria-label="外す">×</button></span>':'<span class="cmpch emp">もう1つ選ぶ</span>'}).join("")+'</div><button type="button" class="cmpgo"'+(n==2?'':' disabled')+'>比較する</button></div>'}
 function chcUpd(){if(!CHCS)return;[].slice.call(document.querySelectorAll(".chcb")).forEach(function(b){var on=CHCS.indexOf(b.dataset.chc)>=0;b.setAttribute("aria-pressed",on);b.textContent=on?'✓ 比較に追加済み':'＋ 比較に追加'});var o=document.getElementById("cmpbar");if(!o){o=document.createElement("div");o.id="cmpbar";o.className="cmpbar";document.body.appendChild(o)}var show=sec=="chip"&&!CHC&&!q&&CHCS.length>0;o.hidden=!show;if(show)o.innerHTML=chcBarH();document.body.classList.toggle("cmpon",show)}
@@ -2633,9 +2654,9 @@ h+='<button type="button" class="cmpre">別のチップを選ぶ</button>';
 return h}
 document.addEventListener("click",function(e){if(sec!="chip"||!e.target.closest)return;var b=e.target.closest(".chcb,[data-chcx],.cmpgo,.cmpre");if(!b)return;e.stopPropagation();e.preventDefault();
 if(b.classList.contains("chcb")){var n=b.dataset.chc,i=CHCS.indexOf(n);if(i>=0)CHCS.splice(i,1);else{if(CHCS.length>=2)CHCS.shift();CHCS.push(n)}chcUpd();return}
-if(b.dataset.chcx!==undefined){CHCS=CHCS.filter(function(c){return c!=b.dataset.chcx});if(CHC){CHC=false;render();scrollTo(0,0)}else chcUpd();return}
-if(b.classList.contains("cmpgo")){if(CHCS.length==2){CHC=true;render();scrollTo(0,0)}return}
-if(b.classList.contains("cmpre")){CHC=false;render();scrollTo(0,0);return}},true);
+if(b.dataset.chcx!==undefined){CHCS=CHCS.filter(function(c){return c!=b.dataset.chcx});if(CHC)chcClose();else chcUpd();return}
+if(b.classList.contains("cmpgo")){chcOpen();return}
+if(b.classList.contains("cmpre")){chcClose();return}},true);
 function render(){
 if(sec!="chip")CHC=false;if(sec!="core")CV=null;else if(open!==null&&DATA.core.items[open]){cat=DATA.core.items[open].c;open=null;CV="lv"}rgdClose();var h="";var mm=$("#main");if(sec&&!q&&ICC[sec]){mm.style.setProperty("--ac",ICC[sec]);mm.style.setProperty("--acx","#0b0f18");if(GEL[sec])mm.style.setProperty("--gel","url("+GEL[sec]+")")}else{mm.style.removeProperty("--ac");mm.style.removeProperty("--acx");mm.style.removeProperty("--gel")}navSync();document.body.classList.toggle("nohd",!!sec);setTimeout(fbk,0);document.body.dataset.sec=(!q&&sec)||"";if(!q&&sec=="fish"&&FTAB!="top"&&FTAB!="fish"&&FTAB!="field"&&FTAB!="spec")document.body.dataset.sec="qa";if(!q&&(sec=="tip"||sec=="mim")&&open!==null&&DATA[sec].items[open]&&DATA[sec].items[open].dark)document.body.dataset.sec="tipx";if(!q&&sec=="qa"&&open!==null&&DATA.qa.items[open]&&DATA.qa.items[open].memo)document.body.dataset.sec="tip";var ft=$(".ft");if(ft)ft.hidden=!!(q||sec);var hb=$("#homebar");if(hb)hb.hidden=!sec;var hs=$(".sq");if(hs)hs.hidden=!!sec;
 if(q){
@@ -2954,7 +2975,7 @@ if(b.id=="fqx"){var f=$("#fq");f.value="";FQ="";b.hidden=true;fqf();f.focus();re
 if(b.dataset.k){if(b.dataset.k=="tip")tipAnim=true;sec=b.dataset.k;if(sec=="calc")CAL.tab=null;cat="すべて";open=(sec=="mim")?0:null;esub=null;eff="";rq="";sq="";rmf=""}
 else if(b.dataset.i){esub=null;sec=b.dataset.s;open=(sec=="rec"||sec=="bio"||sec=="item"||sec=="semi"||sec=="drone"||sec=="map"||sec=="chip")?null:+b.dataset.i;if(open===null){var it0=DATA[sec].items[+b.dataset.i];pgN={s:sec,n:it0.n};HL=it0.n;HLNO=(sec=="rec"&&it0.no)?it0.no:null;SHOWN=HIDN.indexOf(it0.n)>=0?it0.n:null;sq="";eff="";rq="";rmf="";if(DATA[sec].cats&&DATA[sec].cats.indexOf(it0.c)>=0)cat=it0.c;if(sec=="chip"&&it0.r)crk=it0.r}q="";$("#q").value="";var hd0=document.querySelector("header");if(hd0)hd0.classList.remove("qo")}
 else if(b.dataset.c){cat=b.dataset.c;eff="";SHOWN=null;FSUB="すべて"}
-else if((b.id=="back"||b.id=="fback")){if(!e.target.closest(".bka"))runGel(b);if(sec=="job"&&open!==null){open=null;cat="すべて";sq="";render();scrollTo(0,0);return}if(sec=="job"&&open===null){sec=null;sq="";render();scrollTo(0,0);return}if(sec=="calc"&&CAL.tab){CAL.tab=null;render();scrollTo(0,0);return}if(sec=="chip"&&CHC){CHC=false;render();scrollTo(0,0);return}if(sec=="core"&&CV){if(history.state&&history.state.coreMenuBack){history.back();return}CV=null;render();scrollTo(0,0);return}if(history.state&&history.state.d>0){history.back();return}if(sec=="mim"){sec=null;open=null;sq=""}else if(esub!==null)esub=null;else if(open!==null)open=null;else if(sec=="job"&&cat!="すべて"){cat="すべて";sq=""}else if(sec=="rec"&&rmf){rmf=""}else{sec=null;sq=""}}
+else if((b.id=="back"||b.id=="fback")){if(!e.target.closest(".bka"))runGel(b);if(sec=="job"&&open!==null){open=null;cat="すべて";sq="";render();scrollTo(0,0);return}if(sec=="job"&&open===null){sec=null;sq="";render();scrollTo(0,0);return}if(sec=="calc"&&CAL.tab){CAL.tab=null;render();scrollTo(0,0);return}if(sec=="chip"&&CHC){chcClose();return}if(sec=="core"&&CV){if(history.state&&history.state.coreMenuBack){history.back();return}CV=null;render();scrollTo(0,0);return}if(history.state&&history.state.d>0){history.back();return}if(sec=="mim"){sec=null;open=null;sq=""}else if(esub!==null)esub=null;else if(open!==null)open=null;else if(sec=="job"&&cat!="すべて"){cat="すべて";sq=""}else if(sec=="rec"&&rmf){rmf=""}else{sec=null;sq=""}}
 else return;
 render();scrollTo(0,0);
 if(b.dataset.jc){[].some.call(document.querySelectorAll(".jsec"),function(x){var g=x.querySelector(".jsh b");if(g&&g.textContent==b.dataset.jc){x.scrollIntoView();return true}})}
@@ -3002,7 +3023,7 @@ function rjQ(){if(!RJF)RJF=requestAnimationFrame(rjHl)}addEventListener("scroll"
 function fbk(){var f=$("#fback");if(f)f.hidden=!sec||scrollY<160}
 document.addEventListener("change",function(e){if(e.target.id=="eff"){eff=e.target.value;render()}});
 $("#q").addEventListener("compositionend",function(e){if(e.target.value!=q)e.target.dispatchEvent(new Event("input"))});$("#q").addEventListener("input",function(e){if(e.isComposing)return;q=e.target.value;$("#qx").hidden=!q;if(q){sec=null;open=null}window.__typ=1;render()});
-(function(){var e=$("#clday");if(e)e.textContent=SITE_DAY.replace(/-/g,"/")})();pgLoad();
+(function(){var e=$("#clday");if(e)e.textContent=SITE_DAY.replace(/-/g,"/")})();pgLoad();chcRestore(history.state||{});
 render();
 if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)&&!/claude\.ai|anthropic/.test(location.hostname)){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 

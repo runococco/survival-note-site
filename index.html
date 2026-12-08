@@ -2292,8 +2292,15 @@ var SEO_D={job:"ライフアフターの職業（開拓者・工匠・武器専�
 function seoTx(v){return String(v||"").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,"$1").replace(/\*\*|\+\+|[​-‍﻿]/g,"").replace(/\s+/g," ").replace(/([。！？]) /g,"$1").trim()}
 function seoMats(L,k){return (L||[]).map(function(z){var n=k?z.n:z[0],c=k?z.q:z[1];return seoTx(n)+(c?"×"+c:"")}).join("、")}
 function seoUses(n){var a=[];(DATA.semi.items||[]).forEach(function(x){if((x.mt||[]).some(function(z){return z[0]==n}))a.push(x.n)});var r=(DATA.rec.items||[]).filter(function(x){return (x.mats||[]).some(function(m){return m.n==n})}).length;return {s:a,r:r}}
+function seoFishPlaces(n){
+  var zones=FSHI[n]||{},places=Object.keys(zones).map(function(z){return z+"（"+zones[z].join("・")+"）"});
+  // 補足タグは常設の釣り場だけを使う（期間限定のイベントは含めない）。
+  (XLI[n]||[]).forEach(function(p){if(p==="サントパーニ"||p==="サントパーニ（魚群）")places.push(p)});
+  if(FPNI[n])places.push("養殖池（荘園家具）");
+  return places;
+}
 function seoIt(k,it){var n=it.n,t=n+"｜ライフアフター",d="";if(k=="rec"){t=n+"のレシピ・材料｜ライフアフター料理";d="ライフアフターの料理「"+n+"」のレシピ。材料："+seoMats(it.mats,1)+"。"+(it.eff?"効果："+seoTx(it.eff)+"。":"")}
-else if(k=="item"){var U=seoUses(n),us=(U.s.length?"使い道："+U.s.slice(0,6).join("、")+(U.s.length>6?"など":"")+"（半製品）"+(U.r?"、料理"+U.r+"品":"")+"。":(U.r?"使い道：料理"+U.r+"品の材料。":""));t=n+(it.c=="魚・海産物"&&/釣り/.test(it.d||"")?"の釣れる場所":"の入手場所")+(us?"・使い道":"")+"｜ライフアフター"+(it.c=="魚・海産物"?"魚・海産物":"素材");var w=seoTx(it.d);d="ライフアフターの素材「"+n+"」の入手場所。"+(w&&w!="未登録"?w+"。":"")+us+(it.nt?seoTx(it.nt)+"。":"")}
+else if(k=="item"){var U=seoUses(n),us=(U.s.length?"使い道："+U.s.slice(0,6).join("、")+(U.s.length>6?"など":"")+"（半製品）"+(U.r?"、料理"+U.r+"品":"")+"。":(U.r?"使い道：料理"+U.r+"品の材料。":""));t=n+(it.c=="魚・海産物"&&/釣り/.test(it.d||"")?"の釣れる場所":"の入手場所")+(us?"・使い道":"")+"｜ライフアフター"+(it.c=="魚・海産物"?"魚・海産物":"素材");var w=seoTx(it.d),spots=it.c=="魚・海産物"?seoFishPlaces(n):[];d=(spots.length?n+"が釣れる場所："+spots.join("、")+"。":"ライフアフターの素材「"+n+"」の入手場所。"+(w&&w!="未登録"?w+"。":""))+us+(it.nt?seoTx(it.nt)+"。":"")}
 else if(k=="semi"){t=n+"の材料・原料・作り方｜ライフアフター半製品";d="ライフアフターの半製品「"+n+"」の材料（原料）："+seoMats(it.mt,0)+"。"}
 else if(k=="chip"){t=n+"の効果｜ライフアフターチップ";d="ライフアフターのチップ「"+n+"」の効果。"+seoTx(it.d||it.desc)}
 else if(k=="job"){t=n+"の特徴｜ライフアフター職業";d="ライフアフターの職業「"+n+"」（"+it.c+"）の特徴とランクの上げ方。"+seoTx(it.d)}

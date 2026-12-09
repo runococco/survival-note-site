@@ -1104,6 +1104,13 @@ body.cmpon #app{padding-bottom:80px}
 .cmplv{font-size:.74rem;margin:4px 0 6px}.cmplv b{color:#d9b45f}.cmplv i{font-style:normal;color:#ef8a78;font-weight:700}
 .cmpnt{font-size:.7rem;margin:4px 0 0}
 .cmpre{display:block;margin:12px auto 0;font:inherit;font-size:.8rem;font-weight:700;padding:8px 16px;background:none;border:1px solid var(--ln);color:var(--tx);cursor:pointer}
+/* Keep inline navigation recognizable without relying on link color. */
+#main :is(a.qlk,a.mlk):not(:where(table *, .evpl, .evgd)),
+body[data-sec="item"] #main .mtpanel .mi a.mlk.lc:not(:where(table *)){
+  text-decoration:underline solid currentColor;
+  text-decoration-thickness:1px;
+  text-underline-offset:.18em;
+}
 </style>
 <meta name="theme-color" content="#0d1118">
 <meta name="mobile-web-app-capable" content="yes">

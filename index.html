@@ -921,6 +921,16 @@ html.rgdo{overflow:hidden}
 .cgst h3 button{margin-left:auto;padding:3px 9px;font:inherit;font-size:.7rem;color:var(--mu);background:var(--sf2);border:1px solid var(--ln);cursor:pointer}
 .cgsn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}
 .cgsn div{padding:5px 2px;background:var(--sf2)}.cgsn small{display:block;font-size:.62rem;color:var(--mu)}.cgsn b{font-size:.95rem;color:var(--tc,var(--tx))}
+.cgsh{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;font-size:.8rem;color:var(--tx)}.cgsh em{margin-left:auto;font-style:normal;font-size:.75rem;color:#ffe9a8}
+.cgsx{margin:8px 0 0;font-size:.74rem}
+.cgrate .cgrr{grid-template-columns:5.6em 1fr 4.4em 5.2em}
+.cgsn.cgs3 b i{margin-left:1px;font-style:normal;font-size:.62rem;font-weight:400;color:var(--mu)}
+.cghl{display:flex;flex-direction:column;gap:4px;max-height:236px;overflow:auto;margin:8px 0 0;padding:0;list-style:none}
+.cghl li{display:flex;align-items:center;gap:8px;padding:4px 6px;background:var(--sf2);border:1px solid color-mix(in srgb,#d0b45a 35%,transparent)}
+.cghl .cgim{flex:none;width:52px;height:27px;object-fit:contain}.cghl span{display:flex;flex-direction:column;min-width:0}.cghl b{font-size:.8rem;color:#ffe9a8}.cghl small{font-size:.68rem;color:var(--mu)}
+.cgcb{height:5px;margin:0 0 8px;background:var(--sf2)}.cgcb i{display:block;height:100%;background:linear-gradient(90deg,#a58fc6,#f0c35a)}
+.cgzk{margin:0 0 5px}.cgzk .cgt.no{opacity:.35;filter:grayscale(1);box-shadow:none}
+.cgzk .cgt u{position:absolute;top:2px;right:2px;padding:0 4px;font-size:9px;font-weight:700;line-height:1.5;text-decoration:none;color:#fff;background:rgba(0,0,0,.72)}
 .cggl{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0;padding:0;list-style:none}
 .cggl li{padding:2px 7px;font-size:.72rem;color:#ffe9a8;border:1px solid color-mix(in srgb,#d0b45a 60%,transparent);background:color-mix(in srgb,#d0b45a 12%,transparent)}
 .cgrr{display:grid;grid-template-columns:5.6em 1fr 4.2em 3.4em;align-items:center;gap:8px;padding:5px 0;font-size:.8rem}
@@ -2294,18 +2304,31 @@ var CV=null;
 /* ===== コアガチャ シミュレーター（コア開発。確率と天井はゲーム内の説明より） ===== */
 var CGR=[["極上",2.25],["高級",22.5],["中級・基礎",75.25]],CGC={"極上":"#d0b45a","高級":"#a58fc6","中級":"#6f9fd0","基礎":"#5fae8c","中級・基礎":"#7f9fc6"};
 var CGPOOL={"極上":["迅影火刃","絶対零度","インパルスライトニング"],"高級":["ライトチェイス","電光意志","飛び散る氷星","守護の氷晶","ノッキングロケット","酸液噴出","酸蝕増幅","砕氷飛散","マグネットアロー","爆炎重撃","先制雷霆","二重爆裂","蛍火流星","電磁天幕","ホークアイ","連続爆発","飛び散る電光","機動武装","錆刃連斬","酸雨重砲","電光疾走","フリーズアロー","誅滅堅氷"],"中級・基礎":["引火","アイスダスト","連射","二重狙撃","積寒","裂光","凛霜","磁気嵐","浸透","貫通","酸流","燃焼","氷結","電磁","酸液"]};
-var GA={n:0,c:{"極上":0,"高級":0,"中級":0,"基礎":0},got:{},last:null,busy:false,p10:0,p70:0},CGX=null;
+var GA={n:0,c:{"極上":0,"高級":0,"中級":0,"基礎":0},got:{},all:{},hits:[],ceil:0,last:null,busy:false,p10:0,p70:0},CGX=null;
+function cgSave(){try{localStorage.setItem("cgStat",JSON.stringify({n:GA.n,c:GA.c,got:GA.got,all:GA.all,hits:GA.hits,ceil:GA.ceil,p10:GA.p10,p70:GA.p70}))}catch(e){}}
+(function(){try{var o=JSON.parse(localStorage.getItem("cgStat")||"null");if(o&&o.n>0)["n","c","got","all","hits","ceil","p10","p70"].forEach(function(k){if(o[k]!=null)GA[k]=o[k]})}catch(e){}})();
 function cgCore(n){for(var i=0;i<DATA.core.list.length;i++)if(DATA.core.list[i][0]==n)return DATA.core.list[i];return [n,"中級","",""]}
 function cgPick(g){var p=CGPOOL[g];return cgCore(p[Math.floor(Math.random()*p.length)])}
-function cgRoll(){var g;if(GA.p70+1>=70)g="極上";else{var v=Math.random()*100;g=v<2.25?"極上":v<24.75?"高級":"中級・基礎";if(g=="中級・基礎"&&GA.p10+1>=10)g="高級"}
+function cgRoll(){var g;GA.gap=GA.p70+1;GA.isC=GA.p70+1>=70;if(GA.isC)g="極上";else{var v=Math.random()*100;g=v<2.25?"極上":v<24.75?"高級":"中級・基礎";if(g=="中級・基礎"&&GA.p10+1>=10)g="高級"}
 var x=cgPick(g);if(x[1]=="極上"){GA.p70=0;GA.p10=0}else if(x[1]=="高級"){GA.p10=0;GA.p70++}else{GA.p10++;GA.p70++}return x}
 function cgImg(n){var s=CORE_CARD_IMAGES[n];return s?'<img class="cgim" src="'+s+'" alt="" width="240" height="125" loading="lazy">':''}
 function cgTile(x){return '<div class="cgt'+(x[1]=="極上"?' g':'')+'" style="--tc:'+(CGC[x[1]]||"#9aa3b5")+'">'+cgImg(x[0])+'<b>'+esc(x[0])+'</b></div>'}
 function cgResHtml(){if(!GA.last||GA.busy)return "";return '<div class="cgrw'+(GA.last.length==1?' one':'')+'">'+GA.last.map(cgTile).join("")+'</div>'}
 function cgPityHtml(){return '<div style="--tc:#d0b45a"><small>極上確定まで</small><b>あと'+(70-GA.p70)+'回<em>'+GA.p70+'/70</em></b><i><u style="width:'+(GA.p70/70*100).toFixed(1)+'%"></u></i></div><div style="--tc:#a58fc6"><small>高級確定まで</small><b>あと'+(10-GA.p10)+'回<em>'+GA.p10+'/10</em></b><i><u style="width:'+(GA.p10*10)+'%"></u></i></div>'}
-function cgStatHtml(){var h='<h3>これまでの結果<button type="button" data-cg="reset">リセット</button></h3><div class="cgsn"><div><small>回数</small><b>'+GA.n+'</b></div>'+["極上","高級"].map(function(r){return '<div style="--tc:'+CGC[r]+'"><small>'+r+'</small><b>'+GA.c[r]+'</b></div>'}).join("")+'<div style="--tc:'+CGC["中級・基礎"]+'"><small>中級・基礎</small><b>'+(GA.c["中級"]+GA.c["基礎"])+'</b></div></div>';
-var k=Object.keys(GA.got);if(k.length)h+='<ul class="cggl">'+k.map(function(n){return '<li>'+esc(n)+(GA.got[n]>1?' ×'+GA.got[n]:'')+'</li>'}).join("")+'</ul>';
-else if(GA.n)h+='<p class="mu" style="margin:8px 0 0;font-size:.74rem">極上はまだ出ていません。</p>';return h}
+function cgStatHtml(){var h='<h3>累計の集計<button type="button" data-cg="reset">'+(GA.rq?'本当に消す？':'リセット')+'</button></h3>';
+if(!GA.n)return h+'<p class="mu cgsx">まだ開発していません。引いた結果はこの端末に保存され、ここに集計されます。</p>';
+var CS={"極上":GA.c["極上"],"高級":GA.c["高級"],"中級・基礎":GA.c["中級"]+GA.c["基礎"]},OF={"極上":2.25,"高級":22.5,"中級・基礎":75.25};
+h+='<div class="cgsn"><div><small>開発回数</small><b>'+GA.n.toLocaleString()+'</b></div>'+["極上","高級","中級・基礎"].map(function(r){return '<div style="--tc:'+CGC[r]+'"><small>'+r+'</small><b>'+CS[r].toLocaleString()+'</b></div>'}).join("")+'</div>';
+h+='<h4 class="cgsh">出た割合</h4><div class="cgrate">'+["極上","高級","中級・基礎"].map(function(r){var v=CS[r]/GA.n*100;return '<div class="cgrr" style="--tc:'+CGC[r]+'"><b>'+r+'</b><span><i style="width:'+Math.min(100,v).toFixed(1)+'%"></i></span><em>'+v.toFixed(2)+'%</em><small>公式'+OF[r]+'%</small></div>'}).join("")+'</div>';
+var H=GA.hits;h+='<h4 class="cgsh">極上の記録</h4>';
+if(H.length){var gs=H.map(function(x){return x[2]}),av=gs.reduce(function(a,b){return a+b},0)/gs.length;
+h+='<div class="cgsn cgs3"><div><small>平均</small><b>'+av.toFixed(1)+'<i>回</i></b></div><div><small>最短</small><b>'+Math.min.apply(null,gs)+'<i>回</i></b></div><div><small>最長</small><b>'+Math.max.apply(null,gs)+'<i>回</i></b></div><div><small>天井</small><b>'+GA.ceil+'<i>回</i></b></div></div>';
+h+='<ol class="cghl">'+H.slice().reverse().map(function(x){return '<li>'+cgImg(x[0])+'<span><b>'+esc(x[0])+'</b><small>累計'+x[1]+'回目・'+x[2]+'回で出た'+(x[3]?'（天井）':'')+'</small></span></li>'}).join("")+'</ol>'}
+else h+='<p class="mu cgsx">極上はまだ出ていません。極上確定まであと'+(70-GA.p70)+'回です。</p>';
+var own=0;Object.keys(CGPOOL).forEach(function(g){CGPOOL[g].forEach(function(n){if(GA.all[n])own++})});
+h+='<h4 class="cgsh">獲得したコア<em>'+own+' / 41種</em></h4><div class="cgcb"><i style="width:'+(own/41*100).toFixed(1)+'%"></i></div>';
+h+=["極上","高級","中級・基礎"].map(function(g){return '<div class="cgrw cgzk">'+CGPOOL[g].map(function(n){var x=cgCore(n),k=GA.all[n]||0;return '<div class="cgt'+(g=="極上"?' g':'')+(k?'':' no')+'" style="--tc:'+(CGC[x[1]]||"#9aa3b5")+'">'+cgImg(n)+'<b>'+esc(n)+'</b>'+(k?'<u>×'+k+'</u>':'')+'</div>'}).join("")+'</div>'}).join("");
+return h+'<p class="mu cgsx">結果はこの端末のブラウザに保存されます。</p>'}
 var CGSI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function cgView(){
 var h='<p class="mu jlead">ゲームのコア開発を引いたつもりで遊べるシミュレーターです。極上が出ると歓喜の演出が入ります。</p>';
@@ -2443,8 +2466,8 @@ var CGIE=null;function cgIdle(){cgLoad();var c=$("#cgsc");if(!c||cgRM())return;i
 /* --- 開発の流れ --- */
 var CGBL=[70,150,255],CGPU=[180,120,255],CGGO=[255,200,80];
 function cgPull(n){if(GA.busy)return;
-var R=[],nw=[];for(var i=0;i<n;i++){var r=cgRoll();R.push(r);nw.push(r[1]=="極上"&&!GA.got[r[0]]&&R.slice(0,i).every(function(v){return v[0]!=r[0]}))}
-R.forEach(function(x){GA.n++;GA.c[x[1]]=(GA.c[x[1]]||0)+1;if(x[1]=="極上")GA.got[x[0]]=(GA.got[x[0]]||0)+1});GA.last=R;GA.busy=true;
+var R=[],nw=[];for(var i=0;i<n;i++){var r=cgRoll();R.push(r);nw.push(r[1]=="極上"&&!GA.got[r[0]]);GA.n++;GA.c[r[1]]=(GA.c[r[1]]||0)+1;GA.all[r[0]]=(GA.all[r[0]]||0)+1;if(r[1]=="極上"){GA.got[r[0]]=(GA.got[r[0]]||0)+1;GA.hits.push([r[0],GA.n,GA.gap,GA.isC?1:0]);if(GA.isC)GA.ceil++}}
+GA.last=R;GA.busy=true;cgSave();
 var gold=R.filter(function(x){return x[1]=="極上"}).length,hi=R.some(function(x){return x[1]=="高級"});
 if(cgRM()){GA.busy=false;cgPage(true);return}
 if(CGIE){CGIE.kill();CGIE=null}
@@ -2527,7 +2550,7 @@ function cgPage(scroll){var r=$("#cgres"),st=$("#cgst"),pt=$("#cgpt");if(r)r.inn
 addEventListener("popstate",function(){if(CGX)CGX.close()});
 document.addEventListener("click",function(e){if(sec!="core"||CV!="gacha")return;var b=e.target.closest&&e.target.closest("[data-cg]");if(!b)return;e.stopPropagation();var v=b.dataset.cg;
 if(v=="snd"){CGA.on=!CGA.on;try{localStorage.setItem("cgSnd",CGA.on?"1":"0")}catch(_){}b.setAttribute("aria-pressed",CGA.on);b.innerHTML=CGSI+"効果音 "+(CGA.on?"ON":"OFF");cgS("tick");return}
-if(v=="reset"){if(GA.busy)return;GA.n=0;GA.c={"極上":0,"高級":0,"中級":0,"基礎":0};GA.got={};GA.last=null;GA.p10=0;GA.p70=0;cgPage(false);return}cgPull(+v)},true);
+if(v=="reset"){if(GA.busy)return;if(!GA.rq){GA.rq=true;cgPage(false);clearTimeout(GA.rqt);GA.rqt=setTimeout(function(){GA.rq=false;cgPage(false)},3000);return}GA.rq=false;clearTimeout(GA.rqt);GA.n=0;GA.c={"極上":0,"高級":0,"中級":0,"基礎":0};GA.got={};GA.all={};GA.hits=[];GA.ceil=0;GA.last=null;GA.p10=0;GA.p70=0;try{localStorage.removeItem("cgStat")}catch(e){}cgPage(false);return}cgPull(+v)},true);
 function cvg(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
 var CEI={"燃焼":cvg('<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 0-6 1-9z" fill="currentColor"/>'),"氷結":cvg('<g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9 4l3 3 3-3M9 20l3-3 3 3"/></g>'),"電磁":cvg('<path d="M14 2L5 13h6l-2 9 10-12h-6l1-8z" fill="currentColor"/>'),"酸液":cvg('<path d="M12 2c3 5 7 9 7 13a7 7 0 0 1-14 0c0-4 4-8 7-13z" fill="currentColor"/><circle cx="9.5" cy="15" r="1.6" fill="#0b0f18" opacity=".45"/>')};
 var CWI={"アサルトライフル":cvg('<path d="M1 9h4l1 1h9V8h2v2h6v2h-6v1h-3l-1 2-2 5H8l2-5H8l-2 3H3l1-3H1z" fill="currentColor"/>'),"ショットガン":cvg('<path d="M1 10l5-1h17v2H12v2h6v2h-6l-1 1H8l-2 3H3l1-3H1z" fill="currentColor"/>'),"狙撃銃":cvg('<path d="M8 5h8v1h-2v2h-3V6H8zM1 10l4-1h18v2h-9l-2 2v2H9l-1 3H5l1-3H1z" fill="currentColor"/>'),"拳銃・双銃":cvg('<g fill="currentColor"><path d="M2 6h10v3H7l-1 6H3l1-5H2z"/><path d="M12 11h10v3h-5l-1 6h-3l1-5h-2z"/></g>'),"擲弾発射器":cvg('<path d="M3 9h6V7h11a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H11l-2 5H6l1-5H3z" fill="currentColor"/>'),"電磁マシンガン":cvg('<path d="M1 9h15v2h7v2h-7v2h-4l-2 5H7l1-5H1zM14 3l-4 4h3l-2 3 5-5h-3z" fill="currentColor"/>'),"火炎放射器":cvg('<g fill="currentColor"><rect x="2" y="9" width="5" height="9" rx="2.5"/><path d="M7 11h8v2h2v2h-2v1h-4l-1 3H8v-3H7z"/><path d="M18 9c2 1 4 3 5 5-2 0-3 1-5 1 1-2 1-4 0-6z"/></g>'),"冷兵器":cvg('<g fill="currentColor"><path d="M20 2l2 0 0 2-11 11-2-2z"/><path d="M5 12l7 7-1.5 1.5-2-2L5 22l-2-2 3.5-3.5-2-2z"/></g>'),"弓矢":cvg('<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2c9 3 9 17 0 20"/><path d="M6 2v20" stroke-width="1"/><path d="M3 12h18M18 9l3 3-3 3"/></g>')};

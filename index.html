@@ -918,7 +918,8 @@ html.rgdo{overflow:hidden}
 .cgt.g{box-shadow:0 0 0 1px #f3dc8e,0 0 12px rgba(240,195,90,.55)}.cgt.g b{color:#ffe9a8}
 .cgst,.cgrt{margin:0 0 14px;padding:10px 12px;background:var(--sf);border:1px solid var(--ln)}
 .cgst h3,.cgrt h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:.88rem;color:var(--tx)}
-.cgst h3 button{margin-left:auto;padding:3px 9px;font:inherit;font-size:.7rem;color:var(--mu);background:var(--sf2);border:1px solid var(--ln);cursor:pointer}
+.cgst h3 button{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:6px 12px;font:inherit;font-size:.76rem;font-weight:700;color:#ff9a8a;background:rgba(220,80,60,.12);border:1px solid rgba(240,110,90,.75);cursor:pointer}
+.cgst h3 button svg{width:14px;height:14px}.cgst h3 button.rq{color:#fff;background:#c9402e;border-color:#ff8a76}
 .cgsn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}
 .cgsn div{padding:5px 2px;background:var(--sf2)}.cgsn small{display:block;font-size:.62rem;color:var(--mu)}.cgsn b{font-size:.95rem;color:var(--tc,var(--tx))}
 .cgsh{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;font-size:.8rem;color:var(--tx)}.cgsh em{margin-left:auto;font-style:normal;font-size:.75rem;color:#ffe9a8}
@@ -2315,7 +2316,7 @@ function cgImg(n){var s=CORE_CARD_IMAGES[n];return s?'<img class="cgim" src="'+s
 function cgTile(x){return '<div class="cgt'+(x[1]=="極上"?' g':'')+'" style="--tc:'+(CGC[x[1]]||"#9aa3b5")+'">'+cgImg(x[0])+'<b>'+esc(x[0])+'</b></div>'}
 function cgResHtml(){if(!GA.last||GA.busy)return "";return '<div class="cgrw'+(GA.last.length==1?' one':'')+'">'+GA.last.map(cgTile).join("")+'</div>'}
 function cgPityHtml(){return '<div style="--tc:#d0b45a"><small>極上確定まで</small><b>あと'+(70-GA.p70)+'回<em>'+GA.p70+'/70</em></b><i><u style="width:'+(GA.p70/70*100).toFixed(1)+'%"></u></i></div><div style="--tc:#a58fc6"><small>高級確定まで</small><b>あと'+(10-GA.p10)+'回<em>'+GA.p10+'/10</em></b><i><u style="width:'+(GA.p10*10)+'%"></u></i></div>'}
-function cgStatHtml(){var h='<h3>累計の集計<button type="button" data-cg="reset">'+(GA.rq?'本当に消す？':'リセット')+'</button></h3>';
+function cgStatHtml(){var h='<h3>累計の集計<button type="button" data-cg="reset"'+(GA.rq?' class="rq"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(GA.rq?'本当に消す？':'リセット')+'</button></h3>';
 if(!GA.n)return h+'<p class="mu cgsx">まだ開発していません。引いた結果はこの端末に保存され、ここに集計されます。</p>';
 var CS={"極上":GA.c["極上"],"高級":GA.c["高級"],"中級・基礎":GA.c["中級"]+GA.c["基礎"]},OF={"極上":2.25,"高級":22.5,"中級・基礎":75.25};
 h+='<div class="cgsn"><div><small>開発回数</small><b>'+GA.n.toLocaleString()+'</b></div>'+["極上","高級","中級・基礎"].map(function(r){return '<div style="--tc:'+CGC[r]+'"><small>'+r+'</small><b>'+CS[r].toLocaleString()+'</b></div>'}).join("")+'</div>';

@@ -3138,6 +3138,9 @@ document.addEventListener("click",function(e){var c=e.target.closest(".mt.mchip,
 
 function anOpen(c){var g=c.parentNode,was=c.classList.contains("open");g.querySelectorAll(".anv.open").forEach(function(x){x.classList.remove("open");x.setAttribute("aria-expanded","false")});var old=g.querySelector(".anpanel");if(old)old.remove();if(was)return;c.classList.add("open");c.setAttribute("aria-expanded","true");if(!c.querySelector(".rimx"))c.insertAdjacentHTML("beforeend",'<span class="rimx" aria-hidden="true"><b></b></span>');var tiles=[].slice.call(g.querySelectorAll(".anv")),idx=tiles.indexOf(c),cols=getComputedStyle(g).gridTemplateColumns.split(" ").length||4,end=Math.min(tiles.length-1,Math.floor(idx/cols)*cols+cols-1);var lab=g.closest(".anc").dataset.an;var D=DATA.item.items.filter(function(x){return x.n==lab})[0];var pn=document.createElement("div");pn.className="anpanel";pn.innerHTML=(c.querySelector("img")?"<img loading=\"lazy\" src=\""+c.querySelector("img").src+"\" alt=\"\">":"")+"<div><b>"+c.querySelector("b").innerHTML+"</b><small>"+esc(c.dataset.dl||(D?D.d:""))+"</small><span class=\""+c.querySelector(".anl").className+"\">"+c.querySelector(".anl").innerHTML+"</span></div>"+(c.dataset.se?"<div class=\"seit\">"+c.dataset.se.split("\n").map(function(l){var q=l.split("|");return seBox(esc(q[0])+"での採集は今季終了<span class=\"setd\">（"+esc(q[1])+"）</span>")}).join("")+"</div>":"")+(c.dataset.desc?"<p class=\"andesc\">"+esc(c.dataset.desc)+"</p>":"");tiles[end].insertAdjacentElement("afterend",pn)}
 var SEMI_DESCRIPTIONS={
+  "木の板": "木で製作する木の板、あらゆる建築の基本素材。",
+  "石レンガ": "石で製作された石レンガ、あらゆる建築の基本素材。",
+  "セメント": "基本な建築建材、建築の堅固さを上昇できる。",
   "ソーラーパネル": "工匠専用の半製品。荘園によく使われる素材で、一部の装備の製作にも使われる。",
   "シリカゲル": "工匠専用の半製品。「ドローンのスーパーナビゲーター」を製作するための必須素材。",
   "武器パーツ": "AWM狙撃銃、スタンバット、ライフルグレネード、A2擲弾銃を製作するのに必要な素材。",

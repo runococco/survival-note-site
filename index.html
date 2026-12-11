@@ -1198,7 +1198,11 @@ body[data-sec] #main .mtpanel .mt.fvp>.sjb{right:48px!important}
 /* 表の文字は基本センター揃え（左右・上下とも、白 2026-12-12） */
 :is(.qcmp,.qgl,.gdt,.jpt,.jdt,.mxt,.ntb,.blv) :is(th,td):not(#_){text-align:center;vertical-align:middle}
 :is(.qcmp,.qgl,.gdt,.jpt,.jdt) :is(th,td):not(#_){padding-left:8px;padding-right:8px}
-.jpt td div{justify-content:center}
+/* 職業ページの表（ランクアップ・転職場所）は左揃え（白 2026-12-12） */
+.jpt :is(th,td):not(#_){text-align:left;padding-left:0}
+.jpt th:not(#_){padding-right:14px}
+.jpt td div{justify-content:flex-start}
+.jpt .jrace:not(#_){min-width:7em;box-sizing:border-box}
 </style>
 <meta name="theme-color" content="#0d1118">
 <meta name="mobile-web-app-capable" content="yes">

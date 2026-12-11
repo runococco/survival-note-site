@@ -1206,10 +1206,8 @@ body[data-sec] #main .mtpanel .mt.fvp>.sjb{right:48px!important}
 /* ランクの報酬表は「・」を出さない（白 2026-12-12） */
 .gdt.gdnb .gdlw{margin-left:0}.gdt.gdnb .gdli::before{content:none}.gdt.gdnb .gdli{display:block}
 
-/* 小さな一回きりのアニメーション（開く・ページ切替・NEWのキラッ） */
+/* 小さな一回きりのアニメーション（NEWのキラッ） */
 @media (prefers-reduced-motion:no-preference){
-.rr.open .rx:not([hidden]),.mtpanel,.mt.open>.mtx:not([hidden]){animation:uaOpen .22s ease-out both}
-@keyframes uaOpen{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 .rnew,#main .rt.rgv .rnewc{position:relative;overflow:hidden}
 .rnew.nwg::after,#main .rt.rgv .rnewc.nwg::after{content:"";position:absolute;top:-2px;bottom:-2px;left:0;width:55%;background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.35) 30%,#fff 50%,rgba(255,255,255,.35) 70%,transparent 100%);transform:translateX(-130%) skewX(-18deg);animation:uaGlint .75s cubic-bezier(.4,0,.2,1) .15s 1 both;pointer-events:none}
 .rnew.nwg,#main .rt.rgv .rnewc.nwg{animation:uaGlow .9s ease-out .15s 1}

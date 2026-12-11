@@ -1191,10 +1191,14 @@ body[data-sec] #main .mtpanel .mt.fvp>.sjb{right:48px!important}
 .rca{width:36px;height:40px;top:6px}.rca.l{left:-2px}.rca.r{right:-2px}
 .ftx{padding:9px 4px;margin:-9px -4px}.ftl a{position:relative}.ftl a::before{content:"";position:absolute;inset:-12px -4px}
 /* 表のバランス：折り返しを減らす（列幅を中身に合わせる） */
-.qcmp.qauto{table-layout:auto}.qcmp.qauto tbody th{width:1%;white-space:nowrap}.qcmp.qfit{table-layout:auto}.qcmp.qfit :is(th,td){white-space:nowrap}
+.qcmp.qauto{table-layout:auto}.qcmp.qauto tbody th,.qcmp.qauto thead th:first-child{width:1%;white-space:nowrap}.qcmp.qauto tbody th:not(#_){padding-left:6px;padding-right:6px}.qcmp.qfit{table-layout:auto}.qcmp.qfit :is(th,td){white-space:nowrap}
 .qgl tbody th small{white-space:nowrap}
 .gdt.gdn.gdnw{table-layout:auto}.gdt.gdn.gdnw th,.gdt.gdn.gdnw td{width:auto}.gdt.gdn.gdnw thead th{white-space:nowrap}
 .jdt th{width:1%;white-space:nowrap;padding-left:10px;padding-right:10px;font-size:.88rem}.jdt td{padding-right:8px}
+/* 表の文字は基本センター揃え（左右・上下とも、白 2026-12-12） */
+:is(.qcmp,.qgl,.gdt,.jpt,.jdt,.mxt,.ntb,.blv) :is(th,td):not(#_){text-align:center;vertical-align:middle}
+:is(.qcmp,.qgl,.gdt,.jpt,.jdt) :is(th,td):not(#_){padding-left:8px;padding-right:8px}
+.jpt td div{justify-content:center}
 </style>
 <meta name="theme-color" content="#0d1118">
 <meta name="mobile-web-app-capable" content="yes">

@@ -1211,9 +1211,10 @@ body[data-sec] #main .mtpanel .mt.fvp>.sjb{right:48px!important}
 .rr.open .rx:not([hidden]),.mtpanel,.mt.open>.mtx:not([hidden]){animation:uaOpen .22s ease-out both}
 @keyframes uaOpen{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 .rnew,#main .rt.rgv .rnewc{position:relative;overflow:hidden}
-.nwsh .rnew::after,.nwsh #main .rt.rgv .rnewc::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.75) 50%,transparent 100%);transform:translateX(-120%);animation:uaGlint .8s ease-in-out .35s 1 both;pointer-events:none}
-#main .rt.rgv .rnewc::after{width:70%}
-@keyframes uaGlint{to{transform:translateX(220%)}}
+.rnew.nwg::after,#main .rt.rgv .rnewc.nwg::after{content:"";position:absolute;top:-2px;bottom:-2px;left:0;width:55%;background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.35) 30%,#fff 50%,rgba(255,255,255,.35) 70%,transparent 100%);transform:translateX(-130%) skewX(-18deg);animation:uaGlint .75s cubic-bezier(.4,0,.2,1) .15s 1 both;pointer-events:none}
+.rnew.nwg,#main .rt.rgv .rnewc.nwg{animation:uaGlow .9s ease-out .15s 1}
+@keyframes uaGlint{to{transform:translateX(260%) skewX(-18deg)}}
+@keyframes uaGlow{30%{box-shadow:0 0 8px 1px rgba(255,120,110,.75)}100%{box-shadow:0 0 0 0 rgba(255,120,110,0)}}
 }
 </style>
 <meta name="theme-color" content="#0d1118">
@@ -3304,7 +3305,10 @@ if(b.dataset.chcx!==undefined){CHCS=CHCS.filter(function(c){return c!=b.dataset.
 if(b.classList.contains("cmpgo")){chcOpen();return}
 if(b.classList.contains("cmpre")){chcClose();return}},true);
 /* ページが切り替わったときだけ、NEWバッジを一度だけキラッとさせる */
-var UAPK=null;function uaPage(){var it=null;try{it=pgIt()}catch(_){}var k=(q?"q":"")+"|"+(sec||"")+"|"+(it?it.n:"")+"|"+(sec=="sched"&&EVN?EVN:"")+"|"+(sec=="fish"?FTAB:"")+"|"+(sec=="core"?CV||"":"");if(k===UAPK)return;UAPK=k;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var b=document.body;b.classList.remove("nwsh");void b.offsetWidth;b.classList.add("nwsh");clearTimeout(uaPage.n);uaPage.n=setTimeout(function(){b.classList.remove("nwsh")},1400)}
+var UAPK=null;/* NEWバッジが画面に入ったときに一度だけキラッと光らせる（ページを開くたびに1回） */
+var UANO=null,UASEEN={};function uaNw(){if(UANO)UANO.disconnect();UANO=null;UASEEN={};if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;UANO=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;UANO.unobserve(t);var r=t.closest(".rr"),k=r?r.dataset.ri:"";if(k&&UASEEN[k])return;if(k)UASEEN[k]=1;t.classList.add("nwg");setTimeout(function(){t.classList.remove("nwg")},1200)})},{threshold:1});uaNwScan()}
+function uaNwScan(){if(!UANO)return;[].forEach.call(document.querySelectorAll("#main .rnew,#main .rt.rgv .rnewc"),function(x){if(!x.dataset.nwo){x.dataset.nwo=1;UANO.observe(x)}})}
+function uaPage(){var it=null;try{it=pgIt()}catch(_){}var k=(q?"q":"")+"|"+(sec||"")+"|"+(it?it.n:"")+"|"+(sec=="sched"&&EVN?EVN:"")+"|"+(sec=="fish"?FTAB:"")+"|"+(sec=="core"?CV||"":"");if(k===UAPK){uaNwScan();return}UAPK=k;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;uaNw()}
 function render(){
 if(FSUB==FW26&&(sec!="item"||cat!="食材"||pgN&&pgN.s=="item"))FSUB="すべて";
 if(sec!="chip")CHC=false;if(sec!="core")CV=null;else if(open!==null&&DATA.core.items[open]){cat=DATA.core.items[open].c;open=null;CV="lv"}rgdClose();var h="";var mm=$("#main");if(sec&&!q&&ICC[sec]){mm.style.setProperty("--ac",ICC[sec]);mm.style.setProperty("--acx","#0b0f18");if(GEL[sec])mm.style.setProperty("--gel","url("+GEL[sec]+")")}else{mm.style.removeProperty("--ac");mm.style.removeProperty("--acx");mm.style.removeProperty("--gel")}navSync();document.body.classList.toggle("nohd",!!sec);setTimeout(fbk,0);document.body.dataset.sec=(!q&&sec)||"";if(!q&&sec=="fish"&&FTAB!="top"&&FTAB!="fish"&&FTAB!="field"&&FTAB!="spec")document.body.dataset.sec="qa";if(!q&&(sec=="tip"||sec=="mim")&&open!==null&&DATA[sec].items[open]&&DATA[sec].items[open].dark)document.body.dataset.sec="tipx";if(!q&&sec=="qa"&&open!==null&&DATA.qa.items[open]&&DATA.qa.items[open].memo)document.body.dataset.sec="tip";var ft=$(".ft");if(ft)ft.hidden=!!(q||sec);var hb=$("#homebar");if(hb)hb.hidden=!sec;var hs=$(".sq");if(hs)hs.hidden=!!sec;

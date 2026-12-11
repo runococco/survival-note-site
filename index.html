@@ -1209,7 +1209,7 @@ body[data-sec] #main .mtpanel .mt.fvp>.sjb{right:48px!important}
 /* 小さな一回きりのアニメーション（NEWのキラッ） */
 @media (prefers-reduced-motion:no-preference){
 .rnew{position:relative;overflow:hidden}#main .rt.rgv .rnewc{overflow:hidden}
-.rnew.nwg::after,#main .rt.rgv .rnewc.nwg::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.35) 30%,#fff 50%,rgba(255,255,255,.35) 70%,transparent 100%);transform:translateX(-130%) skewX(-18deg);animation:uaGlint .75s cubic-bezier(.4,0,.2,1) .15s 1 both;pointer-events:none}
+.rnew.nwg::after,#main .rt.rgv .rnewc.nwg::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.35) 30%,#fff 50%,rgba(255,255,255,.35) 70%,transparent 100%);transform:translateX(-130%) skewX(-18deg);animation:uaGlint 1.3s cubic-bezier(.45,0,.3,1) .15s 1 both;pointer-events:none}
 @keyframes uaGlint{to{transform:translateX(260%) skewX(-18deg)}}
 
 }
@@ -3303,7 +3303,7 @@ if(b.classList.contains("cmpgo")){chcOpen();return}
 if(b.classList.contains("cmpre")){chcClose();return}},true);
 /* ページが切り替わったときだけ、NEWバッジを一度だけキラッとさせる */
 var UAPK=null;/* NEWバッジが画面に入ったときに一度だけキラッと光らせる（ページを開くたびに1回） */
-var UANO=null,UASEEN={};function uaNw(){if(UANO)UANO.disconnect();UANO=null;UASEEN={};if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;UANO=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;UANO.unobserve(t);var r=t.closest(".rr"),k=r?r.dataset.ri:"";if(k&&UASEEN[k])return;if(k)UASEEN[k]=1;t.classList.add("nwg");setTimeout(function(){t.classList.remove("nwg")},1200)})},{threshold:1});uaNwScan()}
+var UANO=null,UASEEN={};function uaNw(){if(UANO)UANO.disconnect();UANO=null;UASEEN={};if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;UANO=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;UANO.unobserve(t);var r=t.closest(".rr"),k=r?r.dataset.ri:"";if(k&&UASEEN[k])return;if(k)UASEEN[k]=1;t.classList.add("nwg");setTimeout(function(){t.classList.remove("nwg")},1700)})},{threshold:1});uaNwScan()}
 function uaNwScan(){if(!UANO)return;[].forEach.call(document.querySelectorAll("#main .rnew,#main .rt.rgv .rnewc"),function(x){if(!x.dataset.nwo){x.dataset.nwo=1;UANO.observe(x)}})}
 function uaPage(){var it=null;try{it=pgIt()}catch(_){}var k=(q?"q":"")+"|"+(sec||"")+"|"+(it?it.n:"")+"|"+(sec=="sched"&&EVN?EVN:"")+"|"+(sec=="fish"?FTAB:"")+"|"+(sec=="core"?CV||"":"");if(k===UAPK){uaNwScan();return}UAPK=k;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;uaNw()}
 function render(){

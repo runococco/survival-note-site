@@ -1442,6 +1442,7 @@ var HIDN=["松の苗木","小さな苗木","オークの苗木","イチョウの
 /* ふだん一覧に出さない項目と(自由)の食材：材料などから飛んだときだけ一覧に出す */
 function hidN(n){return HIDN.indexOf(n)>=0||/(?:\(自由\)|（自由）)$/.test(n)}
 function evTagPg(nt){return /^イベント 凛冬(\(2026年\))?$/.test(nt)&&evPg("終末冬蔵日記")?"終末冬蔵日記":""}
+function ptTagA(nt){var m=String(nt||"").match(/^週末パトロール\n(.+)$/);if(!m)return "";var I=-1;DATA.hb.items.some(function(x,k){if(x.pt&&x.n=="週末パトロール"){I=k;return true}});if(I<0||!DATA.hb.items[I].pt.some(function(p){return p.n==m[1]}))return "";return '<em class="rnt rpk"><a class="qlk rtev" style="white-space:pre-line;font-weight:inherit" href="?p=hb" data-s="hb" data-i="'+I+'" data-ptn="'+esc(m[1])+'">'+esc(nt)+'<span class="rtevc" aria-hidden="true">›</span></a></em>'}
 function evTagA(nt,cls,inner){var g=evTagPg(nt);return g?'<em class="'+cls+'"><a class="qlk rtev" href="?p=sched&amp;n='+encodeURIComponent(g)+'" data-evp="'+esc(g)+'">'+inner+'<span class="rtevc" aria-hidden="true">›</span></a></em>':""}
 function ntHtml(nt){if(!nt)return "";if(/^イベント/.test(nt))return evTagA(nt,"lc k-ev",esc(nt))||'<em class="lc k-ev">'+ntLink(nt)+'</em>';var g=gjOf(nt);if(!g)return '<em'+(/野営地|要塞|市役所/.test(nt)?' class="ntg"':'')+'>'+ntLink(nt)+'</em>';var m=nt.match(/^((?:伐採|採掘|麻)職人限定)・(.+)$/);if(!m)return '<em class="gje" style="--jc:'+GJC[g]+'">'+ntLink(nt)+'</em>';return '<em class="gje" style="--jc:'+GJC[g]+'">'+esc(m[1])+'</em><em class="nt2">'+ntLink(m[2])+'</em>'}
 function ntLink(t){return esc(t).replace(/\[\[(.+?)\]\]/g,function(m,n){return '<button type="button" class="ntgo" data-go="'+n+'">'+n+'</button>'})}
@@ -1626,7 +1627,7 @@ function rxIn(r){
   var hideMaterials=/週末パトロール/.test(r.nt)||(r.nt==="イベント"&&r.d)||(r.nz&&!r.mats.length);
   return (rq?rqBand(rq):'')+(hideMaterials?'':'<b class="rxl">材料</b><div class="rm">'+(r.mats.length?rmH(r.mats):'<span class="rna">材料未登録</span>')+'</div>'+(r.pat?'<b class="rxl rxb">祝福バフ</b><div class="rpt">'+r.pat.map(function(p){return '<div class="rpr"><p class="rpb">'+esc(p.b)+'</p><div class="rm">'+rmH(p.m)+'</div></div>'}).join("")+'</div>':''))
     +(r.d?rdH(r.d):'')
-    +(r.nt||r.dk?'<b class="rxl rxb">備考</b><p class="rxn">'+(r.nt?(evTagA(r.nt,"rnt",esc(r.nt))||'<em class="rnt'+(/週末パトロール/.test(r.nt)?' rpk':'')+'">'+esc(r.nt)+'</em>')+recQa(r):'<span class="rwant">情報求む</span>　画像が未入手です')+'</p>':'')
+    +(r.nt||r.dk?'<b class="rxl rxb">備考</b><p class="rxn">'+(r.nt?(evTagA(r.nt,"rnt",esc(r.nt))||ptTagA(r.nt)||'<em class="rnt'+(/週末パトロール/.test(r.nt)?' rpk':'')+'">'+esc(r.nt)+'</em>')+recQa(r):'<span class="rwant">情報求む</span>　画像が未入手です')+'</p>':'')
     +(r.ds?'<b class="rxl rxb">説明</b><p class="rxn rxds">'+esc(r.ds)+'</p>':'')}
 function recipeEffectAmount(recipe,effect,pattern){
   var lines=(recipe.d||"").split("\n");
@@ -3703,6 +3704,7 @@ else if(b.dataset.c){cat=b.dataset.c;eff="";SHOWN=null;FSUB="すべて"}
 else if((b.id=="back"||b.id=="fback")){if(!e.target.closest(".bka"))runGel(b);if(sec=="job"&&open!==null){open=null;cat="すべて";sq="";IFL=IF0();IFO=false;RQS0();render();scrollTo(0,0);return}if(sec=="job"&&open===null){sec=null;sq="";IFL=IF0();IFO=false;RQS0();render();scrollTo(0,0);return}if(sec=="calc"&&CAL.tab){CAL.tab=null;render();scrollTo(0,0);return}if(sec=="chip"&&CHC){chcClose();return}if(sec=="core"&&CV){if(history.state&&history.state.coreMenuBack){history.back();return}CV=null;render();scrollTo(0,0);return}if(history.state&&history.state.d>0){history.back();return}if(sec=="mim"){sec=null;open=null;sq=""}else if(esub!==null)esub=null;else if(open!==null)open=null;else if(sec=="job"&&cat!="すべて"){cat="すべて";sq=""}else if(sec=="rec"&&rmf){rmf=""}else{sec=null;sq=""}}
 else return;
 render();scrollTo(0,0);
+if(b.dataset.ptn){var pc=[].filter.call(document.querySelectorAll(".ptc"),function(c){var t=c.querySelector("b");return t&&t.textContent==b.dataset.ptn})[0];if(pc){pc.click();pc.scrollIntoView({block:"start"})}}
 if(b.dataset.jc){[].some.call(document.querySelectorAll(".jsec"),function(x){var g=x.querySelector(".jsh b");if(g&&g.textContent==b.dataset.jc){x.scrollIntoView();return true}})}
 });
 var GT={job:"hop",tip:"hop",core:"ooze",semi:"ooze",equip:"ooze",chip:"roll",item:"leap",rec:"dash",drone:"spring",bio:"spring",map:"hop",hb:"shy",sched:"shy"};

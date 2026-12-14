@@ -9,12 +9,12 @@ SW={"s":("S","T"),"o":("O","I")}
 BL={"sky":("星空の祝福","攻撃力"),"gld":("金色の祝福","CR回避率"),"wht":("彩白の祝福","アーマー値"),"nij":("虹の祝福","CR率")}
 DISH=[
  ("深淵の薄造り","dish-shinen-gold-v2",[
-   ("ssKK","sky",7,"+2.5","星空魚肉×2＋魚キング精肉×2"),
-   ("sNoW","sky",7,"+2.5","星空魚肉＋虹の魚肉＋魚王の魚肉＋彩白の魚肉"),
-   ("ssoo","sky",7,"+2.5","大トロ×2＋黄金イカゲソ×2"),
+   ("ssKK","sky",7,"+2.5","星空魚肉(大トロ)×2＋魚キング精肉×2"),
+   ("sNoW","sky",7,"+2.5","星空魚肉(大トロ)＋虹の魚肉＋魚王の魚肉(黄金イカゲソ)＋彩白の魚肉"),
+   ("ssoo","sky",7,"+2.5","星空魚肉(大トロ)×2＋魚王の魚肉(黄金イカゲソ)×2"),
    ("WWXX","wht",7,"+2.5","彩白の魚肉×2＋星空以外の魚肉×2"),
    ("NNNK","nij",7,"10%","虹の魚肉×3＋魚キング精肉×1"),
-   ("oooK","gld",7,"10%","魚王の魚肉×3＋魚キング精肉×1"),
+   ("oooK","gld",7,"10%","魚王の魚肉(黄金イカゲソ)×3＋魚キング精肉×1"),
  ],["星空魚肉は星ピンクマグロの大トロで代用できる","魚王の魚肉は黄金イカゲソで代用できる","黄金イカゲソ以外のカニ・イカ・ロブスターの肉は使えない"]),
  ("星桜の腹身造り","dish-hoshizakura-gold-v2",[("TTTT","sky",7,"+2.5","星ピンクマグロの大トロ×4")],[]),
  ("鎏金イカ炒め","dish-ryukin-ika-gold-v2",[("IIII","gld",7,"10%","黄金イカゲソ×4")],[]),
@@ -27,12 +27,12 @@ def tile(c):
   return f'<span class="ft"><img src="{IMG}{F[c]}.webp"></span>'
 def row(r):
   t,b,st,v,l=r;n,e=BL[b]
-  return f'<div class="pr"><div class="pm"><div class="fts">{"".join(tile(c) for c in t)}</div><span class="pl">{l.replace("＋","＋<wbr>")}</span></div><div class="pb {b}"><span class="bn">{n}<i>☆{st}</i></span><b><small>{e}</small>{v}</b></div></div>'
+  return f'<div class="pr"><div class="pm"><div class="fts">{"".join(tile(c) for c in t)}</div><span class="pl">{"＋<wbr>".join(f"<span class={chr(34)}nw{chr(34)}>{x}</span>" for x in l.split("＋"))}</span></div><div class="pb {b}"><span class="bn">{n}<i>☆{st}</i></span><b><small>{e}</small>{v}</b></div></div>'
 def card(d):
   n,im,rows,notes=d
   return (f'<section class="dc"><h2><span class="di"><img src="{IMG}{im}.webp"></span>{n}</h2>'+"".join(row(r) for r in rows)
     +(f'<ul class="nt">{"".join(f"<li>{x}</li>" for x in notes)}</ul>' if notes else "")+'</section>')
 L=card(DISH[0]);R="".join(card(d) for d in DISH[1:])
-sw_leg=f'<span class="lgi">{tile("s")}<b>星空魚肉・大トロ</b></span><span class="lgi">{tile("o")}<b>魚王の魚肉・黄金イカゲソ</b></span><span class="lgt">斜めに半分ずつの画像はどちらを入れてもOK</span>'
+sw_leg=f'<span class="lgi">{tile("s")}<b>星空魚肉(大トロ)</b></span><span class="lgi">{tile("o")}<b>魚王の魚肉(黄金イカゲソ)</b></span><span class="lgt">斜めに半分ずつの画像はどちらを入れてもOK</span>'
 tpl=open("dish_tpl.html").read()
 open(os.environ.get("OUT","dish.html"),"w").write(tpl.replace("%L%",L).replace("%R%",R).replace("%LEG%",sw_leg))

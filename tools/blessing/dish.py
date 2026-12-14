@@ -23,7 +23,7 @@ DISH=[
 ]
 def tile(c):
   if c in SW:
-    a,b=SW[c];return f'<span class="ft sw"><img src="{IMG}{F[a]}.webp"><img class="b" src="{IMG}{F[b]}.webp"></span>'
+    a,b=SW[c];return f'<span class="swp"><span class="ft"><img src="{IMG}{F[a]}.webp"></span><i>/</i><span class="ft"><img src="{IMG}{F[b]}.webp"></span></span>'
   return f'<span class="ft"><img src="{IMG}{F[c]}.webp"></span>'
 def row(r):
   t,b,st,v,l=r;n,e=BL[b]
@@ -32,7 +32,7 @@ def card(d):
   n,im,rows,notes=d
   return (f'<section class="dc"><h2><span class="di"><img src="{IMG}{im}.webp"></span>{n}</h2>'+"".join(row(r) for r in rows)
     +(f'<ul class="nt">{"".join(f"<li>{x}</li>" for x in notes)}</ul>' if notes else "")+'</section>')
-L=card(DISH[0]);R="".join(card(d) for d in DISH[1:])
-sw_leg=f'<span class="lgi">{tile("s")}<b>星空魚肉(大トロ)</b></span><span class="lgi">{tile("o")}<b>魚王の魚肉(黄金イカゲソ)</b></span><span class="lgt">斜めに半分ずつの画像はどちらを入れてもOK</span>'
+L=card(DISH[0]);R="".join(card(d) for d in DISH[1:])  # 深淵は横いっぱい、残りは2列
+sw_leg=f'<span class="lgi">{tile("s")}<b>星空魚肉(大トロ)</b></span><span class="lgi">{tile("o")}<b>魚王の魚肉(黄金イカゲソ)</b></span><span class="lgt">／で並んだ食材はどちらを入れてもOK</span>'
 tpl=open("dish_tpl.html").read()
 open(os.environ.get("OUT","dish.html"),"w").write(tpl.replace("%L%",L).replace("%R%",R).replace("%LEG%",sw_leg))

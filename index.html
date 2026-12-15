@@ -3107,14 +3107,15 @@ function evBeforeTime(by){
 }
 /* やることのチェック（この端末に保存。イベントの終了日が変わると別扱い） */
 var EVCHK={};try{EVCHK=JSON.parse(localStorage.getItem("evchk")||"{}")||{}}catch(_){}
-var EVTODO={"爆買い小隊":[{t:"爆買い小隊の結成"}]};
+/* 毎回のやること。ds:N = 終了N日前から表示 */
+var EVTODO={"爆買い小隊":[{t:"爆買い小隊の結成",ds:3}]};
 function evChk(li){var k=li.dataset.tk,ck=!EVCHK[k];if(ck)EVCHK[k]=1;else delete EVCHK[k];try{localStorage.setItem("evchk",JSON.stringify(EVCHK))}catch(_){}document.querySelectorAll(".estodo li[data-tk]").forEach(function(l){if(l.dataset.tk==k){l.classList.toggle("done",ck);l.setAttribute("aria-checked",ck)}})}
 document.addEventListener("click",function(e){var li=e.target.closest&&e.target.closest(".estodo li[data-tk]");if(li)evChk(li)});
 document.addEventListener("keydown",function(e){var li=e.target.closest&&e.target.closest(".estodo li[data-tk]");if(li&&(e.key==" "||e.key=="Enter")){e.preventDefault();evChk(li)}});
 function evBefore(soon,now,one){
   var groups=soon.map(function(o){
     var x=o.x,td=Array.isArray(x.todo)?x.todo:EVTODO[x.n];if(!Array.isArray(td))return "";
-    var tasks=td.filter(function(a){return a&&a.t}).map(function(a){return {t:a.t,n:a.n,by:typeof a.by=="string"?a.by:x.e}}).filter(function(a){var d=evT(a.by,1);return !d||d.t>now});
+    var tasks=td.filter(function(a){return a&&a.t}).map(function(a){return {t:a.t,n:a.n,ds:a.ds,by:typeof a.by=="string"?a.by:x.e}}).filter(function(a){var d=evT(a.by,1);return !d||d.t>now&&(!a.ds||d.t-now<=a.ds*864e5)});
     if(!tasks.length)return "";
     var common=tasks.every(function(a){return a.by===tasks[0].by}),date=common?evBeforeTime(tasks[0].by):"";
     var left=o.b?'<em class="estodo-left'+(evEndingSoon(o.a,o.b,now)?' soon':'')+'">残り'+evLeft(o.b.t-now)+'</em>':'';

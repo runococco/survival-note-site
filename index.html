@@ -1732,7 +1732,7 @@ var rmfL="";function recByMat(n,l){rmfL=l||n;sec="rec";open=null;esub=null;cat="
 // 料理の祝福（レシピ右上のカード → 一覧表と説明を開く）
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var d=document.getElementById("mpd");if(!d)return;var b=t.closest(".evmap");if(b){var im=document.getElementById("mpim");im.src=b.getAttribute("data-map");im.alt=b.getAttribute("data-mapt");document.getElementById("mpdt").textContent=b.getAttribute("data-mapt");document.getElementById("mpimw").classList.add("zm");d.showModal();return}if(t.closest("#mpdx")||t===d){d.close();return}if(t.id=="mpim"){document.getElementById("mpimw").classList.toggle("zm")}},true);
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var d=document.getElementById("bld");if(!d)return;if(t.closest("#blbtn")){var im=document.getElementById("blim");if(!im.getAttribute("src"))im.src="img/blessing-table-v28.webp";var im2=document.getElementById("blim2");if(!im2.getAttribute("src"))im2.src="img/blessing-dishes-v6.webp";document.getElementById("blimw").classList.remove("zm");document.getElementById("blimw2").classList.remove("zm");d.showModal();return}if(t.closest("#bldx")||t===d){d.close();return}if(t.id=="blim"){document.getElementById("blimw").classList.toggle("zm")}if(t.id=="blim2"){document.getElementById("blimw2").classList.toggle("zm")}},true);
-var SITE_DAY="2026-12-15";/* 最終更新 = マージした日。PRごとに更新 */
+var SITE_DAY="2026-12-16";/* 最終更新 = マージした日。PRごとに更新 */
 var CHANGELOG=[["2026-12-11","凛冬季の料理8品（コーン五目炊き込みご飯・キャベツ入り卵焼き・燻製肉のオーブン焼きパイ・雪夜の燻製肉と春雨の煮込み・冬果実のホットワイン・雪岸のフルーツドリンク・はちみつミルクプリン・松煙風干しソーセージ）のステータス・材料・画像を追加しました。"],["2026-12-10","お気に入り機能を追加しました。料理・素材・半製品の★をタップすると、トップページに一覧で表示されます。"],["2026-12-09","コアに「コアガチャ」を追加しました。ゲーム内のコア開発をシミュレーターで試せます。\n素材・半製品の詳細ページから、どの製作に使うか確認できるようになりました。"],["2026-12-05","レシピに新料理「鎏金イカ炒め」「星桜の腹身造り」の2種類を追加しました。"],["2026-11-29","レシピを図鑑と同じ順番に並べ替えられるようになりました。"],["2026-11-20","チップに特級攻撃型チップ「スナイプチェイサー」を追加しました。"],["2026-11-19","イベントに11月20日アップデートの新イベントを追加しました。大感謝祭・絶世コレクション・星紙の奇遊・ファッション奇縁・限定チップ自選・爆買い小隊の期間と内容を掲載しました。"],["2026-11-17","計算ツールに「武器・装備の原価」を追加しました。作りたい武器や防具を選ぶと、必要な素材の数と材料費の合計がわかります。\n計算ツールに「お買い物メモ」を追加しました。\n「半製品の利益」と「武器・装備の原価」に、赤字にならない交易売価を表示するようにしました。計算結果は画像で保存できます。"],["2026-11-15","Q&Aに「サイトを翻訳して読む方法は？」を追加しました。ブラウザの翻訳機能でサイトを英語や中国語などで読む手順を、ブラウザごとに画像付きで掲載しました。画面右上の地球儀アイコンからも開けます。"],["2026-11-14","レシピの祝福パターン一覧表に虹の祝福を追加しました。虹大根・虹の魚肉を使った組み合わせと、☆ごとのCR率をひと目で確認できます。"],["2026-11-12","Q&Aに「禁域ゴールドラッシュの宝箱のパスワードは？」「サイボーグの禁域の宝箱のパスワードは？」を追加しました。宝箱のパスワードをQ&Aからすぐに確認できます。\nQ&Aに「キャビネットやマテリアル変換器の名前の色を変える方法は？」を追加しました。名前の文字色を変えるタグの一覧と、設定のやり方を掲載しました。"]];
 function clView(){return '<section class="cl"><div class="clh"><span class="en">UPDATES</span><b>更新履歴</b></div><ul>'+CHANGELOG.map(function(c){return '<li><time>'+c[0].replace(/-/g,".")+'</time><span>'+esc(c[1])+'</span></li>'}).join("")+'</ul></section>'}
 function clView(){return '<section class="cl"><div class="clh"><span class="en">UPDATES</span><b>更新履歴</b></div><ul>'+CHANGELOG.map(function(c){return '<li><time>'+c[0].replace(/-/g,".")+'</time><span>'+esc(c[1])+'</span></li>'}).join("")+'</ul></section>'}
@@ -3107,13 +3107,14 @@ function evBeforeTime(by){
 }
 /* やることのチェック（この端末に保存。イベントの終了日が変わると別扱い） */
 var EVCHK={};try{EVCHK=JSON.parse(localStorage.getItem("evchk")||"{}")||{}}catch(_){}
+var EVTODO={"爆買い小隊":[{t:"爆買い小隊の結成"}]};
 function evChk(li){var k=li.dataset.tk,ck=!EVCHK[k];if(ck)EVCHK[k]=1;else delete EVCHK[k];try{localStorage.setItem("evchk",JSON.stringify(EVCHK))}catch(_){}document.querySelectorAll(".estodo li[data-tk]").forEach(function(l){if(l.dataset.tk==k){l.classList.toggle("done",ck);l.setAttribute("aria-checked",ck)}})}
 document.addEventListener("click",function(e){var li=e.target.closest&&e.target.closest(".estodo li[data-tk]");if(li)evChk(li)});
 document.addEventListener("keydown",function(e){var li=e.target.closest&&e.target.closest(".estodo li[data-tk]");if(li&&(e.key==" "||e.key=="Enter")){e.preventDefault();evChk(li)}});
 function evBefore(soon,now,one){
   var groups=soon.map(function(o){
-    var x=o.x;if(!Array.isArray(x.todo))return "";
-    var tasks=x.todo.filter(function(a){return a&&a.t}).map(function(a){return {t:a.t,by:typeof a.by=="string"?a.by:x.e}}).filter(function(a){var d=evT(a.by,1);return !d||d.t>now});
+    var x=o.x,td=Array.isArray(x.todo)?x.todo:EVTODO[x.n];if(!Array.isArray(td))return "";
+    var tasks=td.filter(function(a){return a&&a.t}).map(function(a){return {t:a.t,by:typeof a.by=="string"?a.by:x.e}}).filter(function(a){var d=evT(a.by,1);return !d||d.t>now});
     if(!tasks.length)return "";
     var common=tasks.every(function(a){return a.by===tasks[0].by}),date=common?evBeforeTime(tasks[0].by):"";
     var left=o.b?'<em class="estodo-left'+(evEndingSoon(o.a,o.b,now)?' soon':'')+'">残り'+evLeft(o.b.t-now)+'</em>':'';

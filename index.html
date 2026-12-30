@@ -3097,7 +3097,7 @@ function evCountdown(ms){
   return (minutes?minutes+"分":"")+seconds%60+"秒";
 }
 function evEndingSoon(start,end,now){return !!(end&&end.t>now&&end.t-now<=3*864e5&&(!start||start.t<=now))}
-var HNOTE=[{t:"イベント終了までにやること",h:"?p=sched",todo:3}],HNOTED="2026/12/16",HNEXT={d:"2026-12-23",l:"先駆レベル 次回の上限解放"};
+var HNOTE=[{t:"12/31アプデ情報を追加しました！",h:"?p=sched"},{t:"イベント終了までにやること",h:"?p=sched",todo:3}],HNOTED="2026/12/30",HNEXT={d:"2026-12-23",l:"先駆レベル 次回の上限解放"};
 function hNext(){if(!HNEXT||!HNEXT.d)return "";var p=HNEXT.d.split("-"),t=Date.UTC(+p[0],p[1]-1,+p[2])/864e5,n=Math.floor((Date.now()+9*36e5)/864e5),r=t-n;if(r<0||r>3)return "";return '<span class="hnx"><span>'+esc(HNEXT.l)+'</span><em>'+(r?"あと"+r+"日":"本日解放")+'</em></span>'}
 /* todo:N の項目は、やることがあるイベントの終了N日前から表示 */
 function hTodoOn(days){var now=Date.now();return EVSCH.some(function(x){var td=Array.isArray(x.todo)?x.todo:EVTODO[x.n];if(!Array.isArray(td)||!td.length)return false;var a=evT(x.s),b=evT(x.e,1);return !!(b&&b.t>now&&b.t-now<=days*864e5&&(!a||a.t<=now))})}

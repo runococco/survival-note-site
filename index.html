@@ -3150,8 +3150,9 @@ var EVTODO={"爆買い小隊":[{t:"爆買い小隊の結成",ds:3}]};
 function evChk(li){var k=li.dataset.tk,ck=!EVCHK[k];if(ck)EVCHK[k]=1;else delete EVCHK[k];try{localStorage.setItem("evchk",JSON.stringify(EVCHK))}catch(_){}document.querySelectorAll(".estodo li[data-tk]").forEach(function(l){if(l.dataset.tk==k){l.classList.toggle("done",ck);l.setAttribute("aria-checked",ck)}})}
 document.addEventListener("click",function(e){var li=e.target.closest&&e.target.closest(".estodo li[data-tk]");if(li)evChk(li)});
 document.addEventListener("keydown",function(e){var li=e.target.closest&&e.target.closest(".estodo li[data-tk]");if(li&&(e.key==" "||e.key=="Enter")){e.preventDefault();evChk(li)}});
-function evBefore(soon,now,one){
+function evBefore(soon,now,one,lim){
   var groups=soon.map(function(o){
+    if(lim&&!(o.b&&o.b.t-now<=lim*864e5))return "";/* lim = イベント一覧では終了N日前から */
     var x=o.x,td=Array.isArray(x.todo)?x.todo:EVTODO[x.n];if(!Array.isArray(td))return "";
     var tasks=td.filter(function(a){return a&&a.t}).map(function(a){return {t:a.t,n:a.n,ds:a.ds,by:typeof a.by=="string"?a.by:x.e}}).filter(function(a){var d=evT(a.by,1);return !d||d.t>now&&(!a.ds||d.t-now<=a.ds*864e5)});
     if(!tasks.length)return "";
@@ -3163,7 +3164,7 @@ function evBefore(soon,now,one){
 }
 function evBeforeUpdate(now){
   var box=$("#es-before-top");if(!box)return;
-  var G=evGroups(now),markup=evBefore(G.soon.concat(G.on).sort(function(p,q){return (p.b?p.b.t:9e15)-(q.b?q.b.t:9e15)}),now);
+  var G=evGroups(now),markup=evBefore(G.soon.concat(G.on).sort(function(p,q){return (p.b?p.b.t:9e15)-(q.b?q.b.t:9e15)}),now,0,3);
   if(box.beforeMarkup!==markup){box.beforeMarkup=markup;if(box.innerHTML!==markup)box.innerHTML=markup}
   evListUpdate(G,now);
 }
@@ -3182,7 +3183,7 @@ function evCardS(o,st,now,full){var x=o.x,cd=st=="next"?"あと"+evLeft(o.a.t-no
 function evList(G,now){var card=function(o,st){return evCardS(o,st,now)};
 var grp=function(k,t,emp){var L=G[k];if(!L.length&&!emp)return "";return '<div class="esg es-'+k+'"><h2 class="esh"><span class="esbm" aria-hidden="true"><span class="ebg"><i><b></b></i></span><i><b></b></i></span>'+t+'<small>'+L.length+'</small></h2>'+(L.length?L.map(function(o){return card(o,k)}).join(""):'<p class="mu esn0">'+emp+'</p>')+'</div>'};
 return grp("soon","もうすぐ終了")+grp("on","開催中")+grp("next","もうすぐ開始","今のところ予定はありません")}
-function evSched(){var now=Date.now(),G=evGroups(now);return '<section class="es"><div id="es-before-top">'+evBefore(G.soon.concat(G.on).sort(function(p,q){return (p.b?p.b.t:9e15)-(q.b?q.b.t:9e15)}),now)+'</div><p class="mu esnote">日本時間・この端末の時計で自動判定</p><div id="es-list">'+evList(G,now)+'</div></section>'}
+function evSched(){var now=Date.now(),G=evGroups(now);return '<section class="es"><div id="es-before-top">'+evBefore(G.soon.concat(G.on).sort(function(p,q){return (p.b?p.b.t:9e15)-(q.b?q.b.t:9e15)}),now,0,3)+'</div><p class="mu esnote">日本時間・この端末の時計で自動判定</p><div id="es-list">'+evList(G,now)+'</div></section>'}
 var EVN=null;
 function evGd(x){return x&&x.pg&&x.pg.gd&&FGD.some(function(q){return q.n==x.pg.qa})?x.pg.qa:""}
 function evPl(x){var g=evGd(x);return g?'<a class="qlk evpl" href="?p=fish&amp;view='+encodeURIComponent(g)+'" data-fg="'+esc(g)+'">まとめページを見る<span class="chev">›</span></a>':'<a class="qlk evpl" href="?p=sched&amp;n='+encodeURIComponent(x.n)+'" data-evp="'+esc(x.n)+'">まとめページを見る<span class="chev">›</span></a>'}

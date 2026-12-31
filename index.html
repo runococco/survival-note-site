@@ -1232,6 +1232,23 @@ body[data-sec] #main .mtpanel .mt.fvp>.sjb{right:48px!important}
 @keyframes uaGlint{to{transform:translateX(260%) skewX(-18deg)}}
 
 }
+
+/* 開催中のまとめページへの画像バナー */
+.guide-art{margin:5px 0 16px;padding:0 0 3px;color:#e8eef5;font-family:inherit}
+.guide-art h3{margin:0 0 9px;display:flex;align-items:center;gap:7px;padding-left:8px;border-left:3px solid #d9b45f;font-size:.91rem;line-height:1.4;font-weight:700;color:#d9e6f3}
+.guide-art h3 svg{width:17px;height:17px;color:#d9b45f}
+.guide-art h3 small{margin-left:auto;color:#8b9baa;font-size:.68rem;font-weight:500;white-space:nowrap}
+.guide-art .ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.guide-art a{position:relative;display:flex;min-width:0;flex-direction:column;justify-content:flex-end;color:#f3f6fa;text-decoration:none;overflow:hidden;border:1px solid var(--col);border-color:color-mix(in srgb,var(--col) 55%,#343d4b);background:#1b2029;box-sizing:border-box;border-radius:5px;aspect-ratio:1.19;isolation:isolate}
+.guide-art a .gart{position:absolute;inset:0;width:100%;height:100%;background-size:cover;display:block;background-position:50% 48%;z-index:-2}
+.guide-art a .gart.gfallback{display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 22%,var(--col),#1b2029 85%);color:#e8eef5}
+.guide-art .gfallback svg{width:36%;height:36%;margin-bottom:17%}
+.guide-art a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,11,18,.97) 0%,rgba(9,15,24,.85) 18%,rgba(8,13,21,.20) 69%,transparent 100%);z-index:-1}
+.guide-art .gname{font-size:.78rem;line-height:1.25;font-weight:700;text-align:center;word-break:keep-all;overflow-wrap:anywhere;position:relative;z-index:1;text-wrap:balance;padding:7px 3px 8px;color:#fff;text-shadow:0 1px 3px #000}
+.guide-art .garrow{position:absolute;right:5px;top:5px;font-size:.86rem;line-height:1;padding:3px 5px;background:#0e141dc9;border-radius:12px;color:#eef3ff}
+.guide-art a:focus-visible{outline:2px solid #d9b45f;outline-offset:2px}
+@media(max-width:350px){.guide-art .ggrid{gap:5px}.guide-art .gname{font-size:.7rem}}
+@media(min-width:760px){.guide-art a{aspect-ratio:2.3}.guide-art .gname{font-size:.95rem}}
 </style>
 <meta name="theme-color" content="#0d1118">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1302,7 +1319,7 @@ var EVSCH=[
 {n:"只影の砂丘",c:"ショップ",s:"2026-12-04",e:"2026-12-31 08:00",d:"生存者ブランドのウェア「只影の砂丘」を期間限定で直接販売",ic:"shirt",cc:"#cfa46c",p:[["特典","期間中は特別価格で買え、買うと専属モーションがもらえる"]]},
 {n:"ぽかぽかカピバラ",c:"イベント",s:"2026-12-04 08:00",e:"2026-12-18 08:00",d:"「カピバラぽかぽか湯屋」が復刻。最大30回のジャンプで全報酬",ic:"bath",cc:"#c99a6a",dc:"snow",p:[["内容","雪景色の小屋を建てて、カピバラと一緒に温泉を楽しめる"]]},
 {n:"爆買い小隊",c:"イベント",s:"2026-12-04",e:"2026-12-18 08:00",d:"パーティーで参加して小隊ポイントを集める",ic:"users",cc:"#d9b04f",dc:"shop",p:[["小隊ポイント","暁光の戴冠・毒グモ琥珀・ぽかぽかカピバラなどに参加して貯めると、豪華報酬がもらえる"]]},
-{n:"終末冬蔵日記",pg:{alt:"凛冬季",sub:"終末冬蔵日記",rec:"凛冬",winterFoods:true},c:"イベント",todo:[{t:"凛冬コインをショップで限定報酬に交換",n:"余ったコインはイベント終了後に新貨幣に変換されます。"},{t:"凛冬屋台に出せる余った限定食材を売却",n:"限定食材は一括回収され、新貨幣に変換されます。"}],s:"2026-12-04 08:00",e:"2027-01-15 03:00",d:"凛冬季が開幕。漬物・燻製肉・花蜜を作って凛冬屋台に出品しよう",ic:"snow",cc:"#8cc4e8",dc:"snow",p:[["凛冬屋台","漬物・特醸・燻製肉製品・花蜜・イチゴ・限定厳選フルーツ・野菜などの指定商品を野営地中央広場の「凛冬屋台」に出品すると凛冬コインがもらえる"],["凛冬コインショップ","節気報酬の「凛冬コインショップ」で限定報酬と交換できる"],["凛冬ガチャ","無料で登場。凛冬コインと交換して開封でき、昨年の凛冬季ウェアや家具も復刻"],["凛冬料理","コーン五目炊き込みご飯・キャベツ入り卵焼き・燻製肉のオーブン焼きパイ・雪夜の燻製肉と春雨の煮込み・冬果実のホットワイン・雪岸のフルーツドリンク・はちみつミルクプリン・松煙風干しソーセージの8品。レシピの解放と図鑑への登録もできる"],["踏雪シリーズ","踏雪ハーフ幅低階段・踏雪ハーフ幅高階段・直線廊下・コーナー廊下。通常の階段や床の半分のスペースで置ける"],["新家具","「霜ブルートランポリン」で3階まで跳べる。「花蔓壁架」に育てた花を飾れる。「雪地大武器ラック」に武器を陳列できる"],["肥料","新しい荘園肥料「沃土速生肥」で農作物の成熟が早くなる"],["記念報酬","凛冬季の限定称号（雪蔵に秘めた味わい・炉を守る者・雪踏み蜜探し・寒中に生を求める）と記念アイコン枠"]]},
+{n:"終末冬蔵日記",pg:{alt:"凛冬季",sub:"終末冬蔵日記",rec:"凛冬",winterFoods:true,art:"img/winter-banner-art.webp"},c:"イベント",todo:[{t:"凛冬コインをショップで限定報酬に交換",n:"余ったコインはイベント終了後に新貨幣に変換されます。"},{t:"凛冬屋台に出せる余った限定食材を売却",n:"限定食材は一括回収され、新貨幣に変換されます。"}],s:"2026-12-04 08:00",e:"2027-01-15 03:00",d:"凛冬季が開幕。漬物・燻製肉・花蜜を作って凛冬屋台に出品しよう",ic:"snow",cc:"#8cc4e8",dc:"snow",p:[["凛冬屋台","漬物・特醸・燻製肉製品・花蜜・イチゴ・限定厳選フルーツ・野菜などの指定商品を野営地中央広場の「凛冬屋台」に出品すると凛冬コインがもらえる"],["凛冬コインショップ","節気報酬の「凛冬コインショップ」で限定報酬と交換できる"],["凛冬ガチャ","無料で登場。凛冬コインと交換して開封でき、昨年の凛冬季ウェアや家具も復刻"],["凛冬料理","コーン五目炊き込みご飯・キャベツ入り卵焼き・燻製肉のオーブン焼きパイ・雪夜の燻製肉と春雨の煮込み・冬果実のホットワイン・雪岸のフルーツドリンク・はちみつミルクプリン・松煙風干しソーセージの8品。レシピの解放と図鑑への登録もできる"],["踏雪シリーズ","踏雪ハーフ幅低階段・踏雪ハーフ幅高階段・直線廊下・コーナー廊下。通常の階段や床の半分のスペースで置ける"],["新家具","「霜ブルートランポリン」で3階まで跳べる。「花蔓壁架」に育てた花を飾れる。「雪地大武器ラック」に武器を陳列できる"],["肥料","新しい荘園肥料「沃土速生肥」で農作物の成熟が早くなる"],["記念報酬","凛冬季の限定称号（雪蔵に秘めた味わい・炉を守る者・雪踏み蜜探し・寒中に生を求める）と記念アイコン枠"]]},
 {n:"漬物・燻製肉づくり",c:"イベント",s:"2026-12-07 08:00",e:"2027-01-15 03:00",d:"終末冬蔵日記。辺境農地で漬物・特醸飲料・燻製肉製品を作れる",ic:"jar",cc:"#8cc4e8",dc:"snow",p:[["漬物・特醸飲料","辺境農地のクラフトエリアで、荘園で収穫した野菜や果物を「発酵甕」に入れて発酵させる"],["燻製肉製品","辺境農地の手芸エリアで、荘園で養殖した成体の大小動物を「一次加工工房」で一次加工し、「干し肉用ラック」で乾燥させる"]]},
 {n:"蜂巣箱での採蜜",cd:3,c:"イベント",s:"2026-12-22 08:00",e:"2027-01-15 03:00",d:"終末冬蔵日記。辺境農地で花蜜を採集できる",ic:"bee",cc:"#e3b23c",dc:"snow",p:[["準備","辺境農地で「蜜蜂」を捕まえて「蜂巣箱」をアンロック・レベルアップする"],["花蜜","薔薇・アジサイ・ヒヤシンスと各種農作物から、普通とマスター級の花蜜を採集できる"]]},
 {n:"霜華アジサイ・霜華ヒヤシンス",c:"農作物",s:"2026-12-04 08:00",e:"2027-01-15 03:00",d:"新しい金色の限定花。紫色のアジサイ・ヒヤシンスの変異で手に入る",ic:"flower",cc:"#e3c065",dc:"snow",p:[["入手","期間中に紫色のアジサイや紫色のヒヤシンスを育てて収穫すると、一定確率で変異する"]]},
@@ -1318,8 +1335,8 @@ var EVSCH=[
 {n:"爆買い小隊",c:"イベント",s:"2026-12-18",e:"2026-12-31 08:30",d:"パーティーで参加して小隊ポイントを集める",ic:"users",cc:"#d9b04f",dc:"shop",p:[["小隊ポイント","絶世コレクション・雪夜にきらめく星・雪夜のクリスマス・落雪の奇遇などに参加して貯めると、豪華報酬を解放できる"]]},
 {n:"シャイニングショップ新商品",c:"ショップ",s:"2026-12-18 08:00",e:"2026-12-31 10:00",d:"家具「雪夜の樹影の星灯り」「雪夜のクリスマスの街灯」を追加。クリスマス壁紙も期間限定で復刻",ic:"bag",cc:"#d9b45f",dc:"xmas",p:[["同居ショップ","家具「雪夜の祝福燭台」「雪夜のクリスマスカーテン」を追加"]]},
 {n:"天居ショップ",c:"ショップ",s:"2026-12-18",e:"2027-03-19 08:00",d:"新シーズン。「天国」シリーズの壁紙製法書が新登場",ic:"sofa",p:[["再登場","「黄金レリーフ」シリーズの構造製法書・「クリスマスタウン」シリーズの荘園美化・「金色の楽章」「神話」シリーズの家具など"],["天居ポイント","天居クーポンを手に入れると、今シーズンのショップで使える天居ポイントも同時にもらえる"],["天居クーポン","期限切れにならず、すべての家具ガチャイベントで使える"]]},
-{n:"新春ハンドブック",pg:{alt:"年越しイベント",sub:"年越しボーナス"},c:"イベント",todo:[{t:"新年の願いを書く"},{t:"フレンドと祝福を送り合う"},{t:"手帳クエストをクリアして報酬を受け取る",n:"年越し限定アイテムなどがもらえます。"},{t:"大晦日にカウントダウンに参加",n:"ハッピー101か野営地で参加して、新年の花火を見られます。"},{t:"新年を迎えたらチャンネルで新春の祝福を送る",n:"ワールド・シーン・野営地チャンネルで送ると、ウェア自選ボックスなどの新年ギフトがもらえます。"}],s:"2026-12-31 10:00",e:"2027-01-15 08:00",d:"新年の願いを書いたり、フレンドと祝福を送り合ったりして、年越し限定アイテムなどの報酬をもらおう",ic:"fw",cc:"#e3746a",dc:"star",p:[["手帳クエスト","新年の願いを書く・フレンドと祝福を送り合う・手帳クエストをクリアすると、年越し限定アイテムなどの豪華報酬がもらえる"],["カウントダウン","大晦日にハッピー101か野営地でカウントダウンに参加すると、新年の花火を見られる"],["新春の祝福","新年を迎えたあと、ワールド・シーン・野営地チャンネルで新春の祝福を送ると、ウェア自選ボックスなどの新年ギフトがもらえる"]]},
-{n:"凍雪危機 ポイント2倍",tw:"17:00-24:00",twl:"凍雪危機",pin:1,pg:{qa:"凍雪危機",qaDirect:1},c:"イベント",todo:[{t:"凍雪危機の追加ポイント報酬を受け取る",n:"「期間限定称号：凍雪危機の王」などがもらえます。"}],s:"2026-12-31 10:00",e:"2027-01-29 08:00",d:"年越しボーナス。凍雪危機でもらえる週間ポイントと競技コインが100%アップ",ic:"snow",cc:"#7fb0e6",dc:"snow",p:[["開催時間","毎日17:00〜24:00"],["ポイント","宝箱を開ける・エリートモンスターの撃破を手伝うなどでポイントがたまる"],["追加ポイント報酬","「期間限定称号：凍雪危機の王」など"]]},
+{n:"新春ハンドブック",pg:{alt:"年越しイベント",sub:"年越しボーナス",art:"img/newyear-banner-art.webp"},c:"イベント",todo:[{t:"新年の願いを書く"},{t:"フレンドと祝福を送り合う"},{t:"手帳クエストをクリアして報酬を受け取る",n:"年越し限定アイテムなどがもらえます。"},{t:"大晦日にカウントダウンに参加",n:"ハッピー101か野営地で参加して、新年の花火を見られます。"},{t:"新年を迎えたらチャンネルで新春の祝福を送る",n:"ワールド・シーン・野営地チャンネルで送ると、ウェア自選ボックスなどの新年ギフトがもらえます。"}],s:"2026-12-31 10:00",e:"2027-01-15 08:00",d:"新年の願いを書いたり、フレンドと祝福を送り合ったりして、年越し限定アイテムなどの報酬をもらおう",ic:"fw",cc:"#e3746a",dc:"star",p:[["手帳クエスト","新年の願いを書く・フレンドと祝福を送り合う・手帳クエストをクリアすると、年越し限定アイテムなどの豪華報酬がもらえる"],["カウントダウン","大晦日にハッピー101か野営地でカウントダウンに参加すると、新年の花火を見られる"],["新春の祝福","新年を迎えたあと、ワールド・シーン・野営地チャンネルで新春の祝福を送ると、ウェア自選ボックスなどの新年ギフトがもらえる"]]},
+{n:"凍雪危機 ポイント2倍",tw:"17:00-24:00",twl:"凍雪危機",pin:1,pg:{qa:"凍雪危機",qaDirect:1,art:"img/frost-banner-art.webp"},c:"イベント",todo:[{t:"凍雪危機の追加ポイント報酬を受け取る",n:"「期間限定称号：凍雪危機の王」などがもらえます。"}],s:"2026-12-31 10:00",e:"2027-01-29 08:00",d:"年越しボーナス。凍雪危機でもらえる週間ポイントと競技コインが100%アップ",ic:"snow",cc:"#7fb0e6",dc:"snow",p:[["開催時間","毎日17:00〜24:00"],["ポイント","宝箱を開ける・エリートモンスターの撃破を手伝うなどでポイントがたまる"],["追加ポイント報酬","「期間限定称号：凍雪危機の王」など"]]},
 {n:"24時間営業ショップ 年越し外見の復刻",c:"ショップ",s:"2026-12-31 10:00",e:"",d:"年越しボーナス。歴代の年越し限定外見アイテムが24時間営業ショップに復刻",ic:"bag",cc:"#e3746a",dc:"star"},
 {n:"ラッキー福袋",c:"イベント",s:"2026-12-31 10:00",e:"2027-01-15 08:00",d:"4種類の報酬池から好きなアイテムを選んで福袋を作り、連盟小切手で引く",ic:"gift",cc:"#e3746a",dc:"star",p:[["しくみ","当たった報酬は報酬池から消えるので、12回引くとすべてのアイテムが必ず手に入る"],["選べるアイテム","「絶世晶石」「エネルギー蓄電池」「特級チップ自選ボックス」「特級部品」「希少の証」「異変液滴」など"]]},
 {n:"血月のアーク",c:"イベント",s:"2026-12-31 10:00",e:"2027-01-14 08:00",d:"「製法書：BioT鮫狩刃」が期間限定で装備交換倉庫に登場",ic:"gun",cc:"#c9505a",p:[["入手","ライフアフター物資ボックスを消費した数に応じてレアアイテムが当たる"],["レアアイテム","「塗装：潮切の弓血月版」「塗装：アークレール愛蔵版」「青鳥号リュックボックス」「仄かな灯火テーマプランボックス」など"],["製法書の分解","手に入れた武器製法書はデータトークンに分解でき、装備交換倉庫で当期の武器製法書や異変コアと交換できる"]]},
@@ -3169,6 +3186,7 @@ function evBeforeUpdate(now){
   var box=$("#es-before-top");if(!box)return;
   var G=evGroups(now),markup=evBefore(G.soon.concat(G.on).sort(function(p,q){return (p.b?p.b.t:9e15)-(q.b?q.b.t:9e15)}),now,0,3);
   if(box.beforeMarkup!==markup){box.beforeMarkup=markup;if(box.innerHTML!==markup)box.innerHTML=markup}
+  evGuideUpdate(G);
   evListUpdate(G,now);
 }
 // 開いたままでもメモと同じ時刻でカードを振り分け直す。開いている「詳しく」はそのまま残す。
@@ -3186,10 +3204,15 @@ function evCardS(o,st,now,full){var x=o.x,cd=st=="next"?"あと"+evLeft(o.a.t-no
 function evList(G,now){var card=function(o,st){return evCardS(o,st,now)};
 var grp=function(k,t,emp){var L=G[k];if(!L.length&&!emp)return "";return '<div class="esg es-'+k+'"><h2 class="esh"><span class="esbm" aria-hidden="true"><span class="ebg"><i><b></b></i></span><i><b></b></i></span>'+t+'<small>'+L.length+'</small></h2>'+(L.length?L.map(function(o){return card(o,k)}).join(""):'<p class="mu esn0">'+emp+'</p>')+'</div>'};
 return grp("soon","もうすぐ終了")+grp("on","開催中")+grp("next","もうすぐ開始","今のところ予定はありません")}
-function evSched(){var now=Date.now(),G=evGroups(now);return '<section class="es"><div id="es-before-top">'+evBefore(G.soon.concat(G.on).sort(function(p,q){return (p.b?p.b.t:9e15)-(q.b?q.b.t:9e15)}),now,0,3)+'</div><p class="mu esnote">日本時間・この端末の時計で自動判定</p><div id="es-list">'+evList(G,now)+'</div></section>'}
+function evSched(){var now=Date.now(),G=evGroups(now);return '<section class="es"><div id="es-before-top">'+evBefore(G.soon.concat(G.on).sort(function(p,q){return (p.b?p.b.t:9e15)-(q.b?q.b.t:9e15)}),now,0,3)+'</div><div id="es-guide-top">'+evGuideNav(G)+'</div><p class="mu esnote">日本時間・この端末の時計で自動判定</p><div id="es-list">'+evList(G,now)+'</div></section>'}
 var EVN=null;
 function evGd(x){return x&&x.pg&&x.pg.gd&&FGD.some(function(q){return q.n==x.pg.qa})?x.pg.qa:""}
-function evPl(x){var g=evGd(x),p=x.pg;if(p&&p.qaDirect){var i=DATA.qa.items.findIndex(function(q){return q.n===p.qa});if(i>=0)return '<a class="qlk evpl" href="?p=qa&amp;n='+encodeURIComponent(p.qa)+'" data-s="qa" data-i="'+i+'">まとめページを見る<span class="chev">›</span></a>'}return g?'<a class="qlk evpl" href="?p=fish&amp;view='+encodeURIComponent(g)+'" data-fg="'+esc(g)+'">まとめページを見る<span class="chev">›</span></a>':'<a class="qlk evpl" href="?p=sched&amp;n='+encodeURIComponent(x.n)+'" data-evp="'+esc(x.n)+'">まとめページを見る<span class="chev">›</span></a>'}
+function evGuideLink(x,cls,body,style){var g=evGd(x),p=x.pg,tag='<a class="'+cls+'"'+(style?' style="'+esc(style)+'"':'');if(p&&p.qaDirect){var i=DATA.qa.items.findIndex(function(q){return q.n===p.qa});if(i>=0)return tag+' href="?p=qa&amp;n='+encodeURIComponent(p.qa)+'" data-s="qa" data-i="'+i+'">'+body+'</a>'}return g?tag+' href="?p=fish&amp;view='+encodeURIComponent(g)+'" data-fg="'+esc(g)+'">'+body+'</a>':tag+' href="?p=sched&amp;n='+encodeURIComponent(x.n)+'" data-evp="'+esc(x.n)+'">'+body+'</a>'}
+function evPl(x){return evGuideLink(x,"qlk evpl",'まとめページを見る<span class="chev">›</span>')}
+function evGuideNav(G){var L=G.soon.concat(G.on).filter(function(o){return !!o.x.pg});if(!L.length)return "";
+var book='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-.5 8 1 2-1.5 5-2 8-1v14c-3-1-6-.5-8 1-2-1.5-5-2-8-1zM12 6v14"/></svg>';
+return '<section class="guide-art" aria-label="まとめページ"><h3>'+book+'まとめページ<small>'+L.length+'件</small></h3><div class="ggrid">'+L.map(function(o){var x=o.x,p=x.pg,n=p.qaDirect?p.qa:x.n,col=x.cc||EVCC[x.c]||"#9aa4b8",art=p.art?'<span class="gart" style="background-image:url('+esc(p.art)+')" aria-hidden="true"></span>':'<span class="gart gfallback" aria-hidden="true">'+evSv(x.ic||EVCD[x.c])+'</span>',label=n=="終末冬蔵日記"?"終末<wbr>冬蔵日記":n=="新春ハンドブック"?"新春<wbr>ハンドブック":evWb(n);return evGuideLink(x,"evguide-banner",art+'<span class="garrow" aria-hidden="true">›</span><span class="gname">'+label+'</span>',"--col:"+col)}).join("")+'</div></section>'}
+function evGuideUpdate(G){var box=$("#es-guide-top");if(!box)return;var markup=evGuideNav(G);if(box.guideMarkup!==markup){box.guideMarkup=markup;if(box.innerHTML!==markup)box.innerHTML=markup}}
 function evPg(n){var r=null;EVSCH.forEach(function(x){if(x.n==n&&x.pg)r=x});return r}
 function evSt(x,now){var a=evT(x.s),b=evT(x.e,1);return {a:a,b:b,st:b&&b.t<=now?"end":a&&a.t>now?"next":evEndingSoon(a,b,now)?"soon":"on"}}
 function evWb(n){var k=function(c){return /[\u3041-\u309f]/.test(c)?"h":/[\u30a0-\u30ff]/.test(c)?"k":/[\u4e00-\u9fff々]/.test(c)?"c":"o"},o="",p="";Array.from(String(n)).forEach(function(c){var t=k(c);if(p&&t!=p&&t!="o"&&p!="o"&&!(p=="c"&&t=="h")&&!(p=="h"&&t=="c"&&"のとやをにで".indexOf(o.slice(-1))<0)&&!(p=="k"&&c=="ー"))o+="<wbr>";o+=esc(c);p=t});return o}
